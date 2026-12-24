@@ -1,16 +1,42 @@
 # Koala Bot
 
-> TODO: one-sentence description of what Koala Bot does.
+A mobile app that teaches everyday people how to use AI, in plain English. It has 38 short lessons, from "what is AI?" to building your own Skills, with examples from Claude (Anthropic), ChatGPT (OpenAI) and Gemini (Google).
 
-## Status
+Built with React Native, Expo and TypeScript for iOS and Android.
 
-Early development. Nothing to run yet.
+## Run it
 
-## Getting Started
+You need [Node.js](https://nodejs.org) 22.13 or newer.
 
 ```sh
-git clone https://github.com/danfstucky/koala_bot.git
-cd koala_bot
+npm install
+npm start
 ```
 
-TODO: add prerequisites, install and run steps once the stack is chosen.
+Then scan the QR code with the Expo Go app on your phone, or press `w` to open it in a browser. On an iPhone, sign in to the same Expo account on both (`npx expo login`). If the App Store version of Expo Go doesn't support this project's SDK, see [Expo's guide](https://docs.expo.dev/troubleshooting/expo-go-version-mismatch/).
+
+## Check it
+
+```sh
+npm run typecheck
+npm run lint
+npm test
+npm run check:content   # just the lesson checks: broken links, bad quiz answers, repeated text
+```
+
+## Where things are
+
+| Folder | What's in it |
+| --- | --- |
+| `src/content` | All lessons, prompts and glossary words. Edit these to change what the app teaches. |
+| `src/app` | Screens (Expo Router). |
+| `src/components` | Shared UI, and the koala illustrations (`Koala.tsx`). |
+| `src/state` | Settings and progress, saved on the device. |
+| `src/theme` | Colors, fonts and spacing. |
+| `docs/PROGRESS.md` | What's done and what's next. |
+
+## Keeping lessons current
+
+AI products change often. Steps that name buttons or plans are in `how` steps inside `src/content/tracks`. After checking them against each company's help pages, update `FACTS_CHECKED` in `src/content/types.ts`.
+
+Koala Bot is independent and is not endorsed by Anthropic, Google or OpenAI.
