@@ -1,0 +1,52 @@
+export type ToolId = 'claude' | 'chatgpt' | 'gemini';
+
+export type TrackId = 'basics' | 'asking' | 'safety' | 'everyday' | 'work' | 'skills' | 'further';
+
+/** Koala poses drawn in components/Koala.tsx */
+export type Pose = 'wave' | 'chat' | 'shield' | 'mug' | 'laptop' | 'recipe' | 'telescope' | 'cheer' | 'think';
+
+/**
+ * Paragraphs, intros, notes, list text, steps and explanations (`why`) may use **double stars** for bold.
+ * Titles, chat turns, comparisons, quiz questions and options, prompts and recaps are shown as typed.
+ * Headings (`title` or `question`) must be unique within a lesson: they mark the reader's place.
+ */
+export type Step =
+  | { kind: 'read'; title: string; body: string[]; pose?: Pose }
+  | { kind: 'list'; title: string; intro?: string; items: { head: string; text: string }[] }
+  | { kind: 'chat'; title: string; intro?: string; turns: { who: 'you' | 'ai'; text: string }[]; note?: string }
+  | { kind: 'compare'; title: string; weak: string; better: string; why: string }
+  /** Instructions that differ between assistants. */
+  | { kind: 'how'; title: string; intro?: string; tools: Record<ToolId, string[]>; note?: string }
+  | { kind: 'quiz'; question: string; options: string[]; answer: number; why: string }
+  | { kind: 'try'; title: string; intro: string; prompt: string };
+
+export type Lesson = {
+  id: string;
+  title: string;
+  summary: string;
+  minutes: number;
+  steps: Step[];
+  /** Shown on the finish screen. */
+  recap: string[];
+};
+
+export type Track = {
+  id: TrackId;
+  title: string;
+  summary: string;
+  pose: Pose;
+  /** Backdrop behind the koala. Used in light and dark themes, so keep it pale enough for dark text. */
+  color: string;
+  lessons: Lesson[];
+};
+
+export const TOOLS: Record<ToolId, { name: string; company: string; url: string }> = {
+  claude: { name: 'Claude', company: 'Anthropic', url: 'https://claude.ai' },
+  chatgpt: { name: 'ChatGPT', company: 'OpenAI', url: 'https://chatgpt.com' },
+  gemini: { name: 'Gemini', company: 'Google', url: 'https://gemini.google.com' },
+};
+
+export const TOOL_IDS: ToolId[] = ['claude', 'chatgpt', 'gemini'];
+
+/** When the product steps and plan details were last checked against each company's help pages. */
+export const FACTS_CHECKED = 'December 2026';
