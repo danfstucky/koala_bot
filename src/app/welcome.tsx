@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PoseScene } from '@/components/StepView';
 import { Button, Segments, ToolPicker, Txt } from '@/components/ui';
-import { tracks } from '@/content';
+import { modules } from '@/content';
 import { TOOLS } from '@/content/types';
 import { TEXT_SIZES, useSettings } from '@/state/store';
 import { MAX_WIDTH, space } from '@/theme';
@@ -19,7 +19,7 @@ export default function Welcome() {
       <ScrollView contentContainerStyle={styles.content}>
         {page === 0 ? (
           <View style={styles.stack}>
-            <PoseScene pose="wave" back={tracks[0].color} size={260} />
+            <PoseScene pose="wave" back={modules[0].color} size={260} />
             <Txt size="hero">Hi, I’m Koala Bot.</Txt>
             <Txt>I’ll show you how to use AI at home and at work, in plain English. Each lesson takes about four minutes.</Txt>
             <Txt>You don’t need any experience.</Txt>

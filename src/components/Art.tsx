@@ -8,7 +8,7 @@ import { radius } from '@/theme';
 
 /**
  * Pictures for lesson steps. Each one shows the idea on its slide.
- * They sit on the track's pale color in both themes, so their colors are fixed.
+ * They sit on the module's pale color in both themes, so their colors are fixed.
  */
 const WIDTH = 320;
 const HEIGHT = 168;
@@ -152,6 +152,28 @@ function Card({ x, y, turn = 0, children }: At & { turn?: number; children?: Rea
 
 function Folder({ x, y, w = 130, h = 84, fill = GOLD }: At & { w?: number; h?: number; fill?: string }) {
   return <Path d={`M${x} ${y + 10}q0 -8 8 -8h34l10 12h${w - 60}q8 0 8 8v${h - 22}q0 8 -8 8h${16 - w}q-8 0 -8 -8z`} fill={fill} />;
+}
+
+/** One agent in a team: a face in a colored circle. */
+function Helper({ x, y, r = 22, fill = SKY }: At & { r?: number; fill?: string }) {
+  return (
+    <G transform={`translate(${x} ${y}) scale(${r / 22})`}>
+      <Circle r={22} fill={fill} stroke={PAPER} strokeWidth={4} />
+      <Circle cx={-7} cy={-3} r={2.8} fill={INK} />
+      <Circle cx={7} cy={-3} r={2.8} fill={INK} />
+      <Path d="M-8 6q8 7 16 0" stroke={INK} strokeWidth={3} strokeLinecap="round" fill="none" />
+    </G>
+  );
+}
+
+/** A plug with two pins pointing right. */
+function Plug({ x, y, fill = GREEN }: At & { fill?: string }) {
+  return (
+    <G transform={`translate(${x} ${y})`}>
+      <Path d="M34 -10H50M34 10H50" stroke={INK} strokeWidth={6} strokeLinecap="round" />
+      <Path d="M0 -14Q0 -22 8 -22H34V22H8Q0 22 0 14Z" fill={fill} />
+    </G>
+  );
 }
 
 const wave = (x: number, y: number, color: string) => (
@@ -952,6 +974,256 @@ const ART: Record<ArtName, ReactNode> = {
           Made with AI
         </Word>
       </G>
+    </G>
+  ),
+  // Plan, act, check, and round again.
+  agentLoop: (
+    <G>
+      <Path d="M112 42H208M252 74Q250 112 206 126M114 126Q70 112 68 74" stroke={INK} strokeWidth={5} strokeLinecap="round" fill="none" />
+      <Path d="M199 33L209 42L199 51M218 114L205 126L221 133M58 85L68 73L78 85" stroke={INK} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      {(
+        [
+          ['Plan', 26, 20, BLUE],
+          ['Act', 214, 20, GREEN],
+          ['Check', 120, 104, '#A3223C'],
+        ] as const
+      ).map(([word, x, y, fill]) => (
+        <G key={word} transform={`translate(${x} ${y})`}>
+          <Rect width={80} height={44} rx={12} fill={fill} />
+          <Word x={40} y={28} size={18} fill={PAPER} middle>
+            {word}
+          </Word>
+        </G>
+      ))}
+    </G>
+  ),
+  // A plan, waiting for your OK.
+  approvePlan: (
+    <G>
+      <Page x={60} y={16} w={116} h={136}>
+        <Word x={16} y={28} size={16}>
+          My plan
+        </Word>
+        {[0, 1, 2, 3].map((i) => (
+          <G key={i}>
+            <Circle cx={22} cy={50 + i * 22} r={6} fill={SKY} />
+            <Lines x={38} y={50 + i * 22} widths={[[60, 48, 62, 40][i]]} />
+          </G>
+        ))}
+      </Page>
+      <Rect x={200} y={42} width={78} height={38} rx={12} fill={GREEN} />
+      <Word x={239} y={67} size={18} fill={PAPER} middle>
+        OK
+      </Word>
+      <Rect x={202} y={94} width={74} height={34} rx={12} fill={PAPER} stroke={INK} strokeWidth={3} />
+      <Word x={239} y={117} size={16} middle>
+        Change
+      </Word>
+    </G>
+  ),
+  // The report gets written while you sleep.
+  nightShift: (
+    <G>
+      <Rect x={30} y={18} width={132} height={132} rx={8} fill="#2C3F5C" />
+      <Path d="M124 32A19 19 0 1 0 148 62A22 22 0 0 1 124 32Z" fill={GOLD} />
+      <Circle cx={56} cy={48} r={3} fill={PAPER} />
+      <Circle cx={76} cy={64} r={2.5} fill={PAPER} />
+      <Circle cx={52} cy={116} r={3} fill={PAPER} />
+      <Circle cx={134} cy={116} r={2.5} fill={PAPER} />
+      <Path d="M96 18V150M30 84H162" stroke={BROWN} strokeWidth={6} />
+      <Rect x={30} y={18} width={132} height={132} rx={8} fill="none" stroke={BROWN} strokeWidth={8} />
+      <Page x={198} y={28} w={92} h={112}>
+        <Path d="M0 30V8Q0 0 8 0H84Q92 0 92 8V30Z" fill={BLUE} />
+        <Word x={46} y={21} size={15} fill={PAPER} middle>
+          7:00
+        </Word>
+        <Lines x={14} y={48} widths={[64, 52, 62, 40]} gap={15} />
+      </Page>
+      <Check x={288} y={138} r={15} />
+    </G>
+  ),
+  // The lead agent hands parts of the job to helpers.
+  manyHelpers: (
+    <G>
+      <Path d="M160 62V84M60 104V84H260V104M160 84V104" stroke={INK} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <Helper x={160} y={40} r={30} fill={GOLD} />
+      <Helper x={60} y={124} r={24} />
+      <Helper x={160} y={124} r={24} fill={MINT} />
+      <Helper x={260} y={124} r={24} fill="#F7C6CE" />
+    </G>
+  ),
+  // Three parts at the same time, joined at the end.
+  splitUp: (
+    <G>
+      {[0, 1, 2].map((i) => (
+        <G key={i}>
+          <Helper x={46} y={32 + i * 52} r={20} fill={[SKY, MINT, '#F7C6CE'][i]} />
+          <Path d={`M78 ${32 + i * 52}H${[150, 122, 138][i]}`} stroke={[BLUE, LEAF, RED][i]} strokeWidth={10} strokeLinecap="round" />
+          <Path d={`M160 ${32 + i * 52}Q184 ${32 + i * 52} 196 ${70 + i * 14}`} stroke={INK} strokeWidth={4} strokeLinecap="round" fill="none" />
+        </G>
+      ))}
+      <Page x={208} y={28} w={84} h={112}>
+        <Lines x={14} y={26} widths={[54, 40]} color={BLUE} />
+        <Lines x={14} y={56} widths={[50, 54]} color={LEAF} />
+        <Lines x={14} y={86} widths={[54, 34]} color={RED} />
+      </Page>
+    </G>
+  ),
+  // A long report gets shorter at each stage.
+  passAlong: (
+    <G>
+      {[0, 1, 2].map((i) => (
+        <G key={i}>
+          <Page x={28 + i * 104} y={[14, 26, 44][i]} w={58} h={[82, 70, 52][i]}>
+            <Lines x={11} y={16} widths={[[36, 30, 36, 28, 34], [36, 28, 34, 24], [36, 24]][i]} color={[LINE, BLUE, LEAF][i]} />
+          </Page>
+          <Helper x={57 + i * 104} y={130} r={20} fill={[SKY, MINT, '#F7C6CE'][i]} />
+        </G>
+      ))}
+      <Arrow x={96} y={76} w={24} />
+      <Arrow x={200} y={76} w={24} />
+    </G>
+  ),
+  // One writes, the other checks and sends it back.
+  makeCheck: (
+    <G>
+      <Helper x={50} y={84} r={28} />
+      <Helper x={270} y={84} r={28} fill={GOLD} />
+      <Page x={122} y={36} w={76} h={96}>
+        <Lines x={13} y={20} widths={[50, 42, 50, 36, 48]} gap={15} />
+        <Path d="M12 50H56" stroke={RED} strokeWidth={3.5} strokeLinecap="round" />
+      </Page>
+      <Path d="M56 44Q160 -10 258 42M264 126Q160 178 62 128" stroke={INK} strokeWidth={5} strokeLinecap="round" fill="none" />
+      <Path d="M256 28L260 43L245 45M66 143L60 127L76 124" stroke={INK} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </G>
+  ),
+  // Three tries at the same thing, and one is picked.
+  compareTries: (
+    <G>
+      {[0, 1, 2].map((i) => (
+        <Page key={i} x={34 + i * 90} y={i === 1 ? 22 : 40} w={72} h={94}>
+          <Path d={['M36 14L58 46H14Z', 'M36 14L43 28L58 30L47 41L50 56L36 48L22 56L25 41L14 30L29 28Z', 'M18 16H54V48H18Z'][i]} fill={[SKY, GOLD, MINT][i]} />
+          <Lines x={12} y={68} widths={[48, 32]} />
+        </Page>
+      ))}
+      <Rect x={118} y={16} width={84} height={106} rx={12} fill="none" stroke={GREEN} strokeWidth={5} />
+      <Check x={160} y={140} r={16} />
+    </G>
+  ),
+  // Different apps, all with the same socket.
+  onePlug: (
+    <G>
+      <Path d="M0 84H52" stroke={GREEN} strokeWidth={9} />
+      <Plug x={50} y={84} />
+      <Arrow x={118} y={84} w={26} />
+      {[0, 1, 2].map((i) => (
+        <G key={i} transform={`translate(172 ${10 + i * 52})`}>
+          <Rect width={112} height={44} rx={9} fill={PAPER} />
+          <Rect x={10} y={8} width={16} height={28} rx={5} fill={INK} />
+          <Circle cx={18} cy={16} r={2.6} fill={PAPER} />
+          <Circle cx={18} cy={28} r={2.6} fill={PAPER} />
+          <Rect x={42} y={10} width={24} height={24} rx={5} fill={[RED, GOLD, BLUE][i]} />
+          <Lines x={76} y={18} widths={[26, 18]} gap={10} thick={4} />
+        </G>
+      ))}
+    </G>
+  ),
+  // The question to read before you tap.
+  allowOnce: (
+    <Page x={62} y={14} w={196} h={138}>
+      <Word x={98} y={30} size={16} middle>
+        Send this email?
+      </Word>
+      <Lines x={24} y={50} widths={[148, 110]} gap={13} />
+      <Rect x={20} y={78} width={156} height={24} rx={8} fill={GREEN} />
+      <Word x={98} y={95} size={14} fill={PAPER} middle>
+        Allow once
+      </Word>
+      <Rect x={20} y={107} width={156} height={23} rx={8} fill={PAPER} stroke={LINE} strokeWidth={3} />
+      <Word x={98} y={123} size={14} middle>
+        Always allow
+      </Word>
+    </Page>
+  ),
+  // Open the door and the light comes on.
+  fridgeLight: (
+    <G>
+      <Rect x={42} y={16} width={88} height={138} rx={9} fill="#5E8CA3" />
+      <Path d="M42 62H130" stroke="#8FB6C9" strokeWidth={4} />
+      <Path d="M118 32V50M118 74V104" stroke={PAPER} strokeWidth={6} strokeLinecap="round" />
+      <Arrow x={144} y={84} w={26} />
+      <Path d="M264 16L300 30V148L264 154Z" fill="#8FB6C9" />
+      <Rect x={184} y={16} width={84} height={138} rx={9} fill="#5E8CA3" />
+      <Rect x={191} y={23} width={70} height={124} rx={4} fill="#FFF3C4" />
+      <Path d="M226 40L196 100H256Z" fill="#FFE27A" />
+      <Path d="M191 100H261" stroke="#8FB6C9" strokeWidth={4} />
+      <Circle cx={226} cy={35} r={9} fill={GOLD} />
+      <Rect x={202} y={118} width={18} height={26} rx={3} fill={BLUE} />
+      <Circle cx={240} cy={133} r={11} fill={RED} />
+    </G>
+  ),
+  // Read a hook closely before trusting it.
+  checkHook: (
+    <G>
+      <Page x={52} y={18} w={156} h={132}>
+        <Path d="M0 24V8Q0 0 8 0H148Q156 0 156 8V24Z" fill={INK} />
+        <Word x={14} y={17} size={13} fill={PAPER}>
+          When it starts
+        </Word>
+        <Lines x={16} y={42} widths={[86, 64]} gap={14} color={BLUE} />
+        <Rect x={12} y={70} width={132} height={26} rx={5} fill="#F7C6CE" />
+        <Word x={20} y={88} size={13} fill="#A3223C">
+          Delete all files
+        </Word>
+        <Lines x={16} y={112} widths={[74]} color={BLUE} />
+      </Page>
+      <Magnifier x={204} y={101} r={30} />
+    </G>
+  ),
+  // Things it has noted about you.
+  memoryNotes: (
+    <G>
+      {(
+        [
+          ['Two kids', 28, 26, -5, '#FBE3A0'],
+          ['Uses Excel', 116, 40, 3, MINT],
+          ['No nuts', 206, 24, -3, '#F7C6CE'],
+        ] as const
+      ).map(([word, x, y, turn, fill]) => (
+        <Page key={word} x={x} y={y} w={86} h={86} turn={turn} fill={fill}>
+          <Word x={43} y={36} size={14} middle>
+            {word}
+          </Word>
+          <Lines x={16} y={54} widths={[54, 36]} color={INK} thick={3} />
+          <Circle cx={43} cy={6} r={6} fill={RED} />
+        </Page>
+      ))}
+      <Pencil x={250} y={150} turn={62} length={40} />
+    </G>
+  ),
+  // Words on one side, a working chore chart on the other.
+  smallApp: (
+    <G>
+      <Bubble x={24} y={44} w={116} h={60} fill={GREEN}>
+        <Word x={58} y={26} size={15} fill={PAPER} middle>
+          Make a
+        </Word>
+        <Word x={58} y={45} size={15} fill={PAPER} middle>
+          chore chart
+        </Word>
+      </Bubble>
+      <Arrow x={152} y={80} w={24} />
+      <Page x={192} y={16} w={100} h={136}>
+        <Path d="M0 24V8Q0 0 8 0H92Q100 0 100 8V24Z" fill={BLUE} />
+        {[0, 1, 2].map((i) => (
+          <G key={i}>
+            {i < 2 ? <Check x={24} y={46 + i * 28} r={10} /> : <Circle cx={24} cy={46 + i * 28} r={9} fill="none" stroke={LINE} strokeWidth={3} />}
+            <Lines x={44} y={46 + i * 28} widths={[[42, 34, 40][i]]} />
+          </G>
+        ))}
+        <Rect x={14} y={118} width={72} height={8} rx={4} fill="#E5ECEB" />
+        <Rect x={14} y={118} width={48} height={8} rx={4} fill={GOLD} />
+      </Page>
     </G>
   ),
   // Two or three jobs, every week.

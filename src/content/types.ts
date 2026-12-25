@@ -1,9 +1,9 @@
 export type ToolId = 'claude' | 'chatgpt' | 'gemini';
 
-export type TrackId = 'basics' | 'asking' | 'safety' | 'everyday' | 'work' | 'skills' | 'further';
+export type ModuleId = 'basics' | 'asking' | 'safety' | 'everyday' | 'work' | 'spreadsheets' | 'skills' | 'agents' | 'connect' | 'further';
 
 /** Koala poses drawn in components/Koala.tsx */
-export type Pose = 'wave' | 'chat' | 'shield' | 'mug' | 'laptop' | 'recipe' | 'telescope' | 'cheer';
+export type Pose = 'wave' | 'chat' | 'shield' | 'mug' | 'laptop' | 'sheet' | 'recipe' | 'clipboard' | 'plug' | 'telescope' | 'cheer';
 
 /** Pictures drawn in components/Art.tsx. A step shows its picture only when the words still fit on one screen with it. */
 export type ArtName =
@@ -55,6 +55,20 @@ export type ArtName =
   | 'hiddenOrder'
   | 'receipts'
   | 'labelPicture'
+  | 'agentLoop'
+  | 'approvePlan'
+  | 'nightShift'
+  | 'manyHelpers'
+  | 'splitUp'
+  | 'passAlong'
+  | 'makeCheck'
+  | 'compareTries'
+  | 'onePlug'
+  | 'allowOnce'
+  | 'fridgeLight'
+  | 'checkHook'
+  | 'memoryNotes'
+  | 'smallApp'
   | 'weeklyHabit';
 
 /**
@@ -82,8 +96,9 @@ export type Lesson = {
   recap: string[];
 };
 
-export type Track = {
-  id: TrackId;
+/** A group of lessons on one topic. */
+export type Module = {
+  id: ModuleId;
   title: string;
   summary: string;
   pose: Pose;

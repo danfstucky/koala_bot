@@ -10,7 +10,8 @@ Read this first when picking the work back up. Tick items only when the file is 
 - Text uses the phone's own font. No decorative fonts: they made the app look AI-made.
 - Copy should sound like a person wrote it: no em dashes, no "X, not Y" or "No X, no Y" slogans, no clipped one-liners, and use contractions.
 - Illustrations are SVG code (`src/components/Koala.tsx` and `Art.tsx`), so they scale and need no image files.
-- Koalas are for the home, track, welcome and end-of-lesson screens. Teaching steps use a picture of the idea itself (`art` on a `read` step), only where one helps. It is left out when the words need the room.
+- Lessons are grouped into modules by topic, with names that say what's inside. The Find screen lists every lesson by module and searches the full text of each lesson plus its glossary words, with title matches first (`src/content/search.ts`).
+- Koalas are for the home, module, welcome and end-of-lesson screens. Teaching steps use a picture of the idea itself (`art` on a `read` step), only where one helps. It is left out when the words need the room.
 - Lists for reading are flat with leaf marks. Only quiz answers look pressable: a tinted screen, a "Your turn" tag, raised boxes with circles, then "Check answer".
 
 - Saved place and quiz answers are keyed by the step's heading, so steps can be added or moved. Rewording a heading only sends a reader part-way through that lesson back to its start.
@@ -20,10 +21,10 @@ Read this first when picking the work back up. Tick items only when the file is 
 ## Checklist
 - [x] Design system (`src/theme`)
 - [x] Lesson format (`src/content/types.ts`)
-- [x] Tracks: 1 basics, 2 asking, 3 safety, 4 everyday, 5 work, 6 skills, 7 further
+- [x] Modules: 1 basics, 2 asking, 3 safety, 4 everyday, 5 work, 6 spreadsheets, 7 skills, 8 agents, 9 connect (MCP and hooks), 10 further
 - [x] Prompt library, glossary
 - [x] Koala illustrations, app icon, splash
-- [x] Screens: welcome, learn, track, lesson, prompts, words, settings
+- [x] Screens: welcome, learn, find, module, lesson, prompts, words, settings
 - [x] Typecheck, lint, tests (`src/__tests__`, including the lesson checks), screenshots
 
 ## Not done yet

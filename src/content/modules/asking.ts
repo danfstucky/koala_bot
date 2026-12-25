@@ -1,8 +1,8 @@
-import type { Track } from '../types';
+import type { Module } from '../types';
 
-export const asking: Track = {
+export const asking: Module = {
   id: 'asking',
-  title: 'Ask for what you want',
+  title: 'Writing good prompts',
   summary: 'How to word a request so you get a useful answer.',
   pose: 'chat',
   color: '#F6C9CF',

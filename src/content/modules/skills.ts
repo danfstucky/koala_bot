@@ -1,8 +1,8 @@
-import type { Track } from '../types';
+import type { Module } from '../types';
 
-export const skills: Track = {
+export const skills: Module = {
   id: 'skills',
-  title: 'Skills',
+  title: 'Build your own Skills',
   summary: 'Save your instructions so you don’t have to repeat them.',
   pose: 'recipe',
   color: '#F9C9A4',

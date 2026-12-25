@@ -1,8 +1,8 @@
-import type { Track } from '../types';
+import type { Module } from '../types';
 
-export const basics: Track = {
+export const basics: Module = {
   id: 'basics',
-  title: 'Meet AI',
+  title: 'AI basics',
   summary: 'What it is, what it can do, and your first conversation.',
   pose: 'wave',
   color: '#BFE0D4',
