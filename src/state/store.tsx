@@ -8,7 +8,7 @@ import type { Review } from '@/content/review';
 import { TOOL_IDS, type ToolId } from '@/content/types';
 import { palettes, type Colors } from '@/theme';
 
-export const KEY = 'koala-bot.v1';
+export const KEY = 'koalafied-ai.v1';
 /** Saved data we could not read is copied here before a fresh start. */
 export const UNREADABLE_KEY = `${KEY}.unreadable`;
 

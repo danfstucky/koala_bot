@@ -22,7 +22,7 @@ Read this first when picking the work back up. Tick items only when the file is 
 - Prompts with [brackets] show a form (`src/content/blanks.ts`), and the copied prompt has the answers in it. Empty blanks keep their brackets. `[paste…]` never becomes a field, because long text is easier to paste into the assistant. What people type isn't saved.
 - The quick review (`src/content/review.ts`) is one slim row on the home screen, under the next lesson, and only shows when it has questions to ask. It uses the final quiz's questions, three a day at most, from lessons finished at least a day ago. A missed question comes back after a day, even if that makes the review shorter than three. A right one comes back after two weeks. There are no streaks or reminders.
 - Read aloud uses the phone's own voice (`expo-speech`), one step at a time. It never starts by itself, and stops when the step changes or the reader leaves. Starting again on the same step picks up from the paragraph or list item it was stopped in.
-- If saved progress can't be read, the app never writes over it. Unreadable data is copied to `koala-bot.v1.unreadable` first.
+- If saved progress can't be read, the app never writes over it. Unreadable data is copied to `koalafied-ai.v1.unreadable` first.
 - Progress is not backed up to iCloud or Google Drive, to match "Saved on this device only" in Settings. A new phone starts fresh.
 
 ## Checklist

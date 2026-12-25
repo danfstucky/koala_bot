@@ -73,9 +73,9 @@ export default function Settings() {
       </View>
 
       <View style={styles.group}>
-        <Txt size="heading">About Koala Bot</Txt>
+        <Txt size="heading">About Koalafied AI</Txt>
         <Txt color="inkSoft">
-          Koala Bot is independent. It is not made or endorsed by Anthropic, Google, Microsoft or OpenAI. Claude, Copilot, Gemini, ChatGPT and other product names belong to their owners.
+          Koalafied AI is independent. It is not made or endorsed by Anthropic, Google, Microsoft or OpenAI. Claude, Copilot, Gemini, ChatGPT and other product names belong to their owners.
         </Txt>
         <Txt color="inkSoft">Product steps were last checked in {FACTS_CHECKED}. Lessons are for general learning, not medical, legal or financial advice.</Txt>
       </View>

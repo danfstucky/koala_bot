@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Koala Bot",
-    "slug": "koala-bot",
+    "name": "Koalafied AI",
+    "slug": "koalafied-ai",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "koalabot",
+    "scheme": "koalafiedai",
     "userInterfaceStyle": "automatic",
     "android": {
       "allowBackup": false,

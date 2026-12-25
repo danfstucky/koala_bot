@@ -1,4 +1,4 @@
-# Koala Bot
+# Koalafied AI
 
 A mobile app that teaches everyday people how to use AI, in plain English. It has 74 short lessons in 12 modules, from "what is AI?" to everyday job tasks, coding tools like Claude Code and Codex, building your own Skills, running several agents and connecting apps with MCP, with examples from Claude (Anthropic), ChatGPT (OpenAI) and Gemini (Google).
 
@@ -39,4 +39,4 @@ npm run check:content   # just the lesson checks: broken links, bad quiz answers
 
 AI products change often. Steps that name buttons or plans are in `how` steps inside `src/content/modules`. After checking them against each company's help pages, update `FACTS_CHECKED` in `src/content/types.ts`.
 
-Koala Bot is independent and is not endorsed by Anthropic, Google or OpenAI.
+Koalafied AI is independent and is not endorsed by Anthropic, Google or OpenAI.
