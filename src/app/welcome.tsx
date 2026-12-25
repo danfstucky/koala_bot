@@ -21,7 +21,7 @@ export default function Welcome() {
           <View style={styles.stack}>
             <PoseScene pose="wave" back={modules[0].color} size={260} />
             <Txt size="hero">Welcome to Koalafied AI</Txt>
-            <Txt>I’ll show you how to use AI at home and at work, in plain English. Each lesson takes about four minutes.</Txt>
+            <Txt>I’ll show you how to use AI at home and at work, one small step at a time. The lessons are easy to follow and take about four minutes each.</Txt>
             <Txt>You don’t need any experience.</Txt>
           </View>
         ) : (
