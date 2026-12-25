@@ -243,7 +243,7 @@ export const connect: Module = {
         {
           kind: 'read',
           title: 'You don’t have to write code',
-          body: ['A hook is a few lines in a settings file. Your agent can write them for you, and explain what they do.', 'This lesson is for people using Claude Code, Codex or Antigravity on a computer. If that isn’t you, read on to see how it works, or skip ahead.'],
+          body: ['A hook is a few lines in a settings file. Your agent can write them for you, and explain what they do.', 'This lesson is for people using Claude Code, Codex or Antigravity on a computer. They’re covered in the **Coding tools** module. If that isn’t you, read on to see how it works, or skip ahead.'],
         },
         {
           kind: 'list',

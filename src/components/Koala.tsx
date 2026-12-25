@@ -90,6 +90,16 @@ const POSES: Record<Pose, ReactNode> = {
       <Path d="M100 152C108 146 115 154 100 167C85 154 92 146 100 152Z" fill="#B9E3D4" />
     </G>
   ),
+  briefcase: (
+    <G>
+      <Path d="M86 142V135Q86 129 92 129H108Q114 129 114 135V142" stroke="#6B3E26" strokeWidth={6} fill="none" />
+      <Rect x={62} y={140} width={76} height={50} rx={8} fill="#A6702A" />
+      <Path d="M62 160H138" stroke="#6B3E26" strokeWidth={4} />
+      <Rect x={92} y={153} width={16} height={14} rx={3} fill={GOLD} />
+      <Arm d="M60 144Q46 158 62 168" />
+      <Arm d="M140 144Q154 158 138 168" />
+    </G>
+  ),
   sheet: (
     <G>
       <Rect x={62} y={130} width={76} height={58} rx={6} fill={PAPER} />
@@ -119,6 +129,16 @@ const POSES: Record<Pose, ReactNode> = {
       <Path d="M97 149H121M97 163H115M97 177H121" stroke="#B9C4C4" strokeWidth={4.5} strokeLinecap="round" />
       <Arm d="M60 144Q48 156 66 162" />
       <Arm d="M140 144Q152 156 134 162" />
+    </G>
+  ),
+  code: (
+    <G>
+      <Rect x={62} y={130} width={76} height={58} rx={7} fill={INK} />
+      <Path d="M62 141V137Q62 130 69 130H131Q138 130 138 137V141Z" fill="#5D707A" />
+      <Path d="M86 153L76 163L86 173M114 153L124 163L114 173" stroke={GOLD} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <Path d="M104 150L96 176" stroke={PAPER} strokeWidth={5} strokeLinecap="round" />
+      <Arm d="M58 144Q46 156 62 164" />
+      <Arm d="M142 144Q154 156 138 164" />
     </G>
   ),
   plug: (

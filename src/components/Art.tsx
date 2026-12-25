@@ -1226,6 +1226,349 @@ const ART: Record<ArtName, ReactNode> = {
       </Page>
     </G>
   ),
+  // A box of things the AI can pick up and use.
+  toolbox: (
+    <G>
+      <Path d="M126 78V62Q126 52 136 52H184Q194 52 194 62V78" stroke={INK} strokeWidth={8} fill="none" />
+      <Rect x={66} y={74} width={188} height={78} rx={10} fill={RED} />
+      <Path d="M66 100H254" stroke={INK} strokeOpacity={0.25} strokeWidth={5} />
+      <Rect x={148} y={91} width={24} height={18} rx={4} fill={GOLD} />
+      <Page x={24} y={16} w={64} h={48} turn={-7}>
+        <Circle cx={27} cy={20} r={10} fill="none" stroke={BLUE} strokeWidth={5} />
+        <Path d="M35 28L44 37" stroke={BLUE} strokeWidth={6} strokeLinecap="round" />
+      </Page>
+      <Page x={128} y={6} w={64} h={40}>
+        <Word x={32} y={27} size={18} middle>
+          2 + 2
+        </Word>
+      </Page>
+      <Page x={232} y={16} w={64} h={48} turn={7}>
+        <Path d="M0 14V8Q0 0 8 0H56Q64 0 64 8V14Z" fill={GREEN} />
+        <Path d="M12 24H26M12 35H26M38 24H52M38 35H52" stroke={LINE} strokeWidth={6} strokeLinecap="round" />
+      </Page>
+    </G>
+  ),
+  // The line that shows it searched, with its links.
+  searchUsed: (
+    <G>
+      <Bubble x={44} y={16} w={232} h={118}>
+        <Circle cx={24} cy={24} r={8} fill="none" stroke={BLUE} strokeWidth={4} />
+        <Path d="M30 30L37 37" stroke={BLUE} strokeWidth={5} strokeLinecap="round" />
+        <Word x={48} y={30} size={16} fill={BLUE}>
+          Searched the web
+        </Word>
+        <Lines x={18} y={54} widths={[192, 168]} gap={14} />
+        {[0, 1].map((i) => (
+          <G key={i}>
+            <Rect x={18 + i * 86} y={84} width={76} height={22} rx={11} fill={SKY} />
+            <Lines x={32 + i * 86} y={95} widths={[48]} color={BLUE} />
+          </G>
+        ))}
+      </Bubble>
+    </G>
+  ),
+  // Three piles for the week's tasks.
+  taskSort: (
+    <G>
+      {(
+        [
+          ['Draft', 24, MINT, 3],
+          ['Think', 120, '#FBE3A0', 2],
+          ['Keep', 216, '#F7C6CE', 2],
+        ] as const
+      ).map(([word, x, fill, count]) => (
+        <G key={word}>
+          <Rect x={x} y={14} width={80} height={140} rx={10} fill={PAPER} fillOpacity={0.6} />
+          <Word x={x + 40} y={38} size={17} middle>
+            {word}
+          </Word>
+          {Array.from({ length: count }, (_, i) => (
+            <G key={i}>
+              <Rect x={x + 9} y={50 + i * 33} width={62} height={26} rx={5} fill={fill} />
+              <Lines x={x + 19} y={63 + i * 33} widths={[[42, 32, 38][i]]} color={INK} thick={3} />
+            </G>
+          ))}
+        </G>
+      ))}
+    </G>
+  ),
+  // One page about your job, added to every request.
+  jobBrief: (
+    <G>
+      <Page x={42} y={16} w={104} h={134} turn={-3}>
+        <Path d="M0 28V8Q0 0 8 0H96Q104 0 104 8V28Z" fill={BLUE} />
+        <Word x={52} y={20} size={15} fill={PAPER} middle>
+          My job
+        </Word>
+        <Lines x={14} y={46} widths={[74, 60, 76, 50, 68, 40]} gap={15} />
+      </Page>
+      <Path d="M168 84H190M179 73V95" stroke={INK} strokeWidth={6} strokeLinecap="round" />
+      <Bubble x={212} y={48} w={78} h={56} fill={GREEN}>
+        <Lines x={14} y={20} widths={[50, 34]} gap={16} color={PAPER} />
+      </Bubble>
+    </G>
+  ),
+  // The offer you decided on goes into the reply.
+  customerReply: (
+    <G>
+      <Bubble x={26} y={16} w={130} h={52}>
+        <Word x={65} y={32} size={15} middle>
+          It’s scratched!
+        </Word>
+      </Bubble>
+      <Bubble x={128} y={84} w={166} h={58} fill={GREEN} mine>
+        <Word x={83} y={25} size={15} fill={PAPER} middle>
+          Swap on Tuesday
+        </Word>
+        <Word x={83} y={45} size={15} fill={PAPER} middle>
+          or $40 back?
+        </Word>
+      </Bubble>
+      <Check x={128} y={86} r={14} fill={GOLD} />
+    </G>
+  ),
+  // One line found in a thick document.
+  longDocument: (
+    <G>
+      {[3, 2, 1].map((i) => (
+        <Page key={i} x={64 + i * 9} y={14 + i * 5} w={108} h={128} />
+      ))}
+      <Page x={64} y={14} w={108} h={128}>
+        <Rect x={9} y={54} width={90} height={22} rx={4} fill="#FBE3A0" />
+        <Lines x={14} y={18} widths={[78, 70, 80, 62, 72, 80, 48]} gap={15.5} />
+      </Page>
+      <Path d="M172 79H206" stroke={GOLD} strokeWidth={5} strokeLinecap="round" />
+      <Rect x={206} y={58} width={84} height={42} rx={10} fill={BLUE} />
+      <Word x={248} y={85} size={17} fill={PAPER} middle>
+        Page 34
+      </Word>
+    </G>
+  ),
+  // Two options on the scales.
+  weighUp: (
+    <G>
+      <Path d="M160 28V138M116 146H204" stroke={BROWN} strokeWidth={9} strokeLinecap="round" />
+      <Path d="M76 60L244 36" stroke={BROWN} strokeWidth={8} strokeLinecap="round" />
+      <Circle cx={160} cy={47} r={9} fill={GOLD} />
+      <Path d="M76 60L48 106H104ZM244 36L216 82H272Z" stroke={INK} strokeWidth={3} strokeLinejoin="round" fill="none" />
+      <Path d="M42 106H110Q104 128 76 128Q48 128 42 106Z" fill={GREEN} />
+      <Path d="M210 82H278Q272 104 244 104Q216 104 210 82Z" fill={BLUE} />
+      <Rect x={60} y={80} width={32} height={26} rx={4} fill={RED} />
+      <Rect x={234} y={64} width={20} height={18} rx={4} fill={GOLD} />
+    </G>
+  ),
+  // Steps that lead up to a finish date.
+  projectPlan: (
+    <Page x={34} y={16} w={252} h={136}>
+      <Path d="M70 14V122M126 14V122M182 14V122" stroke="#E5ECEB" strokeWidth={3} />
+      {[0, 1, 2, 3].map((i) => (
+        <Rect key={i} x={[16, 58, 96, 150][i]} y={18 + i * 27} width={[62, 70, 84, 60][i]} height={18} rx={9} fill={[SKY, GOLD, LEAF, RED][i]} />
+      ))}
+      <Path d="M226 122V20" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+      <Path d="M226 20H248L241 31L248 42H226Z" fill={GREEN} />
+    </Page>
+  ),
+  // Spoken notes become numbered steps.
+  howToGuide: (
+    <G>
+      <Bubble x={26} y={46} w={98} h={66} fill={SKY}>
+        {wave(24, 33, BLUE)}
+      </Bubble>
+      <Arrow x={138} y={82} w={28} />
+      <Page x={184} y={16} w={108} h={136}>
+        {[1, 2, 3, 4].map((n) => (
+          <G key={n}>
+            <Circle cx={22} cy={-6 + n * 30} r={11} fill={ORANGE} />
+            <Word x={22} y={-1 + n * 30} size={14} fill={PAPER} middle>
+              {String(n)}
+            </Word>
+            <Lines x={44} y={-6 + n * 30} widths={[[48, 36, 46, 30][n - 1]]} />
+          </G>
+        ))}
+      </Page>
+    </G>
+  ),
+  // Loose comments, put into groups.
+  sortComments: (
+    <G>
+      {[
+        [30, 22, 0],
+        [66, 48, 1],
+        [14, 74, 2],
+        [72, 75, 0],
+        [70, 100, 0],
+        [28, 126, 1],
+      ].map(([x, y, c]) => (
+        <Rect key={y} x={x} y={y} width={50} height={20} rx={10} fill={[RED, GOLD, BLUE][c]} />
+      ))}
+      <Arrow x={138} y={84} w={28} />
+      {[0, 1, 2].map((row) => (
+        <G key={row}>
+          <Rect x={186} y={14 + row * 48} width={110} height={42} rx={9} fill={PAPER} />
+          {Array.from({ length: 3 - row }, (_, i) => (
+            <Rect key={i} x={196 + i * 31} y={27 + row * 48} width={26} height={16} rx={8} fill={[RED, GOLD, BLUE][row]} />
+          ))}
+        </G>
+      ))}
+    </G>
+  ),
+  // Marks on a draft, for you to fix.
+  redPen: (
+    <G>
+      <Page x={92} y={12} w={124} h={142}>
+        <Lines x={16} y={22} widths={[60]} color={INK} />
+        <Lines x={16} y={44} widths={[90, 82, 92, 70, 86, 54]} gap={16} />
+        <Ellipse cx={82} cy={60} rx={25} ry={10} fill="none" stroke={RED} strokeWidth={4} />
+        <Path d="M16 100q6 -6 12 0t12 0t12 0t12 0" stroke={RED} strokeWidth={4} strokeLinecap="round" fill="none" />
+      </Page>
+      <Pencil x={176} y={112} turn={58} length={50} />
+    </G>
+  ),
+  // A practice conversation, with some pushback.
+  practiceTalk: (
+    <G>
+      <Helper x={54} y={116} r={30} fill={GOLD} />
+      <Helper x={266} y={116} r={30} />
+      <Bubble x={44} y={18} w={106} h={50} fill={GREEN}>
+        <Word x={53} y={31} size={15} fill={PAPER} middle>
+          Can we talk?
+        </Word>
+      </Bubble>
+      <Bubble x={170} y={18} w={106} h={50} mine>
+        <Word x={53} y={31} size={15} middle>
+          I’m busy.
+        </Word>
+      </Bubble>
+    </G>
+  ),
+  // What the AI did, and what Priya did.
+  whoDidWhat: (
+    <G>
+      {(
+        [
+          ['AI', 30, BLUE, ['Sorting', 'Table', 'Draft']],
+          ['Priya', 168, GREEN, ['Facts', 'Checks', 'Decision']],
+        ] as const
+      ).map(([who, x, fill, jobs]) => (
+        <Page key={who} x={x} y={14} w={122} h={138}>
+          <Path d="M0 32V8Q0 0 8 0H114Q122 0 122 8V32Z" fill={fill} />
+          <Word x={61} y={22} size={16} fill={PAPER} middle>
+            {who}
+          </Word>
+          {jobs.map((job, i) => (
+            <G key={job}>
+              <Check x={22} y={54 + i * 30} r={9} />
+              <Word x={40} y={59 + i * 30}>
+                {job}
+              </Word>
+            </G>
+          ))}
+        </Page>
+      ))}
+    </G>
+  ),
+  // A resume, with a good line picked out.
+  resume: (
+    <G>
+      <Page x={100} y={10} w={120} h={146}>
+        <Circle cx={28} cy={28} r={15} fill={SKY} />
+        <Path d="M18 38Q28 24 38 38" fill={BLUE} />
+        <Circle cx={28} cy={23} r={6} fill={BLUE} />
+        <Lines x={54} y={22} widths={[50, 34]} color={INK} />
+        <Lines x={14} y={60} widths={[88, 76]} gap={14} />
+        <Rect x={9} y={84} width={102} height={22} rx={5} fill={MINT} />
+        <Lines x={16} y={95} widths={[86]} color={GREEN} />
+        <Lines x={14} y={118} widths={[80, 60]} gap={14} />
+      </Page>
+      <Check x={226} y={105} r={15} />
+    </G>
+  ),
+  // It works on the files in one folder.
+  codeAgent: (
+    <G>
+      <Helper x={62} y={84} r={32} />
+      <Arrow x={106} y={84} w={32} />
+      <Page x={176} y={16} w={62} h={74} turn={-6}>
+        <Word x={31} y={34} size={18} fill={BLUE} middle>
+          {'</>'}
+        </Word>
+      </Page>
+      <Page x={228} y={18} w={54} h={74} turn={7}>
+        <Lines x={10} y={18} widths={[34, 26]} color={LEAF} />
+      </Page>
+      <Folder x={160} y={62} w={134} h={88} />
+    </G>
+  ),
+  // A new folder, away from everything else.
+  projectFiles: (
+    <G>
+      <Folder x={30} y={42} w={110} h={76} fill="#8FA9B8" />
+      <Cross x={134} y={114} r={15} />
+      <Word x={85} y={142} size={14} middle>
+        Documents
+      </Word>
+      <Folder x={180} y={42} w={110} h={76} />
+      <Check x={284} y={114} r={15} />
+      <Word x={235} y={142} size={14} middle>
+        first project
+      </Word>
+    </G>
+  ),
+  // Camera names become useful names.
+  renameFiles: (
+    <G>
+      {(
+        [
+          ['IMG_4021', 'Beach 1'],
+          ['IMG_4022', 'Beach 2'],
+          ['IMG_4023', 'Picnic 1'],
+        ] as const
+      ).map(([before, after], i) => (
+        <G key={before}>
+          <Rect x={28} y={16 + i * 48} width={104} height={38} rx={8} fill={PAPER} />
+          <Word x={80} y={40 + i * 48} size={14} fill="#5D707A" middle>
+            {before}
+          </Word>
+          <Arrow x={144} y={35 + i * 48} w={26} />
+          <Rect x={184} y={16 + i * 48} width={108} height={38} rx={8} fill={PAPER} stroke={LEAF} strokeWidth={4} />
+          <Word x={238} y={40 + i * 48} middle>
+            {after}
+          </Word>
+        </G>
+      ))}
+    </G>
+  ),
+  // A note in the folder that it reads every time.
+  instructionFile: (
+    <G>
+      <Page x={92} y={10} w={136} h={104}>
+        <Word x={68} y={26} size={15} fill={BLUE} middle>
+          AGENTS.md
+        </Word>
+        <Lines x={18} y={44} widths={[98, 78, 90]} gap={15} />
+      </Page>
+      <Folder x={70} y={76} w={180} h={78} />
+      <Helper x={274} y={48} r={22} />
+    </G>
+  ),
+  // Go back to the last version that worked.
+  savePoints: (
+    <G>
+      <Path d="M52 96H268" stroke={INK} strokeWidth={6} strokeLinecap="round" />
+      {[0, 1, 2].map((i) => (
+        <Check key={i} x={56 + i * 70} y={96} r={18} />
+      ))}
+      <Cross x={266} y={96} r={18} />
+      <Path d="M262 66Q232 26 202 64" stroke={RED} strokeWidth={5} strokeLinecap="round" fill="none" />
+      <Path d="M202 48V65H218" stroke={RED} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <Word x={196} y={142} middle>
+        Works
+      </Word>
+      <Word x={266} y={142} middle>
+        Broken
+      </Word>
+    </G>
+  ),
   // Two or three jobs, every week.
   weeklyHabit: (
     <Page x={56} y={18} w={208} h={134}>

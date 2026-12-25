@@ -112,7 +112,7 @@ export const further: Module = {
           tools: {
             claude: ['Start a new chat.', 'Open the **+** menu and choose **Research**. It needs a paid plan.', 'Web search is available on the free plan too.'],
             chatgpt: ['Start a new chat.', 'Open the **+** menu and choose **Deep research**.', 'How many you can run depends on your plan.'],
-            gemini: ['Start a new chat.', 'Open the tools menu and choose **Deep Research**.', 'Look over its plan, then start.'],
+            gemini: ['Start a new chat.', 'Click **Add files** and choose **Deep Research**.', 'Look over its plan, then start.'],
           },
         },
         {
@@ -206,7 +206,7 @@ export const further: Module = {
           tools: {
             claude: ['In a chat, ask: “Make an interactive chore chart.”', 'It opens beside the chat as an **artifact**, on free and paid plans.', 'Ask for changes, then share it if you want to.'],
             chatgpt: ['Ask: “Build a site with a chore chart.”', 'This uses **ChatGPT Sites**, which needs a paid plan such as Plus.', 'Look at the preview and ask for changes. New sites are private until you share them.'],
-            gemini: ['Start a new chat and choose **Canvas** from the tools.', 'Ask: “Make an interactive chore chart.”', 'Try it in the panel and ask for changes.'],
+            gemini: ['Start a new chat, click **Add files** and choose **Canvas**.', 'Ask: “Make an interactive chore chart.”', 'Try it in the panel and ask for changes.'],
           },
         },
         {
@@ -228,7 +228,7 @@ export const further: Module = {
         {
           kind: 'read',
           title: 'Know when to get help',
-          body: ['Small tools for home, school or a club are a great place to start. Keep private details out of anything you share with a link.', 'If it will take payments, store customer details or give medical advice, have a professional build it or check it.'],
+          body: ['Small tools for home, school or a club are a great place to start. Keep private details out of anything you share with a link.', 'If it will take payments, store customer details or give medical advice, have a professional build it or check it. For bigger projects, see the **Coding tools** module.'],
         },
         {
           kind: 'quiz',

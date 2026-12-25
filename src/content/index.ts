@@ -1,17 +1,19 @@
 import { agents } from './modules/agents';
 import { asking } from './modules/asking';
 import { basics } from './modules/basics';
+import { coding } from './modules/coding';
 import { connect } from './modules/connect';
 import { everyday } from './modules/everyday';
 import { further } from './modules/further';
 import { safety } from './modules/safety';
 import { skills } from './modules/skills';
 import { spreadsheets } from './modules/spreadsheets';
+import { tasks } from './modules/tasks';
 import { work } from './modules/work';
 import type { Lesson, Module, Step } from './types';
 
 /** In teaching order. */
-export const modules: Module[] = [basics, asking, safety, everyday, work, spreadsheets, skills, agents, connect, further];
+export const modules: Module[] = [basics, asking, safety, everyday, work, tasks, spreadsheets, skills, agents, coding, connect, further];
 
 export const allLessons: { lesson: Lesson; module: Module }[] = modules.flatMap((module) =>
   module.lessons.map((lesson) => ({ lesson, module })),

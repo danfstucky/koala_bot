@@ -67,6 +67,25 @@ describe('app-wide lists', () => {
   it('links words to lessons that exist', () => {
     expect(glossary.filter((g) => g.lesson && !ids.includes(g.lesson))).toEqual([]);
   });
+
+  it('has no dashes or ** in prompts, glossary words, or module titles and summaries', () => {
+    const copy = [
+      ...prompts.flatMap((p) => [p.title, p.text]),
+      ...glossary.flatMap((g) => [g.term, g.meaning]),
+      ...modules.flatMap((m) => [m.title, m.summary]),
+    ];
+    expect(copy.filter((t) => /[—–]|\*\*/.test(t))).toEqual([]);
+  });
+
+  it.each([
+    ['lesson', /“([^”]+)” shows you how\b/g, lessons.map((l) => l.title)],
+    ['module', /\*\*([^*]+)\*\* module\b/g, modules.map((m) => m.title)],
+  ])('only mentions a %s by its real title', (_, mention, titles) => {
+    const rich = lessons.flatMap((l) => l.steps.flatMap((s) => texts(s).rich));
+    const named = rich.flatMap((t) => [...t.matchAll(mention)].map((m) => m[1]));
+    expect(named.length).toBeGreaterThan(0);
+    expect(named.filter((n) => !titles.includes(n))).toEqual([]);
+  });
 });
 
 describe.each(lessons)('lesson $id', (lesson) => {
@@ -140,6 +159,13 @@ describe('searchLessons', () => {
     ['hooks', 'what-is-a-hook'],
     ['excel formulas', 'excel-formulas'],
     ['what is ai', 'what-is-ai'],
+    ['claude code', 'what-are-coding-tools'],
+    ['codex', 'what-are-coding-tools'],
+    ['tools', 'what-are-tools'],
+    ['complaint', 'customer-replies'],
+    ['resume', 'job-hunting'],
+    ['contract', 'long-documents'],
+    ['interview', 'job-hunting'],
   ])('%j finds %s near the top', (query, id) => expect(search(query).slice(0, 3)).toContain(id));
   it('ignores filler words', () => expect(search('how do I plan a trip')).toEqual(search('plan trip')));
   it('finds lessons by module name', () => expect(search(' EXCEL ')).toEqual(expect.arrayContaining(['excel-formulas', 'excel-analysis'])));

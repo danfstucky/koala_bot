@@ -2,11 +2,125 @@ import type { Module } from '../types';
 
 export const agents: Module = {
   id: 'agents',
-  title: 'AI agents',
-  summary: 'Give AI a whole job, or put several agents on it.',
+  title: 'Tools and agents',
+  summary: 'Let AI search, use files and take on whole jobs.',
   pose: 'clipboard',
   color: '#E6D5BC',
   lessons: [
+    {
+      id: 'what-are-tools',
+      title: 'What are tools?',
+      summary: 'How AI searches, calculates and makes files.',
+      minutes: 5,
+      steps: [
+        {
+          kind: 'read',
+          title: 'More than words',
+          art: 'toolbox',
+          body: ['By itself, a chat assistant can only write text. It can’t look at today’s news or open your calendar.', 'A **tool** is something it can use to do more, like web search or a calculator. The AI decides when it needs one, uses it, and reads what comes back.'],
+        },
+        {
+          kind: 'list',
+          title: 'Tools you may have used already',
+          items: [
+            { head: 'Web search', text: 'Finds current information and links to it.' },
+            { head: 'Running code', text: 'Writes a small program to do sums or go through a spreadsheet.' },
+            { head: 'Making files', text: 'Creates a document, a spreadsheet or slides.' },
+            { head: 'Making pictures', text: 'Hands your description to a picture maker.' },
+            { head: 'Your apps', text: 'Looks in your calendar, email or files, if you connect them.' },
+          ],
+        },
+        {
+          kind: 'list',
+          title: 'What happens when it uses one',
+          intro: 'You ask: “Do I need an umbrella in Chicago today?”',
+          items: [
+            { head: 'It notices a gap', text: 'It can’t know today’s weather from its training.' },
+            { head: 'It asks for a tool', text: 'It sends a search for “Chicago weather today”.' },
+            { head: 'The tool answers', text: 'The search sends back a forecast.' },
+            { head: 'It answers you', text: '“Yes, rain is likely after 3 pm”, with a link.' },
+          ],
+        },
+        {
+          kind: 'read',
+          title: 'Why it matters',
+          body: ['The same question can get a guess or a checked answer, depending on whether a tool was used. For news, prices, opening hours and sums, you want the tool.', 'Tools are also what turn a chat assistant into an **agent**. The next few lessons build on this.'],
+        },
+        {
+          kind: 'quiz',
+          question: 'You ask for today’s exchange rate, and the AI answers without searching. What should you think?',
+          options: ['It may be out of date, so ask it to search', 'It must be right, since it answered quickly', 'It has a secret source'],
+          answer: 0,
+          why: 'Without a search, it’s relying on what it learned in training, and that could be many months old.',
+        },
+      ],
+      recap: ['A tool lets AI do more than write text.', 'The AI picks a tool, uses it and reads the result.', 'For current facts and sums, you want it to use one.'],
+    },
+    {
+      id: 'using-tools',
+      title: 'Get it to use the right tool',
+      summary: 'Ask for a tool by name, and check that it was used.',
+      minutes: 5,
+      steps: [
+        {
+          kind: 'list',
+          title: 'Just ask for it',
+          intro: 'Assistants often choose a tool by themselves. Adding a few words makes sure of it.',
+          items: [
+            { head: 'Current facts', text: '“Search the web and include links.”' },
+            { head: 'Sums and data', text: '“Use code to work this out, and show me the steps.”' },
+            { head: 'Something to download', text: '“Give me this as an Excel file.”' },
+            { head: 'Your own information', text: '“Look in my calendar for next week.”' },
+          ],
+        },
+        {
+          kind: 'how',
+          title: 'Where to find the tools',
+          tools: {
+            claude: ['Click **+** by the message box to see what you can add, such as **Web search** or **Research**.', 'If there’s no web search switch, Claude searches when it helps. You can still ask it to.', 'To let it make files, look in **Settings**, then **Capabilities**.'],
+            chatgpt: ['Click **+** in the message box and choose a tool, such as **Web search**.', 'You can also type **/** to see a list.', 'For a picture, just describe it.'],
+            gemini: ['Click the **Add files** button below the message box.', 'Choose a tool, such as **Canvas** or **Deep Research**.', 'What you see depends on your plan and your device.'],
+          },
+          note: 'On a work account, your employer may have turned some tools off.',
+        },
+        {
+          kind: 'read',
+          title: 'Check that it used one',
+          art: 'searchUsed',
+          body: ['Look for a short line like **“Searched the web”**, or for links in the answer. You can often click it to see what the AI looked at.', 'If it isn’t there, ask, “Did you search for that, or is it from memory?” Then ask it to search.'],
+        },
+        {
+          kind: 'list',
+          title: 'When a tool goes wrong',
+          items: [
+            { head: 'It found a poor source', text: '“Use official websites only.”' },
+            { head: 'It misread the page', text: 'Open the link and check the part you need.' },
+            { head: 'It says it can’t', text: 'The tool may be off, or your plan may not include it.' },
+            { head: 'It says it did something', text: 'Open the file or the calendar and see for yourself.' },
+          ],
+        },
+        {
+          kind: 'read',
+          title: 'Looking and changing are different',
+          body: ['A web search can’t do much harm. A tool that **sends, buys, changes or deletes** can, so read what it’s about to do before you say yes.', 'If you won’t need a tool again, turn it off.'],
+        },
+        {
+          kind: 'try',
+          title: 'See the difference',
+          intro: 'Pick something that changes often, like a ticket price or a local event.',
+          prompt:
+            'Answer this twice: [question about something current]. First answer from memory, without using any tools. Then search the web and answer again with links. Tell me what was different.',
+        },
+        {
+          kind: 'quiz',
+          question: 'You need the total of 400 expenses. What should you ask?',
+          options: ['“Roughly what does this come to?”', '“Use code to add these up, and tell me how many rows you counted.”', '“Think hard about the total.”'],
+          answer: 1,
+          why: 'Code does sums reliably. The row count tells you if anything was missed.',
+        },
+      ],
+      recap: ['Name the tool when it matters.', 'Look for links or a note that it searched.', 'Take care with tools that send, buy or delete.'],
+    },
     {
       id: 'agents',
       title: 'AI that takes action',

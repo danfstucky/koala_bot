@@ -1,9 +1,9 @@
 export type ToolId = 'claude' | 'chatgpt' | 'gemini';
 
-export type ModuleId = 'basics' | 'asking' | 'safety' | 'everyday' | 'work' | 'spreadsheets' | 'skills' | 'agents' | 'connect' | 'further';
+export type ModuleId = 'basics' | 'asking' | 'safety' | 'everyday' | 'work' | 'tasks' | 'spreadsheets' | 'skills' | 'agents' | 'coding' | 'connect' | 'further';
 
 /** Koala poses drawn in components/Koala.tsx */
-export type Pose = 'wave' | 'chat' | 'shield' | 'mug' | 'laptop' | 'sheet' | 'recipe' | 'clipboard' | 'plug' | 'telescope' | 'cheer';
+export type Pose = 'wave' | 'chat' | 'shield' | 'mug' | 'laptop' | 'briefcase' | 'sheet' | 'recipe' | 'clipboard' | 'code' | 'plug' | 'telescope' | 'cheer';
 
 /** Pictures drawn in components/Art.tsx. A step shows its picture only when the words still fit on one screen with it. */
 export type ArtName =
@@ -69,11 +69,31 @@ export type ArtName =
   | 'checkHook'
   | 'memoryNotes'
   | 'smallApp'
+  | 'toolbox'
+  | 'searchUsed'
+  | 'taskSort'
+  | 'jobBrief'
+  | 'customerReply'
+  | 'longDocument'
+  | 'weighUp'
+  | 'projectPlan'
+  | 'howToGuide'
+  | 'sortComments'
+  | 'redPen'
+  | 'practiceTalk'
+  | 'whoDidWhat'
+  | 'resume'
+  | 'codeAgent'
+  | 'projectFiles'
+  | 'renameFiles'
+  | 'instructionFile'
+  | 'savePoints'
   | 'weeklyHabit';
 
 /**
  * Paragraphs, intros, notes, list text, steps and explanations (`why`) may use **double stars** for bold.
  * Titles, chat turns, comparisons, quiz questions and options, prompts and recaps are shown as typed.
+ * To point to another lesson, write “Lesson title” shows you how. For a module, write the **Module title** module. Tests check both names.
  * Headings (`title` or `question`) must be unique within a lesson: they mark the reader's place.
  */
 export type Step =
