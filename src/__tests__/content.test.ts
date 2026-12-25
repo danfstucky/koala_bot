@@ -96,6 +96,10 @@ describe.each(lessons)('lesson $id', (lesson) => {
     expect(lesson.recap.length).toBeGreaterThan(0);
   });
 
+  it('has a picture', () => {
+    expect(lesson.steps.some((s) => 'art' in s && s.art)).toBe(true);
+  });
+
   it('has no repeated text where it must be unique', () => {
     for (const list of [lesson.steps.map(headingOf), lesson.recap, ...lesson.steps.flatMap(keyLists)]) {
       expect(repeated(list)).toEqual([]);

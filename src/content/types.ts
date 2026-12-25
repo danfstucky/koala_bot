@@ -5,7 +5,7 @@ export type ModuleId = 'basics' | 'asking' | 'safety' | 'everyday' | 'work' | 't
 /** Koala poses drawn in components/Koala.tsx */
 export type Pose = 'wave' | 'chat' | 'shield' | 'mug' | 'laptop' | 'briefcase' | 'sheet' | 'recipe' | 'clipboard' | 'code' | 'plug' | 'telescope' | 'cheer';
 
-/** Pictures drawn in components/Art.tsx. A step shows its picture only when the words still fit on one screen with it. */
+/** Pictures drawn in components/Art.tsx. A picture shrinks when the words need the room, but it always shows. */
 export type ArtName =
   | 'spamFilter'
   | 'creations'
@@ -88,7 +88,18 @@ export type ArtName =
   | 'renameFiles'
   | 'instructionFile'
   | 'savePoints'
-  | 'weeklyHabit';
+  | 'weeklyHabit'
+  | 'threeDoors'
+  | 'reportSteps'
+  | 'sameJobs'
+  | 'whichFits'
+  | 'sameForm'
+  | 'connectorList'
+  | 'hookParts'
+  | 'allFour'
+  | 'plantPhoto'
+  | 'filePoints'
+  | 'koalaCard';
 
 /**
  * Paragraphs, intros, notes, list text, steps and explanations (`why`) may use **double stars** for bold.
@@ -98,13 +109,13 @@ export type ArtName =
  */
 export type Step =
   | { kind: 'read'; title: string; body: string[]; art?: ArtName }
-  | { kind: 'list'; title: string; intro?: string; items: { head: string; text: string }[] }
+  | { kind: 'list'; title: string; intro?: string; items: { head: string; text: string }[]; art?: ArtName }
   | { kind: 'chat'; title: string; intro?: string; turns: { who: 'you' | 'ai'; text: string }[]; note?: string }
   | { kind: 'compare'; title: string; weak: string; better: string; why: string }
   /** Instructions that differ between assistants. */
   | { kind: 'how'; title: string; intro?: string; tools: Record<ToolId, string[]>; note?: string }
   | { kind: 'quiz'; question: string; options: string[]; answer: number; why: string }
-  | { kind: 'try'; title: string; intro: string; prompt: string };
+  | { kind: 'try'; title: string; intro: string; prompt: string; art?: ArtName };
 
 export type Lesson = {
   id: string;

@@ -3,7 +3,7 @@ import type { Module } from '../types';
 export const skills: Module = {
   id: 'skills',
   title: 'Build your own Skills',
-  summary: 'Save your instructions so you don’t have to repeat them.',
+  summary: 'Save your instructions, and make AI part of your week.',
   pose: 'recipe',
   color: '#F9C9A4',
   lessons: [
@@ -65,6 +65,7 @@ export const skills: Module = {
         {
           kind: 'list',
           title: 'Prompt, project or Skill?',
+          art: 'whichFits',
           items: [
             { head: 'Prompt', text: 'A one-time request. Like asking a coworker a quick question.' },
             { head: 'Project', text: 'A folder for one ongoing thing, with its files and chats. Like a binder for your kitchen remodel.' },
@@ -310,6 +311,50 @@ export const skills: Module = {
         },
       ],
       recap: ['Good Skills are small and repeatable.', 'Only add Skills from people you trust.', 'Keep passwords and private data out.'],
+    },
+    {
+      id: 'your-routine',
+      title: 'Build your own AI routine',
+      summary: 'A four-week plan to make it a habit.',
+      minutes: 4,
+      steps: [
+        {
+          kind: 'read',
+          title: 'Pick a few regular jobs',
+          art: 'weeklyHabit',
+          body: ['You don’t need to use AI for everything. Pick **two or three** jobs where it helps, and do them every week.'],
+        },
+        {
+          kind: 'list',
+          title: 'A gentle four-week plan',
+          items: [
+            { head: 'Week 1: Ask', text: 'One everyday question a day.' },
+            { head: 'Week 2: Write', text: 'Use it for one email or message a day.' },
+            { head: 'Week 3: Work', text: 'Give it one real document or spreadsheet.' },
+            { head: 'Week 4: Save', text: 'Turn your best repeat job into a Skill.' },
+          ],
+        },
+        {
+          kind: 'read',
+          title: 'Keep doing some things yourself',
+          body: ['If something matters to you, like your writing, your judgment or a skill you’re learning, do the first attempt yourself. Then ask AI to improve it.', 'You’ll keep the skill, and you’ll be better at judging what the AI gives you.'],
+        },
+        {
+          kind: 'try',
+          title: 'Find your best uses',
+          intro: 'A good one to repeat every few months.',
+          prompt:
+            'Help me find where AI would help me most. Ask me about a normal week, one question at a time, up to six questions. Then suggest three tasks to try, how much effort each takes to set up, and what I should keep doing myself.',
+        },
+        {
+          kind: 'quiz',
+          question: 'What is the best sign that you’re using AI well?',
+          options: ['You use it for everything', 'It saves you time on things you can still check', 'You know every new feature'],
+          answer: 1,
+          why: 'If you can check the work, you’ll catch the mistakes.',
+        },
+      ],
+      recap: ['Pick two or three regular jobs.', 'Do the things you care about yourself first.', 'You stay in charge.'],
     },
   ],
 };

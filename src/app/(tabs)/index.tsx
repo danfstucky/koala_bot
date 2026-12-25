@@ -77,7 +77,7 @@ export default function Learn() {
 
         <View style={styles.sectionTitle}>
           <Txt size="heading">Modules</Txt>
-          <Txt color="inkSoft">Start with whichever one you like.</Txt>
+          <Txt color="inkSoft">If you’re new to AI, go in order. Otherwise, start anywhere.</Txt>
         </View>
         {modules.map((module) => {
           const count = module.lessons.filter((l) => done[l.id]).length;

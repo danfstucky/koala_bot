@@ -163,6 +163,7 @@ export const work: Module = {
         {
           kind: 'list',
           title: 'Write it in four steps',
+          art: 'reportSteps',
           intro: 'Asking for a full report in one go gives you filler. Go step by step.',
           items: [
             { head: '1. Dump', text: 'Paste your rough thoughts and facts.' },

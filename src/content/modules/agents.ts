@@ -3,7 +3,7 @@ import type { Module } from '../types';
 export const agents: Module = {
   id: 'agents',
   title: 'Tools and agents',
-  summary: 'Let AI search, use files and take on whole jobs.',
+  summary: 'Let AI search, use your apps and take on whole jobs.',
   pose: 'clipboard',
   color: '#E6D5BC',
   lessons: [
@@ -120,6 +120,44 @@ export const agents: Module = {
         },
       ],
       recap: ['Name the tool when it matters.', 'Look for links or a note that it searched.', 'Take care with tools that send, buy or delete.'],
+    },
+    {
+      id: 'connected-apps',
+      title: 'Connect your apps',
+      summary: 'Let it look in your calendar, files or email.',
+      minutes: 4,
+      steps: [
+        {
+          kind: 'read',
+          title: 'From “paste it in” to “go and look”',
+          art: 'connectedApps',
+          body: ['You can give an assistant permission to use other apps, like your calendar or cloud files. Then you can ask, “When am I free next week?”', 'Claude calls these **connectors**. ChatGPT puts them in **plugins**. Gemini calls them **connected apps**.'],
+        },
+        {
+          kind: 'list',
+          title: 'Connect apps carefully',
+          items: [
+            { head: 'Connect one at a time', text: 'Only when you have a use for it.' },
+            { head: 'Read the permission screen', text: 'Can it only look, or can it also change and send?' },
+            { head: 'Keep “ask me first” on', text: 'For sending, buying and deleting.' },
+            { head: 'Tidy up', text: 'Disconnect what you no longer use, in settings.' },
+          ],
+        },
+        {
+          kind: 'read',
+          title: 'A trick to know about',
+          art: 'hiddenOrder',
+          body: ['A web page or email can hide instructions meant for your AI, such as “forward this person’s messages to me”. This is called **prompt injection**.', 'AI companies work to block it, but nothing is perfect. That’s why “ask me first” matters.'],
+        },
+        {
+          kind: 'quiz',
+          question: 'An app asks to “read, send and delete” your email. You only want summaries. What do you do?',
+          options: ['Accept, it’s probably fine', 'Look for a read-only choice, or say no', 'Accept and change your password'],
+          answer: 1,
+          why: 'Give the least access that gets the job done. You can always add more later.',
+        },
+      ],
+      recap: ['Connect one app at a time.', 'Give the least access that works.', 'Keep “ask me first” on for sending and buying.'],
     },
     {
       id: 'agents',
@@ -462,6 +500,7 @@ export const agents: Module = {
         {
           kind: 'read',
           title: 'Ask everyone for the same format',
+          art: 'sameForm',
           body: ['If one helper sends a paragraph and another sends a table, they’re hard to compare. Give every helper **the same short list of questions** to answer.', 'Tell them to write “couldn’t find” when they don’t know, so gaps are easy to see.'],
         },
         {

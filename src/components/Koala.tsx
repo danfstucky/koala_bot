@@ -10,7 +10,7 @@ const PALE = '#EDF2F3';
 const PINK = '#E8A0A9';
 
 /** Head centered on 100,82. */
-export function KoalaHead() {
+export function KoalaHead({ asleep = false }: { asleep?: boolean }) {
   return (
     <G>
       <Path d="M62 40C54 24 36 24 32 36C18 34 12 50 20 60C12 72 22 88 36 84C46 92 62 86 66 74Z" fill={FUR} />
@@ -21,10 +21,16 @@ export function KoalaHead() {
       <Path d="M100 102C116 102 124 108 122 115C116 121 108 124 100 124C92 124 84 121 78 115C76 108 84 102 100 102Z" fill={PALE} />
       <Ellipse cx={70} cy={98} rx={8} ry={5.5} fill={PINK} opacity={0.75} />
       <Ellipse cx={130} cy={98} rx={8} ry={5.5} fill={PINK} opacity={0.75} />
-      <Circle cx={76} cy={81} r={5.5} fill={INK} />
-      <Circle cx={124} cy={81} r={5.5} fill={INK} />
-      <Circle cx={78} cy={79} r={1.8} fill="#FFFFFF" />
-      <Circle cx={126} cy={79} r={1.8} fill="#FFFFFF" />
+      {asleep ? (
+        <Path d="M67 80q9 8 18 0M115 80q9 8 18 0" stroke={INK} strokeWidth={5} strokeLinecap="round" fill="none" />
+      ) : (
+        <G>
+          <Circle cx={76} cy={81} r={5.5} fill={INK} />
+          <Circle cx={124} cy={81} r={5.5} fill={INK} />
+          <Circle cx={78} cy={79} r={1.8} fill="#FFFFFF" />
+          <Circle cx={126} cy={79} r={1.8} fill="#FFFFFF" />
+        </G>
+      )}
       <Path d="M100 72C109 72 113 80 113 91C113 101 108 106 100 106C92 106 87 101 87 91C87 80 91 72 100 72Z" fill={INK} />
       <Ellipse cx={96} cy={81} rx={3.5} ry={5} fill="#5B6C74" />
       <Path d="M91 112Q100 119 109 112" stroke={INK} strokeWidth={3} strokeLinecap="round" fill="none" />

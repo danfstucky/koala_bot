@@ -70,6 +70,7 @@ export const tasks: Module = {
         {
           kind: 'read',
           title: 'Look for the pattern',
+          art: 'sameJobs',
           body: ['Find the kind of work closest to yours, and borrow from the others too. Most of these are the same few jobs with different details: **writing, sorting, planning, explaining and checking.**', 'Keep to your workplace’s rules on what you can share.'],
         },
         {

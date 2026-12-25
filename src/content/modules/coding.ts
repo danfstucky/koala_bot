@@ -3,10 +3,62 @@ import type { Module } from '../types';
 export const coding: Module = {
   id: 'coding',
   title: 'Coding tools',
-  summary: 'Claude Code, Codex and Antigravity, even if you don’t code.',
+  summary: 'Small apps, Claude Code, Codex and Antigravity, even if you don’t code.',
   pose: 'code',
   color: '#C5D9B7',
   lessons: [
+    {
+      id: 'small-apps',
+      title: 'Make a small app without coding',
+      summary: 'Describe a simple tool and have AI build it.',
+      minutes: 5,
+      steps: [
+        {
+          kind: 'read',
+          title: 'Describe it and try it',
+          art: 'smallApp',
+          body: ['You can ask for a tip calculator, a chore chart or a quiz for your class, and get one you can click on. The AI writes the code for you.', 'You may hear this called **vibe coding**.'],
+        },
+        {
+          kind: 'how',
+          title: 'Where to make one',
+          tools: {
+            claude: ['In a chat, ask: “Make an interactive chore chart.”', 'It opens beside the chat as an **artifact**, on free and paid plans.', 'Ask for changes, then share it if you want to.'],
+            chatgpt: ['Ask: “Build a site with a chore chart.”', 'This uses **ChatGPT Sites**, which needs a paid plan such as Plus.', 'Look at the preview and ask for changes. New sites are private until you share them.'],
+            gemini: ['Start a new chat, click **Add files** and choose **Canvas**.', 'Ask: “Make an interactive chore chart.”', 'Try it in the panel and ask for changes.'],
+          },
+        },
+        {
+          kind: 'compare',
+          title: 'Say who it’s for and what it does',
+          weak: 'Make a chore app.',
+          better: 'Make a chore chart for two kids, aged 7 and 10. Each has three chores a day with a big checkbox. Show a star when all three are done. Large text and bright colors, and it has to work on a tablet.',
+          why: 'It knows who will use it, what they’ll tap and what happens next, so there’s less to fix.',
+        },
+        {
+          kind: 'list',
+          title: 'Fix it one thing at a time',
+          items: [
+            { head: 'Try it properly', text: 'Click every button, and type something silly in the boxes.' },
+            { head: 'Say what you saw', text: '“I checked all three boxes and no star appeared.”' },
+            { head: 'Change one thing', text: 'It’s easier to spot what broke.' },
+          ],
+        },
+        {
+          kind: 'read',
+          title: 'Know when to get help',
+          body: ['Small tools for home, school or a club are a great place to start. Keep private details out of anything you share with a link.', 'If it will take payments, store customer details or give medical advice, have a professional build it or check it. The next lesson covers tools for bigger projects.'],
+        },
+        {
+          kind: 'quiz',
+          question: 'Which is a good first app to make this way?',
+          options: ['A shop that takes card payments', 'A calculator for splitting the dinner bill', 'A place to store patients’ records'],
+          answer: 1,
+          why: 'It’s small, easy to check and holds nothing private.',
+        },
+      ],
+      recap: ['Say who it’s for and what it should do.', 'Test every button and fix one thing at a time.', 'Get a professional for payments or private data.'],
+    },
     {
       id: 'what-are-coding-tools',
       title: 'What are Claude Code and Codex?',

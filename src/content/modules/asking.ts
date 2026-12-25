@@ -178,6 +178,7 @@ export const asking: Module = {
         {
           kind: 'list',
           title: 'Show it a photo',
+          art: 'plantPhoto',
           intro: 'All three assistants can look at pictures.',
           items: [
             { head: 'A plant with spots', text: '“What might be wrong with this?”' },
@@ -189,6 +190,7 @@ export const asking: Module = {
         {
           kind: 'list',
           title: 'Give it a file',
+          art: 'filePoints',
           intro: 'Add a PDF, document or spreadsheet, then ask about it.',
           items: [
             { head: 'A long report', text: '“Summarize this in five points.”' },

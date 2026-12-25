@@ -13,7 +13,7 @@ import { work } from './modules/work';
 import type { Lesson, Module, Step } from './types';
 
 /** In teaching order. */
-export const modules: Module[] = [basics, asking, safety, everyday, work, tasks, spreadsheets, skills, agents, coding, connect, further];
+export const modules: Module[] = [basics, asking, safety, everyday, further, work, tasks, spreadsheets, skills, agents, coding, connect];
 
 export const allLessons: { lesson: Lesson; module: Module }[] = modules.flatMap((module) =>
   module.lessons.map((lesson) => ({ lesson, module })),

@@ -1,13 +1,13 @@
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
-import { ArtScene, artHeight } from '@/components/Art';
+import { ART_RATIO, ArtScene } from '@/components/Art';
 import { Icon } from '@/components/Icon';
 import { Koala } from '@/components/Koala';
 import { PromptBox, radioKeys, Rich, tap, ToolPicker, Txt } from '@/components/ui';
 import { verdict } from '@/content';
-import { FACTS_CHECKED, type Pose, type Step } from '@/content/types';
+import { type ArtName, FACTS_CHECKED, type Pose, type Step } from '@/content/types';
 import { useSettings } from '@/state/store';
 import { radius, space } from '@/theme';
 
@@ -33,22 +33,22 @@ type Props = {
 
 const ART_GAP = space.l;
 
-/** A picture above the words, left out if it would push the words off the screen. */
-function ReadStep({ step, back, room }: { step: Extract<Step, { kind: 'read' }>; back: string; room: number | undefined }) {
+/** The smallest a picture gets, so it can still be made out. */
+const MIN_ART = 120;
+
+/** A step's words, with its picture above them. The picture shrinks to help the words fit on the screen, but never disappears. */
+function Illustrated({ art, back, room, children }: { art: ArtName | undefined; back: string; room: number | undefined; children: ReactNode }) {
   const [words, setWords] = useState<{ width: number; height: number }>();
-  const fits = room !== undefined && words !== undefined && words.height + ART_GAP + artHeight(words.width) <= room;
+  const height = room !== undefined && words ? Math.min(words.width / ART_RATIO, Math.max(MIN_ART, room - words.height - ART_GAP)) : undefined;
   return (
     <View>
-      {step.art && fits ? (
-        <View style={styles.art}>
-          <ArtScene name={step.art} back={back} />
+      {art && height ? (
+        <View testID="art-frame" style={[styles.art, { width: height * ART_RATIO }]}>
+          <ArtScene name={art} back={back} />
         </View>
       ) : null}
       <View style={styles.stack} onLayout={(e) => setWords(e.nativeEvent.layout)}>
-        <Txt size="title">{step.title}</Txt>
-        {step.body.map((p) => (
-          <Rich key={p}>{p}</Rich>
-        ))}
+        {children}
       </View>
     </View>
   );
@@ -70,11 +70,18 @@ export function StepView({ step, back, room, picked, answered, onPick }: Props) 
 
   switch (step.kind) {
     case 'read':
-      return <ReadStep step={step} back={back} room={room} />;
+      return (
+        <Illustrated art={step.art} back={back} room={room}>
+          <Txt size="title">{step.title}</Txt>
+          {step.body.map((p) => (
+            <Rich key={p}>{p}</Rich>
+          ))}
+        </Illustrated>
+      );
 
     case 'list':
       return (
-        <View style={styles.stack}>
+        <Illustrated art={step.art} back={back} room={room}>
           <Txt size="title">{step.title}</Txt>
           {step.intro ? <Rich>{step.intro}</Rich> : null}
           <View style={styles.list}>
@@ -88,7 +95,7 @@ export function StepView({ step, back, room, picked, answered, onPick }: Props) 
               </View>
             ))}
           </View>
-        </View>
+        </Illustrated>
       );
 
     case 'chat':
@@ -162,11 +169,11 @@ export function StepView({ step, back, room, picked, answered, onPick }: Props) 
 
     case 'try':
       return (
-        <View style={styles.stack}>
+        <Illustrated art={step.art} back={back} room={room}>
           <Txt size="title">{step.title}</Txt>
           <Rich>{step.intro}</Rich>
           <PromptBox prompt={step.prompt} />
-        </View>
+        </Illustrated>
       );
 
     case 'quiz': {
@@ -243,7 +250,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   right: { textAlign: 'right' },
   scene: { borderRadius: radius.l, alignItems: 'center', paddingTop: space.l, paddingBottom: space.s, marginBottom: space.s, overflow: 'hidden' },
-  art: { marginBottom: ART_GAP },
+  art: { marginBottom: ART_GAP, alignSelf: 'center' },
   leaf: { marginTop: 5 },
   list: { gap: space.m + 4, paddingTop: space.xs },
   item: { flexDirection: 'row', gap: space.m - 4, alignItems: 'flex-start' },

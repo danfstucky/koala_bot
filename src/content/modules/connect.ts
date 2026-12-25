@@ -3,48 +3,10 @@ import type { Module } from '../types';
 export const connect: Module = {
   id: 'connect',
   title: 'MCP and hooks',
-  summary: 'Connect AI to your apps, and make things happen automatically.',
+  summary: 'Connect more apps, and make things happen automatically.',
   pose: 'plug',
   color: '#A9D6D9',
   lessons: [
-    {
-      id: 'connected-apps',
-      title: 'Connect your apps',
-      summary: 'Let it look in your calendar, files or email.',
-      minutes: 4,
-      steps: [
-        {
-          kind: 'read',
-          title: 'From “paste it in” to “go and look”',
-          art: 'connectedApps',
-          body: ['You can give an assistant permission to use other apps, like your calendar or cloud files. Then you can ask, “When am I free next week?”', 'Claude calls these **connectors**. ChatGPT puts them in **plugins**. Gemini calls them **connected apps**.'],
-        },
-        {
-          kind: 'list',
-          title: 'Connect apps carefully',
-          items: [
-            { head: 'Connect one at a time', text: 'Only when you have a use for it.' },
-            { head: 'Read the permission screen', text: 'Can it only look, or can it also change and send?' },
-            { head: 'Keep “ask me first” on', text: 'For sending, buying and deleting.' },
-            { head: 'Tidy up', text: 'Disconnect what you no longer use, in settings.' },
-          ],
-        },
-        {
-          kind: 'read',
-          title: 'A trick to know about',
-          art: 'hiddenOrder',
-          body: ['A web page or email can hide instructions meant for your AI, such as “forward this person’s messages to me”. This is called **prompt injection**.', 'AI companies work to block it, but nothing is perfect. That’s why “ask me first” matters.'],
-        },
-        {
-          kind: 'quiz',
-          question: 'An app asks to “read, send and delete” your email. You only want summaries. What do you do?',
-          options: ['Accept, it’s probably fine', 'Look for a read-only choice, or say no', 'Accept and change your password'],
-          answer: 1,
-          why: 'Give the least access that gets the job done. You can always add more later.',
-        },
-      ],
-      recap: ['Connect one app at a time.', 'Give the least access that works.', 'Keep “ask me first” on for sending and buying.'],
-    },
     {
       id: 'what-is-mcp',
       title: 'What is MCP?',
@@ -101,6 +63,7 @@ export const connect: Module = {
         {
           kind: 'list',
           title: 'Look for a ready-made one first',
+          art: 'connectorList',
           items: [
             { head: 'Check the list', text: 'Your assistant’s list of connectors or plugins may already have the app.' },
             { head: 'Check the app’s help page', text: 'Search it for “MCP”. If it has a server, you’ll find a web address there.' },
@@ -248,6 +211,7 @@ export const connect: Module = {
         {
           kind: 'list',
           title: 'A hook has three parts',
+          art: 'hookParts',
           items: [
             { head: 'When', text: 'The moment it runs, such as “when the agent stops and waits”.' },
             { head: 'Which ones', text: 'A filter, if you want one. For example, only when it edits a file.' },
@@ -347,6 +311,7 @@ export const connect: Module = {
         {
           kind: 'list',
           title: 'All four on one job',
+          art: 'allFour',
           intro: 'A small shop wants a sales report every Friday.',
           items: [
             { head: 'MCP gets the numbers', text: 'It connects to the shop’s sales system.' },

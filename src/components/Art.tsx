@@ -3,6 +3,7 @@ import { Platform, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Ellipse, G, Path, Rect, Text as SvgText } from 'react-native-svg';
 
 import { GOLD, GREEN, INK, LEAF, PAPER, RED } from '@/components/artColors';
+import { KoalaHead } from '@/components/Koala';
 import type { ArtName } from '@/content/types';
 import { radius } from '@/theme';
 
@@ -154,14 +155,14 @@ function Folder({ x, y, w = 130, h = 84, fill = GOLD }: At & { w?: number; h?: n
   return <Path d={`M${x} ${y + 10}q0 -8 8 -8h34l10 12h${w - 60}q8 0 8 8v${h - 22}q0 8 -8 8h${16 - w}q-8 0 -8 -8z`} fill={fill} />;
 }
 
-/** One agent in a team: a face in a colored circle. */
-function Helper({ x, y, r = 22, fill = SKY }: At & { r?: number; fill?: string }) {
+/** A face in a colored circle: one agent in a team, or a person talking. */
+function Helper({ x, y, r = 22, fill = SKY, mouth = 'M-8 6q8 7 16 0' }: At & { r?: number; fill?: string; mouth?: string }) {
   return (
     <G transform={`translate(${x} ${y}) scale(${r / 22})`}>
       <Circle r={22} fill={fill} stroke={PAPER} strokeWidth={4} />
       <Circle cx={-7} cy={-3} r={2.8} fill={INK} />
       <Circle cx={7} cy={-3} r={2.8} fill={INK} />
-      <Path d="M-8 6q8 7 16 0" stroke={INK} strokeWidth={3} strokeLinecap="round" fill="none" />
+      <Path d={mouth} stroke={INK} strokeWidth={3} strokeLinecap="round" fill="none" />
     </G>
   );
 }
@@ -783,17 +784,15 @@ const ART: Record<ArtName, ReactNode> = {
   // The card makes the same lasagna every time.
   recipeCard: (
     <G>
-      <Card x={30} y={36} turn={-5} />
-      <Arrow x={156} y={84} w={26} />
-      <G transform="translate(192 62) scale(1.1 0.85)">
-        <Path d="M22 -8q-7 -9 0 -18M48 -8q-7 -9 0 -18M74 -8q-7 -9 0 -18" stroke={PAPER} strokeWidth={5} strokeLinecap="round" fill="none" />
-        <Rect x={8} y={2} width={80} height={16} rx={5} fill="#F6D27A" />
-        <Path d="M8 14q7 12 14 0t14 0t14 0t14 0t14 0t10 0V32H8Z" fill={RED} />
-        <Rect x={8} y={30} width={80} height={9} fill="#F6D27A" />
-        <Rect x={8} y={39} width={80} height={9} fill={RED} />
-        <Rect x={8} y={48} width={80} height={9} fill="#F6D27A" />
-        <Rect x={-6} y={57} width={108} height={12} rx={6} fill={BLUE} />
-      </G>
+      <Card x={30} y={42} turn={-5} />
+      <Arrow x={154} y={84} w={24} />
+      <Path d="M206 70H194Q188 70 188 76V92Q188 98 194 98H206M290 70H302Q308 70 308 76V92Q308 98 302 98H290" stroke={BLUE} strokeWidth={7} fill="none" />
+      <Rect x={198} y={34} width={100} height={102} rx={14} fill={BLUE} />
+      <Rect x={206} y={42} width={84} height={86} rx={8} fill={RED} />
+      <Path d="M212 50q9 -5 18 0t18 0t18 0t18 0V120q-9 5 -18 0t-18 0t-18 0t-18 0Z" fill="#F6D27A" />
+      <Path d="M220 62q8 -6 14 0t-4 9t-10 -9M264 58q10 -4 14 4t-8 8t-6 -12M222 100q10 -6 15 2t-9 9t-6 -11M262 102q9 -7 15 1t-8 9t-7 -10" fill={ORANGE} opacity={0.75} />
+      <Path d="M248 46V124M208 85H288" stroke={RED} strokeWidth={4} />
+      <Path d="M248 82q-14 -2 -16 -13q14 0 16 13q2 -14 17 -14q-2 14 -17 14" fill={GREEN} />
     </G>
   ),
   // The right card comes out of the box by itself.
@@ -1427,8 +1426,8 @@ const ART: Record<ArtName, ReactNode> = {
   // A practice conversation, with some pushback.
   practiceTalk: (
     <G>
-      <Helper x={54} y={116} r={30} fill={GOLD} />
-      <Helper x={266} y={116} r={30} />
+      <Helper x={54} y={116} r={30} fill={GOLD} mouth="M-7 9h14" />
+      <Helper x={266} y={116} r={30} mouth="M-7 10q7 -3 14 0" />
       <Bubble x={44} y={18} w={106} h={50} fill={GREEN}>
         <Word x={53} y={31} size={15} fill={PAPER} middle>
           Can we talk?
@@ -1582,10 +1581,261 @@ const ART: Record<ArtName, ReactNode> = {
       )}
     </Page>
   ),
+  // Three ways in, all of them right.
+  threeDoors: (
+    <G>
+      <Path d="M58 118Q62 150 160 152Q258 150 262 118M160 118V152" stroke={PAPER} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      {[RED, GOLD, BLUE].map((color, i) => (
+        <G key={color} transform={`translate(${30 + i * 102} 20)`}>
+          <Rect x={-6} y={-6} width={68} height={102} rx={6} fill={PAPER} />
+          <Rect width={56} height={96} rx={3} fill={color} />
+          <Path d="M10 12H46V40H10ZM10 52H46V84H10Z" fill={INK} opacity={0.14} />
+          <Circle cx={47} cy={47} r={4} fill={PAPER} />
+          <Check x={62} y={-2} r={12} />
+        </G>
+      ))}
+    </G>
+  ),
+  // Rough notes, then headings, then the finished report.
+  reportSteps: (
+    <G>
+      <Page x={24} y={40} w={70} h={84} turn={-6} fill="#FBE4A0">
+        <Path d="M12 20q8 -9 16 0t16 0t12 -2M12 40q6 -8 12 0t14 0M12 60q8 -9 16 0t18 -2" stroke={INK} strokeWidth={4} strokeLinecap="round" fill="none" />
+      </Page>
+      <Arrow x={104} y={84} w={22} />
+      <Page x={136} y={34} w={70} h={98}>
+        {[0, 1, 2].map((i) => (
+          <Lines key={i} x={12} y={20 + i * 29} widths={[[36, 44, 30][i]]} color={BLUE} thick={6} />
+        ))}
+      </Page>
+      <Arrow x={214} y={84} w={18} />
+      <Page x={240} y={26} w={70} h={114}>
+        {[0, 1, 2].map((i) => (
+          <G key={i}>
+            <Lines x={11} y={17 + i * 33} widths={[[36, 44, 30][i]]} color={BLUE} thick={6} />
+            <Lines x={11} y={28 + i * 33} widths={[48, 40]} gap={9} thick={4} />
+          </G>
+        ))}
+      </Page>
+    </G>
+  ),
+  // Very different jobs that need the same few things done.
+  sameJobs: (
+    <G>
+      <Circle cx={56} cy={34} r={24} fill={PAPER} />
+      <Path d="M44 26H64V36Q64 45 54 45Q44 45 44 36ZM64 29q8 0 8 5t-9 5" stroke={RED} strokeWidth={4} strokeLinejoin="round" fill="none" />
+      <Circle cx={56} cy={86} r={24} fill={PAPER} />
+      <Path d="M46 97L60 83" stroke={ORANGE} strokeWidth={7} strokeLinecap="round" />
+      <Path d="M70 78A9 9 0 1 1 61 71L61 80L67 82Z" fill={ORANGE} />
+      <Circle cx={56} cy={138} r={24} fill={PAPER} />
+      <Path d="M56 129Q49 123 41 126V147Q49 144 56 150Q63 144 71 147V126Q63 123 56 129ZM56 129V150" stroke={BLUE} strokeWidth={4} strokeLinejoin="round" fill="none" />
+      <Path d="M92 36Q122 38 130 66M92 86H130M92 136Q122 134 130 106" stroke={INK} strokeWidth={5} strokeLinecap="round" fill="none" />
+      <Page x={150} y={14} w={136} h={140}>
+        {['Writing', 'Sorting', 'Planning', 'Explaining', 'Checking'].map((job, i) => (
+          <G key={job}>
+            <Check x={22} y={20 + i * 25} r={9} />
+            <Word x={40} y={25 + i * 25} size={14}>
+              {job}
+            </Word>
+          </G>
+        ))}
+      </Page>
+    </G>
+  ),
+  // A quick note, a folder for one subject, and a card used again and again.
+  whichFits: (
+    <G>
+      <Page x={24} y={34} w={70} h={68} turn={-4} fill="#FBE4A0">
+        <Lines x={13} y={22} widths={[44, 34, 24]} color={INK} />
+      </Page>
+      <Page x={132} y={24} w={52} h={60} turn={4}>
+        <Lines x={9} y={14} widths={[32, 24]} />
+      </Page>
+      <Folder x={116} y={46} w={86} h={58} />
+      <G transform="translate(216 36) scale(0.8)">
+        <Card x={0} y={0} />
+      </G>
+      <Word x={59} y={138} middle>
+        Prompt
+      </Word>
+      <Word x={161} y={138} middle>
+        Project
+      </Word>
+      <Word x={261} y={138} middle>
+        Skill
+      </Word>
+    </G>
+  ),
+  // Every helper answers the same questions, so a gap is easy to see.
+  sameForm: (
+    <G>
+      {[SKY, MINT, '#F7C6CF'].map((fill, i) => (
+        <G key={fill}>
+          <Page x={18 + i * 98} y={42} w={88} h={112}>
+            {['Price', 'Parking', 'Shade'].map((ask, row) => (
+              <G key={ask}>
+                <Word x={11} y={36 + row * 28} size={12}>
+                  {ask}
+                </Word>
+                {i === 1 && row === 2 ? (
+                  <G>
+                    <Circle cx={72} cy={88} r={9} fill={GOLD} />
+                    <Word x={72} y={92.5} size={13} middle>
+                      ?
+                    </Word>
+                  </G>
+                ) : (
+                  <Check x={72} y={32 + row * 28} r={9} />
+                )}
+              </G>
+            ))}
+          </Page>
+          <Helper x={62 + i * 98} y={34} r={20} fill={fill} />
+        </G>
+      ))}
+    </G>
+  ),
+  // The app you want may already be on the list.
+  connectorList: (
+    <G>
+      <Page x={58} y={14} w={204} h={140}>
+        {[RED, GOLD, BLUE].map((color, i) => (
+          <G key={color} transform={`translate(0 ${12 + i * 42})`}>
+            <Rect x={14} width={32} height={32} rx={8} fill={color} />
+            {i === 0 ? <Path d="M22 12H38M22 20H38M27 8V24M33 8V24" stroke={PAPER} strokeWidth={3} strokeLinecap="round" /> : null}
+            {i === 1 ? <Path d="M21 10h6l3 3h9v11h-18z" fill={PAPER} /> : null}
+            {i === 2 ? <Path d="M21 10H39V23H21ZM21 11L30 18L39 11" stroke={PAPER} strokeWidth={3} strokeLinejoin="round" fill="none" /> : null}
+            <Lines x={60} y={16} widths={[[46, 38, 50][i]]} color={INK} />
+            <Rect x={118} y={3} width={74} height={26} rx={13} fill={i === 1 ? GREEN : '#DDE8E5'} />
+            <Word x={155} y={20.5} size={13} fill={i === 1 ? PAPER : INK} middle>
+              Connect
+            </Word>
+          </G>
+        ))}
+      </Page>
+    </G>
+  ),
+  // The moment, the filter and what happens.
+  hookParts: (
+    <G>
+      {['When', 'Which', 'What'].map((label, i) => (
+        <G key={label}>
+          <Page x={16 + i * 104} y={26} w={80} h={82}>
+            {null}
+          </Page>
+          <Word x={56 + i * 104} y={138} middle>
+            {label}
+          </Word>
+        </G>
+      ))}
+      <Circle cx={56} cy={67} r={25} fill={PAPER} stroke={BLUE} strokeWidth={6} />
+      <Path d="M56 52V68L66 74" stroke={INK} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <Path d="M134 46H186L166 70V92L154 84V70Z" fill={ORANGE} />
+      <Rect x={238} y={44} width={52} height={36} rx={8} fill={GREEN} />
+      <Path d="M246 78h14l-14 12z" fill={GREEN} />
+      <Path d="M264 52V64" stroke={PAPER} strokeWidth={5} strokeLinecap="round" />
+      <Circle cx={264} cy={72} r={3} fill={PAPER} />
+      <Path d="M101 67h12M108 61l6 6l-6 6M205 67h12M212 61l6 6l-6 6" stroke={INK} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </G>
+  ),
+  // The Friday sales report: get the numbers, share the work, follow the card, keep a copy.
+  allFour: (
+    <G>
+      <G transform="translate(14 44) scale(0.85)">
+        <Plug x={0} y={34} />
+        <Rect x={54} y={12} width={16} height={44} rx={5} fill={INK} />
+      </G>
+      <Helper x={114} y={50} r={18} />
+      <Helper x={114} y={96} r={18} fill={MINT} />
+      <G transform="translate(154 42) scale(0.66)">
+        <Card x={0} y={4} />
+      </G>
+      <Page x={260} y={26} w={38} h={52}>
+        <Lines x={8} y={14} widths={[22, 16]} gap={10} thick={4} />
+      </Page>
+      <Folder x={246} y={50} w={64} h={52} />
+      <Path d="M80 73h8M142 73h6M234 73h6" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+      {(
+        [
+          [44, 'MCP'],
+          [114, 'Agents'],
+          [191, 'Skill'],
+          [278, 'Hook'],
+        ] as const
+      ).map(([x, label]) => (
+        <Word key={label} x={x} y={142} middle>
+          {label}
+        </Word>
+      ))}
+    </G>
+  ),
+  // A photo of a spotty leaf, and an answer about it.
+  plantPhoto: (
+    <G>
+      <Phone x={48} y={16} screen={SKY}>
+        <Path d="M38 122V84" stroke={GREEN} strokeWidth={5} strokeLinecap="round" />
+        <Path d="M38 92C10 80 12 46 38 26C64 46 66 80 38 92Z" fill={LEAF} />
+        <Path d="M38 88V42" stroke={GREEN} strokeWidth={3} strokeLinecap="round" />
+        <Circle cx={28} cy={60} r={5} fill={BROWN} />
+        <Circle cx={47} cy={52} r={4} fill={BROWN} />
+        <Circle cx={48} cy={72} r={5.5} fill={BROWN} />
+      </Phone>
+      <Bubble x={150} y={24} w={126} h={42} fill={GREEN} mine>
+        <Word x={63} y={27} fill={PAPER} middle>
+          What’s wrong?
+        </Word>
+      </Bubble>
+      <Bubble x={150} y={90} w={126} h={48}>
+        <Lines x={16} y={18} widths={[94, 66]} />
+      </Bubble>
+    </G>
+  ),
+  // A long file in, five points out.
+  filePoints: (
+    <G>
+      <Page x={52} y={18} w={92} h={130}>
+        <Lines x={14} y={24} widths={[62, 56, 64, 50, 62, 40]} />
+        <Rect x={-12} y={98} width={58} height={26} rx={6} fill={RED} />
+        <Word x={17} y={116} size={14} fill={PAPER} middle>
+          PDF
+        </Word>
+      </Page>
+      <Arrow x={160} y={82} w={26} />
+      <Bubble x={204} y={18} w={86} h={116}>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <G key={i}>
+            <Circle cx={16} cy={18 + i * 20} r={4.5} fill={LEAF} />
+            <Lines x={28} y={18 + i * 20} widths={[[42, 34, 44, 30, 38][i]]} color={INK} />
+          </G>
+        ))}
+      </Bubble>
+    </G>
+  ),
+  // The card the practice prompt asks for.
+  koalaCard: (
+    <G>
+      <Page x={90} y={8} w={140} h={150}>
+        <Rect x={8} y={8} width={124} height={134} rx={4} fill="#FBE3D6" />
+        <Circle cx={36} cy={92} r={20} fill="#F8CF8C" />
+        <Path d="M8 122Q66 112 132 118" stroke={BROWN} strokeWidth={9} fill="none" />
+        <Path d="M118 118Q112 90 126 62" stroke={BROWN} strokeWidth={6} strokeLinecap="round" fill="none" />
+        <Path d="M124 68q-20 -4 -24 -18q18 0 24 18M120 88q-16 4 -24 -6q14 -10 24 6" fill={LEAF} />
+        <Path d="M88 106Q96 84 92 62" stroke={INK} strokeWidth={1.8} fill="none" />
+        <Path d="M92 62L88 67H96Z" fill={RED} />
+        <Ellipse cx={92} cy={46} rx={13} ry={16} fill={RED} />
+        <Ellipse cx={66} cy={108} rx={17} ry={15} fill="#8FA0AA" />
+        <Ellipse cx={66} cy={111} rx={10} ry={10} fill="#EDF2F3" />
+        <G transform="translate(32 48) scale(0.34)">
+          <KoalaHead asleep />
+        </G>
+        <Path d="M78 108L88 104" stroke="#73858F" strokeWidth={7} strokeLinecap="round" />
+      </Page>
+    </G>
+  ),
 };
 
-/** How tall a scene is at a given width. */
-export const artHeight = (width: number) => (width * HEIGHT) / WIDTH;
+/** The width of a scene for each unit of height. */
+export const ART_RATIO = WIDTH / HEIGHT;
 
 export function ArtScene({ name, back }: { name: ArtName; back: string }) {
   return (
@@ -1598,5 +1848,5 @@ export function ArtScene({ name, back }: { name: ArtName; back: string }) {
 }
 
 const styles = StyleSheet.create({
-  scene: { width: '100%', aspectRatio: WIDTH / HEIGHT, borderRadius: radius.l, overflow: 'hidden' },
+  scene: { width: '100%', aspectRatio: ART_RATIO, borderRadius: radius.l, overflow: 'hidden' },
 });

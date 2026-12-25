@@ -3,7 +3,7 @@ import type { Module } from '../types';
 export const basics: Module = {
   id: 'basics',
   title: 'AI basics',
-  summary: 'What it is, what it can do, and your first conversation.',
+  summary: 'What it is, your first conversation, and what it’s good at.',
   pose: 'wave',
   color: '#BFE0D4',
   lessons: [
@@ -53,6 +53,119 @@ export const basics: Module = {
         'AI learns patterns from examples.',
         'Generative AI can write, summarize and create.',
         'Claude, ChatGPT and Gemini are AI assistants you chat with.',
+      ],
+    },
+    {
+      id: 'three-assistants',
+      title: 'Claude, ChatGPT or Gemini?',
+      summary: 'What each one is good for, and which to start with.',
+      minutes: 4,
+      steps: [
+        {
+          kind: 'read',
+          title: 'Any of them is fine to start with',
+          art: 'threeDoors',
+          body: [
+            'All three can write, explain, summarize, plan and read files. What you learn on one works on the others.',
+            'Start with one. You can always switch later.',
+          ],
+        },
+        {
+          kind: 'list',
+          title: 'A simple way to choose',
+          items: [
+            { head: 'Gemini', text: 'Handy if you live in Gmail, Google Docs and Google Sheets, because it’s built into them on many plans.' },
+            { head: 'ChatGPT', text: 'A popular all-rounder, with picture making and an add-in for Excel and Google Sheets.' },
+            { head: 'Claude', text: 'A strong choice for writing, long documents and making your own Skills. Paid plans work inside Excel, Word, PowerPoint and Outlook.' },
+          ],
+        },
+        {
+          kind: 'list',
+          title: 'Free or paid?',
+          intro: 'All three have a free version. Start there.',
+          items: [
+            { head: 'Free', text: 'Plenty for learning and everyday questions. You may have to wait after heavy use.' },
+            { head: 'Paid', text: 'More use each day, stronger models, and extra tools. Worth it once you keep hitting limits.' },
+            { head: 'Through work', text: 'Your employer may already have one. Ask before you pay.' },
+          ],
+        },
+        {
+          kind: 'read',
+          title: 'Two things before you sign up',
+          body: [
+            '**Check the age rules.** Claude is for people aged 18 and over. ChatGPT and Gemini allow teenagers, with extra rules that can depend on your country and account.',
+            '**Get the real app.** Search results and app stores contain copycats. Check the maker’s name: Anthropic, OpenAI or Google. Or type the address yourself: claude.ai, chatgpt.com or gemini.google.com.',
+          ],
+        },
+        {
+          kind: 'quiz',
+          question: 'You’re brand new. What is a sensible first move?',
+          options: ['Pay for all three', 'Use one free version for a week', 'Wait until you have read every review'],
+          answer: 1,
+          why: 'One free app is enough to build the habit. You’ll soon know if you need more.',
+        },
+      ],
+      recap: [
+        'The skills you learn work on all three.',
+        'Start with one free version.',
+        'Check the maker’s name before you install.',
+      ],
+    },
+    {
+      id: 'first-chat',
+      title: 'Your first conversation',
+      summary: 'Open an assistant and ask it something.',
+      minutes: 4,
+      steps: [
+        {
+          kind: 'how',
+          title: 'Open a new chat',
+          tools: {
+            claude: ['Open the Claude app, or go to **claude.ai**.', 'Sign in or create an account.', 'Tap the message box at the bottom.'],
+            chatgpt: ['Open the ChatGPT app, or go to **chatgpt.com**.', 'Sign in or create an account.', 'Tap the message box.'],
+            gemini: ['Open the Gemini app, or go to **gemini.google.com**.', 'Sign in with your Google account.', 'Tap the message box.'],
+          },
+        },
+        {
+          kind: 'read',
+          title: 'Write like you talk',
+          art: 'casualText',
+          body: [
+            'You can type the way you’d text a friend. Spelling mistakes are fine.',
+            'You can’t break it. If you don’t like an answer, ask again.',
+          ],
+        },
+        {
+          kind: 'chat',
+          title: 'It’s a conversation',
+          intro: 'You can reply to the answer, just like texting.',
+          turns: [
+            { who: 'you', text: 'What can I cook with eggs, spinach and leftover rice?' },
+            { who: 'ai', text: 'Try egg fried rice with spinach. Fry the rice until hot, push it aside, scramble two eggs, then stir in the spinach until it wilts. About 10 minutes.' },
+            { who: 'you', text: 'Nice. No soy sauce in the house though.' },
+            { who: 'ai', text: 'No problem. Use salt, a squeeze of lemon and a little garlic instead.' },
+          ],
+          note: 'You didn’t have to repeat the ingredients. It remembers what was said in this chat.',
+        },
+        {
+          kind: 'try',
+          title: 'Your turn',
+          intro: 'Copy this, paste it into your assistant, and swap in your own interests.',
+          prompt:
+            'I’m new to using AI. I enjoy gardening, cooking and old films. Suggest five simple things you could help me with this week. Keep each one to a single sentence.',
+        },
+        {
+          kind: 'quiz',
+          question: 'The answer is too long. What should you do?',
+          options: ['Reply “Make that shorter”', 'Start again from the beginning', 'Give up on that question'],
+          answer: 0,
+          why: 'Just say so. “Shorter”, “simpler” and “more friendly” all work.',
+        },
+      ],
+      recap: [
+        'Write the way you talk.',
+        'Reply to improve the answer.',
+        'It remembers what was said in the same chat.',
       ],
     },
     {
@@ -158,118 +271,6 @@ export const basics: Module = {
         'Great for drafts, summaries, explanations and ideas.',
         'Check facts, dates, prices and quotes.',
         'Treat it like a new helper: give clear instructions and check the work.',
-      ],
-    },
-    {
-      id: 'three-assistants',
-      title: 'Claude, ChatGPT or Gemini?',
-      summary: 'What each one is good for, and which to start with.',
-      minutes: 4,
-      steps: [
-        {
-          kind: 'read',
-          title: 'Any of them is fine to start with',
-          body: [
-            'All three can write, explain, summarize, plan and read files. What you learn on one works on the others.',
-            'Start with one. You can always switch later.',
-          ],
-        },
-        {
-          kind: 'list',
-          title: 'A simple way to choose',
-          items: [
-            { head: 'Gemini', text: 'Handy if you live in Gmail, Google Docs and Google Sheets, because it’s built into them on many plans.' },
-            { head: 'ChatGPT', text: 'A popular all-rounder, with picture making and an add-in for Excel and Google Sheets.' },
-            { head: 'Claude', text: 'A strong choice for writing, long documents and making your own Skills. Paid plans work inside Excel, Word, PowerPoint and Outlook.' },
-          ],
-        },
-        {
-          kind: 'list',
-          title: 'Free or paid?',
-          intro: 'All three have a free version. Start there.',
-          items: [
-            { head: 'Free', text: 'Plenty for learning and everyday questions. You may have to wait after heavy use.' },
-            { head: 'Paid', text: 'More use each day, stronger models, and extra tools. Worth it once you keep hitting limits.' },
-            { head: 'Through work', text: 'Your employer may already have one. Ask before you pay.' },
-          ],
-        },
-        {
-          kind: 'read',
-          title: 'Two things before you sign up',
-          body: [
-            '**Check the age rules.** Claude is for people aged 18 and over. ChatGPT and Gemini allow teenagers, with extra rules that can depend on your country and account.',
-            '**Get the real app.** Search results and app stores contain copycats. Check the maker’s name: Anthropic, OpenAI or Google. Or type the address yourself: claude.ai, chatgpt.com or gemini.google.com.',
-          ],
-        },
-        {
-          kind: 'quiz',
-          question: 'You’re brand new. What is a sensible first move?',
-          options: ['Pay for all three', 'Use one free version for a week', 'Wait until you have read every review'],
-          answer: 1,
-          why: 'One free app is enough to build the habit. You’ll soon know if you need more.',
-        },
-      ],
-      recap: [
-        'The skills you learn work on all three.',
-        'Start with one free version.',
-        'Check the maker’s name before you install.',
-      ],
-    },
-    {
-      id: 'first-chat',
-      title: 'Your first conversation',
-      summary: 'Open an assistant and ask it something.',
-      minutes: 4,
-      steps: [
-        {
-          kind: 'how',
-          title: 'Open a new chat',
-          tools: {
-            claude: ['Open the Claude app, or go to **claude.ai**.', 'Sign in or create an account.', 'Tap the message box at the bottom.'],
-            chatgpt: ['Open the ChatGPT app, or go to **chatgpt.com**.', 'Sign in or create an account.', 'Tap the message box.'],
-            gemini: ['Open the Gemini app, or go to **gemini.google.com**.', 'Sign in with your Google account.', 'Tap the message box.'],
-          },
-        },
-        {
-          kind: 'read',
-          title: 'Write like you talk',
-          art: 'casualText',
-          body: [
-            'You can type the way you’d text a friend. Spelling mistakes are fine.',
-            'You can’t break it. If you don’t like an answer, ask again.',
-          ],
-        },
-        {
-          kind: 'chat',
-          title: 'It’s a conversation',
-          intro: 'You can reply to the answer, just like texting.',
-          turns: [
-            { who: 'you', text: 'What can I cook with eggs, spinach and leftover rice?' },
-            { who: 'ai', text: 'Try egg fried rice with spinach. Fry the rice until hot, push it aside, scramble two eggs, then stir in the spinach until it wilts. About 10 minutes.' },
-            { who: 'you', text: 'Nice. No soy sauce in the house though.' },
-            { who: 'ai', text: 'No problem. Use salt, a squeeze of lemon and a little garlic instead.' },
-          ],
-          note: 'You didn’t have to repeat the ingredients. It remembers what was said in this chat.',
-        },
-        {
-          kind: 'try',
-          title: 'Your turn',
-          intro: 'Copy this, paste it into your assistant, and swap in your own interests.',
-          prompt:
-            'I’m new to using AI. I enjoy gardening, cooking and old films. Suggest five simple things you could help me with this week. Keep each one to a single sentence.',
-        },
-        {
-          kind: 'quiz',
-          question: 'The answer is too long. What should you do?',
-          options: ['Reply “Make that shorter”', 'Start again from the beginning', 'Give up on that question'],
-          answer: 0,
-          why: 'Just say so. “Shorter”, “simpler” and “more friendly” all work.',
-        },
-      ],
-      recap: [
-        'Write the way you talk.',
-        'Reply to improve the answer.',
-        'It remembers what was said in the same chat.',
       ],
     },
   ],

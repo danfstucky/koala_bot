@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import * as Clipboard from 'expo-clipboard';
 import { renderRouter } from 'expo-router/testing-library';
+import { StyleSheet } from 'react-native';
 
 import { announce } from '@/components/announce';
 import { ArtScene } from '@/components/Art';
@@ -83,20 +84,22 @@ describe('lesson', () => {
     expect(screen.getByRole('button', { name: 'Pick an answer' })).toBeDisabled();
   });
 
-  it('shows the picture only when it fits with the words', async () => {
+  it('shrinks the picture to fit with the words, but never hides it', async () => {
     const first = lesson.steps[0];
     expect(first).toHaveProperty('art');
     await open(url);
     const words = await screen.findByRole('header', { name: headingOf(first) });
     const layout = (height: number) => ({ nativeEvent: { layout: { x: 0, y: 0, width: 320, height } } });
-    const art = () => screen.queryByTestId('art', { includeHiddenElements: true });
-    // At 320 wide the picture is 168 tall, with a gap of 24. The screen's own padding takes 48.
+    // Pictures are 320 by 168.
+    const artHeight = () => (StyleSheet.flatten(screen.getByTestId('art-frame').props.style).width * 168) / 320;
     await fireEvent(words, 'layout', layout(100));
-    expect(art()).toBeNull();
+    // The gap under the picture takes 24, and the screen's own padding takes 48.
     await fireEvent(screen.getByTestId('lesson-scroll'), 'layout', layout(100 + 168 + 24 + 48));
-    expect(art()).not.toBeNull();
-    await fireEvent(words, 'layout', layout(101));
-    expect(art()).toBeNull();
+    expect(artHeight()).toBeCloseTo(168);
+    await fireEvent(words, 'layout', layout(120));
+    expect(artHeight()).toBeCloseTo(148);
+    await fireEvent(words, 'layout', layout(900));
+    expect(artHeight()).toBeCloseTo(120);
   });
 
   it('remembers a quiz answer when the lesson is reopened', async () => {
@@ -139,7 +142,7 @@ describe('radio keys on the web', () => {
   it('leaves other keys alone', () => expect(pressKey('Tab')).toEqual({ focused: -1, chosen: [], stopped: false }));
 });
 
-const pictures = allLessons.flatMap((l) => l.lesson.steps.flatMap((s) => (s.kind === 'read' && s.art ? [s.art] : [])));
+const pictures = allLessons.flatMap((l) => l.lesson.steps.flatMap((s) => ('art' in s && s.art ? [s.art] : [])));
 it.each(pictures)('draws the %s picture, hidden from screen readers', async (name) => {
   await render(<ArtScene name={name} back="#FFFFFF" />);
   expect(screen.queryByTestId('art')).toBeNull();
