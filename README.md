@@ -1,6 +1,6 @@
 # Koala Bot
 
-A mobile app that teaches everyday people how to use AI, in plain English. It has 38 short lessons, from "what is AI?" to building your own Skills, with examples from Claude (Anthropic), ChatGPT (OpenAI) and Gemini (Google).
+A mobile app that teaches everyday people how to use AI, in plain English. It has 53 short lessons in 10 modules, from "what is AI?" to building your own Skills, running several agents and connecting apps with MCP, with examples from Claude (Anthropic), ChatGPT (OpenAI) and Gemini (Google).
 
 Built with React Native, Expo and TypeScript for iOS and Android.
 
@@ -37,6 +37,6 @@ npm run check:content   # just the lesson checks: broken links, bad quiz answers
 
 ## Keeping lessons current
 
-AI products change often. Steps that name buttons or plans are in `how` steps inside `src/content/tracks`. After checking them against each company's help pages, update `FACTS_CHECKED` in `src/content/types.ts`.
+AI products change often. Steps that name buttons or plans are in `how` steps inside `src/content/modules`. After checking them against each company's help pages, update `FACTS_CHECKED` in `src/content/types.ts`.
 
 Koala Bot is independent and is not endorsed by Anthropic, Google or OpenAI.

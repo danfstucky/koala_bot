@@ -34,7 +34,8 @@ function Screens() {
         </Stack.Protected>
         <Stack.Protected guard={welcomed}>
           <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="track/[id]" />
+          <Stack.Screen name="find" />
+          <Stack.Screen name="module/[id]" />
           <Stack.Screen name="lesson/[id]" />
         </Stack.Protected>
       </Stack>

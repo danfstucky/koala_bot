@@ -2,9 +2,11 @@ import { useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Icon } from '@/components/Icon';
 import { ClimbingTree, Koala } from '@/components/Koala';
+import { searchFrame } from '@/components/SearchField';
 import { Button, ProgressBar, Txt } from '@/components/ui';
-import { allLessons, nextLesson, resumeIndex, tracks } from '@/content';
+import { allLessons, modules, nextLesson, resumeIndex } from '@/content';
 import { useProgress, useSettings } from '@/state/store';
 import { MAX_WIDTH, radius, space } from '@/theme';
 
@@ -34,7 +36,7 @@ export default function Learn() {
             <ClimbingTree
               width={treeWidth}
               progress={finished / allLessons.length}
-              blossoms={tracks.map((t) => t.lessons.every((l) => done[l.id]))}
+              blossoms={modules.map((t) => t.lessons.every((l) => done[l.id]))}
               trunk={colors.trunk}
               trunkShade={colors.trunkShade}
             />
@@ -46,7 +48,7 @@ export default function Learn() {
         {next ? (
           <View style={[styles.next, { backgroundColor: colors.surface }]}>
             <Txt size="small" color="inkSoft">
-              {next.track.title}, {next.lesson.minutes} minutes
+              {next.module.title}, {next.lesson.minutes} minutes
             </Txt>
             <Txt size="title">{next.lesson.title}</Txt>
             <Txt color="inkSoft">{next.lesson.summary}</Txt>
@@ -63,28 +65,39 @@ export default function Learn() {
           </View>
         )}
 
-        <Txt size="heading" style={styles.sectionTitle}>
-          All topics
-        </Txt>
-        {tracks.map((track) => {
-          const count = track.lessons.filter((l) => done[l.id]).length;
-          const total = track.lessons.length;
+        {/* Looks like a search box, but opens the search screen, where results have room above the keyboard. */}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Find a lesson"
+          onPress={() => router.push('/find')}
+          style={({ pressed }) => [searchFrame, { backgroundColor: colors.surface, borderColor: colors.line }, pressed && styles.pressed]}>
+          <Icon name="search" color={colors.inkSoft} />
+          <Txt color="inkSoft">Find a lesson</Txt>
+        </Pressable>
+
+        <View style={styles.sectionTitle}>
+          <Txt size="heading">Modules</Txt>
+          <Txt color="inkSoft">Start with whichever one you like.</Txt>
+        </View>
+        {modules.map((module) => {
+          const count = module.lessons.filter((l) => done[l.id]).length;
+          const total = module.lessons.length;
           return (
             <Pressable
-              key={track.id}
+              key={module.id}
               accessibilityRole="button"
-              accessibilityLabel={`${track.title}. ${track.summary} ${count} of ${total} lessons done.`}
-              onPress={() => router.push(`/track/${track.id}`)}
-              style={({ pressed }) => [styles.track, { backgroundColor: colors.surface }, pressed && styles.pressed]}>
-              <View style={[styles.thumb, { backgroundColor: track.color }]}>
-                <Koala pose={track.pose} size={92} />
+              accessibilityLabel={`${module.title}. ${module.summary} ${count} of ${total} lessons done.`}
+              onPress={() => router.push(`/module/${module.id}`)}
+              style={({ pressed }) => [styles.card, { backgroundColor: colors.surface }, pressed && styles.pressed]}>
+              <View style={[styles.thumb, { backgroundColor: module.color }]}>
+                <Koala pose={module.pose} size={92} />
               </View>
-              <View style={styles.trackText}>
-                <Txt size="heading">{track.title}</Txt>
+              <View style={styles.cardText}>
+                <Txt size="heading">{module.title}</Txt>
                 <Txt size="small" color="inkSoft">
-                  {track.summary}
+                  {module.summary}
                 </Txt>
-                <View style={styles.trackProgress}>
+                <View style={styles.cardProgress}>
                   <View style={styles.flex}>
                     <ProgressBar value={count / total} />
                   </View>
@@ -110,10 +123,10 @@ const styles = StyleSheet.create({
   inner: { width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center', paddingHorizontal: space.m + 4, gap: space.m, marginTop: -56 },
   next: { borderRadius: radius.l, padding: space.l, gap: space.xs },
   nextButton: { marginTop: space.m },
-  sectionTitle: { marginTop: space.m },
-  track: { borderRadius: radius.l, padding: space.m - 4, flexDirection: 'row', alignItems: 'center', gap: space.m },
+  sectionTitle: { marginTop: space.s, gap: space.xs },
+  card: { borderRadius: radius.l, padding: space.m - 4, flexDirection: 'row', alignItems: 'center', gap: space.m },
   thumb: { width: 100, alignSelf: 'stretch', minHeight: 112, borderRadius: radius.m, alignItems: 'center', justifyContent: 'center' },
-  trackText: { flex: 1, gap: 4, paddingVertical: space.xs, paddingRight: space.s },
-  trackProgress: { flexDirection: 'row', alignItems: 'center', gap: space.s, marginTop: space.xs },
+  cardText: { flex: 1, gap: 4, paddingVertical: space.xs, paddingRight: space.s },
+  cardProgress: { flexDirection: 'row', alignItems: 'center', gap: space.s, marginTop: space.xs },
   pressed: { opacity: 0.8 },
 });

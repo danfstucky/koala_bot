@@ -90,6 +90,16 @@ const POSES: Record<Pose, ReactNode> = {
       <Path d="M100 152C108 146 115 154 100 167C85 154 92 146 100 152Z" fill="#B9E3D4" />
     </G>
   ),
+  sheet: (
+    <G>
+      <Rect x={62} y={130} width={76} height={58} rx={6} fill={PAPER} />
+      <Path d="M68 130H132Q138 130 138 136V145H62V136Q62 130 68 130Z" fill={GREEN} />
+      <Rect x={88} y={160} width={25} height={14} fill={GOLD} />
+      <Path d="M62 160H138M62 174H138M88 145V188M113 145V188" stroke="#B9C4C4" strokeWidth={2.5} />
+      <Arm d="M58 144Q46 156 62 162" />
+      <Arm d="M142 144Q154 156 138 162" />
+    </G>
+  ),
   recipe: (
     <G>
       <Rect x={68} y={128} width={64} height={62} rx={7} fill={PAPER} />
@@ -97,6 +107,30 @@ const POSES: Record<Pose, ReactNode> = {
       <Path d="M78 154H122M78 165H122M78 176H106" stroke="#B9C4C4" strokeWidth={4.5} strokeLinecap="round" />
       <Arm d="M60 144Q48 156 66 160" />
       <Arm d="M140 144Q152 156 134 160" />
+    </G>
+  ),
+  clipboard: (
+    <G>
+      <Rect x={66} y={128} width={68} height={64} rx={7} fill="#A6702A" />
+      <Rect x={72} y={135} width={56} height={52} rx={3} fill={PAPER} />
+      <Rect x={87} y={123} width={26} height={12} rx={5} fill="#5D707A" />
+      <Path d="M78 149L82 153L89 144M78 163L82 167L89 158" stroke={LEAF} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <Circle cx={83} cy={177} r={4} fill="none" stroke="#B9C4C4" strokeWidth={3} />
+      <Path d="M97 149H121M97 163H115M97 177H121" stroke="#B9C4C4" strokeWidth={4.5} strokeLinecap="round" />
+      <Arm d="M60 144Q48 156 66 162" />
+      <Arm d="M140 144Q152 156 134 162" />
+    </G>
+  ),
+  plug: (
+    <G>
+      <Path d="M62 162C30 170 20 190 -4 184" stroke={GREEN} strokeWidth={6} strokeLinecap="round" fill="none" />
+      <Path d="M88 153H98M88 169H98" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+      <Path d="M60 152Q60 145 67 145H88V177H67Q60 177 60 170Z" fill={GREEN} />
+      <Path d="M140 162C166 168 176 188 204 180" stroke={GOLD} strokeWidth={6} strokeLinecap="round" fill="none" />
+      <Path d="M112 145H133Q140 145 140 152V170Q140 177 133 177H112Z" fill={GOLD} />
+      <Path d="M112 153H119M112 169H119" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+      <Arm d="M62 140Q46 150 60 160" />
+      <Arm d="M138 140Q154 150 140 160" />
     </G>
   ),
   telescope: (
@@ -147,7 +181,7 @@ const TREE_HEIGHT = 580;
 
 /**
  * The home screen's gum tree. The koala climbs as lessons are finished, and a
- * branch blossoms for each finished track.
+ * branch blossoms for each finished module.
  */
 export function ClimbingTree({
   progress,
@@ -162,6 +196,8 @@ export function ClimbingTree({
   trunkShade: string;
   width?: number;
 }) {
+  // Spread over the part of the trunk that shows, however many modules there are.
+  const gap = 240 / Math.max(1, blossoms.length - 1);
   const y = 116 - 146 * Math.min(1, Math.max(0, progress));
   return (
     <Svg width={width} height={(width * TREE_HEIGHT) / 170} viewBox={`0 ${TREE_TOP} 170 ${TREE_HEIGHT}`} accessible={false}>
@@ -169,7 +205,7 @@ export function ClimbingTree({
       <Path d="M93 -290H104V-150C104 60 108 200 118 310H100C96 200 93 60 93 -150V-290Z" fill={trunkShade} opacity={0.6} />
       <Path d="M78 40Q84 60 79 84M86 120Q82 150 88 176M76 220Q82 240 78 270" stroke={trunkShade} strokeWidth={4} strokeLinecap="round" fill="none" />
       {blossoms.map((open, i) => {
-        const by = 236 - i * 40;
+        const by = 236 - i * gap;
         const right = i % 2 === 0;
         const dir = right ? 1 : -1;
         const from = right ? 102 : 74;

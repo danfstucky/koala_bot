@@ -8,8 +8,9 @@ import { announce } from '@/components/announce';
 import { Icon } from '@/components/Icon';
 import { PoseScene, StepView } from '@/components/StepView';
 import { Button, IconButton, ProgressBar, tap, Txt } from '@/components/ui';
+import { useLeave } from '@/components/useLeave';
 import { findLesson, headingOf, nextLesson, plain, resumeIndex, verdict } from '@/content';
-import type { Lesson, Track } from '@/content/types';
+import type { Lesson, Module } from '@/content/types';
 import { useProgress, useSettings } from '@/state/store';
 import { MAX_WIDTH, space } from '@/theme';
 
@@ -23,17 +24,17 @@ export default function LessonScreen() {
   const found = findLesson(id);
   if (!found) return <Redirect href="/" />;
   // The key gives each lesson fresh state when moving straight to the next one.
-  return <LessonPlayer key={id} lesson={found.lesson} track={found.track} />;
+  return <LessonPlayer key={id} lesson={found.lesson} module={found.module} />;
 }
 
-function LessonPlayer({ lesson, track }: { lesson: Lesson; track: Track }) {
+function LessonPlayer({ lesson, module }: { lesson: Lesson; module: Module }) {
   const { colors } = useSettings();
   const { answers, done, finish, place, saveAnswer, savePlace } = useProgress();
   const router = useRouter();
   const total = lesson.steps.length;
   const [index, setIndex] = useState(() => resumeIndex(lesson, place[lesson.id]));
 
-  const back = track.color;
+  const back = module.color;
   const step = index < total ? lesson.steps[index] : null;
   const heading = step ? headingOf(step) : 'Lesson complete';
   const quiz = step?.kind === 'quiz' ? step : null;
@@ -72,7 +73,7 @@ function LessonPlayer({ lesson, track }: { lesson: Lesson; track: Track }) {
     if (Date.now() - checkedAt.current >= DOUBLE_TAP_MS) go(index + 1);
   };
 
-  const leave = () => (router.canGoBack() ? router.back() : router.replace('/'));
+  const leave = useLeave();
 
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: quiz ? colors.sky : colors.bg }]}>

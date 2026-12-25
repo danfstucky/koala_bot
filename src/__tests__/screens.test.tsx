@@ -201,5 +201,61 @@ it('settings: asks before clearing progress, and speaks the question', async () 
   expect((await onDisk()).done).toEqual({ [lesson.id]: 'x' });
   await press('Clear my progress');
   await press('Yes, clear my progress');
-  await waitFor(async () => expect((await onDisk()).done).toEqual({}));
+  await act(async () => {});
+  expect((await onDisk()).done).toEqual({});
+});
+
+describe('finding a lesson', () => {
+  afterEach(() => jest.useRealTimers());
+
+  it('speaks the number of results once typing stops, and can be cleared', async () => {
+    await open('/find');
+    const box = await screen.findByPlaceholderText('Find a lesson');
+    expect(screen.getByRole('header', { name: 'All lessons' })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Clear search' })).toBeNull();
+    jest.useFakeTimers();
+    await fireEvent.changeText(box, 'zz');
+    await act(() => jest.advanceTimersByTime(500));
+    await fireEvent.changeText(box, 'zzz');
+    await act(() => jest.advanceTimersByTime(900));
+    expect(announce).not.toHaveBeenCalled();
+    await act(() => jest.advanceTimersByTime(200));
+    expect(jest.mocked(announce).mock.calls).toEqual([['No lessons found for zzz.']]);
+    expect(screen.getByRole('header', { name: 'No lessons found' })).toBeOnTheScreen();
+    await press('Clear search');
+    expect(screen.getByRole('header', { name: 'All lessons' })).toBeOnTheScreen();
+  });
+
+  it('marks a lesson the reader has started', async () => {
+    await open('/find', { place: { [lesson.id]: headingOf(lesson.steps[1]) } });
+    expect(await screen.findByRole('button', { name: /^Lesson 1\. What AI actually is\..* Started\.$/ })).toBeOnTheScreen();
+  });
+
+  it('goes home when the module does not exist', async () => {
+    await open('/module/nope');
+    await waitFor(() => expect(screen).toHavePathname('/'));
+  });
+
+  it('home opens a module, which opens any of its lessons', async () => {
+    await open('/');
+    await screen.findByRole('button', { name: /^Excel and Sheets\./ });
+    await press(/^Excel and Sheets\./);
+    await waitFor(() => expect(screen).toHavePathname('/module/spreadsheets'));
+    await press(/^Lesson 2\. Clean up and find answers\./);
+    await waitFor(() => expect(screen).toHavePathname('/lesson/excel-analysis'));
+  });
+
+  it('home opens the list of every lesson, which can be searched', async () => {
+    await open('/', { done: { 'ai-scams': 'x' } });
+    await screen.findByRole('button', { name: 'Find a lesson' });
+    await press('Find a lesson');
+    await waitFor(() => expect(screen).toHavePathname('/find'));
+    expect(screen.getAllByRole('button', { name: /^Lesson \d/ })).toHaveLength(allLessons.length);
+    const box = screen.getByPlaceholderText('Find a lesson');
+    await fireEvent.changeText(box, 'zzz');
+    expect(screen.getByText(/No lessons match “zzz”/)).toBeOnTheScreen();
+    await fireEvent.changeText(box, 'scams');
+    await press(/^Safety and privacy, lesson 4\. Spot AI-powered scams\..* Done\.$/);
+    await waitFor(() => expect(screen).toHavePathname('/lesson/ai-scams'));
+  });
 });

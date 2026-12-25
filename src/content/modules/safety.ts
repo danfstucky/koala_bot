@@ -1,8 +1,8 @@
-import type { Track } from '../types';
+import type { Module } from '../types';
 
-export const safety: Track = {
+export const safety: Module = {
   id: 'safety',
-  title: 'Stay safe and sharp',
+  title: 'Safety and privacy',
   summary: 'How to catch mistakes, protect your privacy and spot scams.',
   pose: 'shield',
   color: '#BCD6EC',

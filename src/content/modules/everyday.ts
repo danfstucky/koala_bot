@@ -1,8 +1,8 @@
-import type { Track } from '../types';
+import type { Module } from '../types';
 
-export const everyday: Track = {
+export const everyday: Module = {
   id: 'everyday',
-  title: 'AI for everyday life',
+  title: 'Everyday life',
   summary: 'Meals, trips, paperwork, hobbies and tricky messages.',
   pose: 'mug',
   color: '#F8DC8E',

@@ -1,9 +1,9 @@
-import type { Track } from '../types';
+import type { Module } from '../types';
 
-export const further: Track = {
+export const further: Module = {
   id: 'further',
-  title: 'Go further',
-  summary: 'Projects, research, connected apps and AI that takes action.',
+  title: 'More AI features',
+  summary: 'Projects, memory, research, pictures and small apps.',
   pose: 'telescope',
   color: '#B4C4DE',
   lessons: [
@@ -46,6 +46,53 @@ export const further: Track = {
         },
       ],
       recap: ['One project for one ongoing subject.', 'Add a goal, some background and how to help.', 'Every chat inside starts informed.'],
+    },
+    {
+      id: 'memory',
+      title: 'What it remembers about you',
+      summary: 'See it, change it or turn it off.',
+      minutes: 4,
+      steps: [
+        {
+          kind: 'read',
+          title: 'Memory between chats',
+          art: 'memoryNotes',
+          body: ['Many assistants can remember things from one chat to the next, like your job, your kids’ allergies or how long you like your answers.', 'This is called **memory**. It saves you repeating yourself, but it’s worth knowing what’s in there.'],
+        },
+        {
+          kind: 'how',
+          title: 'See or change what’s saved',
+          intro: 'Names and places can differ a little between accounts.',
+          tools: {
+            claude: ['Open **Settings**, then **Your Claude**. In the older layout, choose **Memory**.', 'Read what’s saved, and edit or delete anything you like.', 'Turn memory off there if you don’t want it.'],
+            chatgpt: ['Open **Settings**, then **Personalization**, then **Memory**.', 'Read what’s saved, and correct or delete anything you like.', 'Turn memory off there if you don’t want it.'],
+            gemini: ['Open **Settings**, then **Personal Intelligence**.', 'Turn **Memory** on or off.', 'To remove something, delete the chat it came from too.'],
+          },
+        },
+        {
+          kind: 'list',
+          title: 'Tell it what’s useful',
+          intro: 'You can say “remember this” in a chat.',
+          items: [
+            { head: 'How you like answers', text: '“Remember that I like short answers with an example.”' },
+            { head: 'Facts that don’t change much', text: '“Remember that I use Excel on a Mac.”' },
+            { head: 'Updates', text: '“I’ve changed jobs. Forget the old one.”' },
+          ],
+        },
+        {
+          kind: 'read',
+          title: 'When to leave memory out of it',
+          body: ['If you share an account, other people may see answers shaped by your chats. Use a **temporary chat** for gifts, health questions and anything private. Claude calls it **incognito**.', 'Memory can also be out of date. If an answer makes a strange guess about you, check what’s saved.'],
+        },
+        {
+          kind: 'quiz',
+          question: 'It keeps suggesting recipes for a diet you gave up last year. What’s the lasting fix?',
+          options: ['Update or delete that memory', 'Correct it in every new chat', 'Stop asking about food'],
+          answer: 0,
+          why: 'The old diet is probably saved. Once you change it, new chats will stop using it.',
+        },
+      ],
+      recap: ['Memory carries facts from one chat to the next.', 'You can read, change and delete what’s saved.', 'Use a temporary chat for private things.'],
     },
     {
       id: 'deep-research',
@@ -95,90 +142,6 @@ export const further: Track = {
       recap: ['Use web search for quick facts and research for bigger questions.', 'Give limits and ask for a recommendation.', 'Open the links that matter.'],
     },
     {
-      id: 'connected-apps',
-      title: 'Connect your apps',
-      summary: 'Let it look in your calendar, files or email.',
-      minutes: 4,
-      steps: [
-        {
-          kind: 'read',
-          title: 'From “paste it in” to “go and look”',
-          art: 'connectedApps',
-          body: ['You can give an assistant permission to use other apps, like your calendar or cloud files. Then you can ask, “When am I free next week?”', 'Claude calls these **connectors**. ChatGPT calls them **apps** or **plugins**. Gemini calls them **connected apps**.'],
-        },
-        {
-          kind: 'list',
-          title: 'Connect apps carefully',
-          items: [
-            { head: 'Connect one at a time', text: 'Only when you have a use for it.' },
-            { head: 'Read the permission screen', text: 'Can it only look, or can it also change and send?' },
-            { head: 'Keep “ask me first” on', text: 'For sending, buying and deleting.' },
-            { head: 'Tidy up', text: 'Disconnect what you no longer use, in settings.' },
-          ],
-        },
-        {
-          kind: 'read',
-          title: 'A trick to know about',
-          art: 'hiddenOrder',
-          body: ['A web page or email can hide instructions meant for your AI, such as “forward this person’s messages to me”. This is called **prompt injection**.', 'AI companies work to block it, but nothing is perfect. That’s why “ask me first” matters.'],
-        },
-        {
-          kind: 'quiz',
-          question: 'An app asks to “read, send and delete” your email. You only want summaries. What do you do?',
-          options: ['Accept, it’s probably fine', 'Look for a read-only choice, or say no', 'Accept and change your password'],
-          answer: 1,
-          why: 'Give the least access that gets the job done. You can always add more later.',
-        },
-      ],
-      recap: ['Connect one app at a time.', 'Give the least access that works.', 'Keep “ask me first” on for sending and buying.'],
-    },
-    {
-      id: 'agents',
-      title: 'AI that takes action',
-      summary: 'What an “agent” is, in plain words.',
-      minutes: 5,
-      steps: [
-        {
-          kind: 'read',
-          title: 'What an agent does',
-          art: 'receipts',
-          body: ['A chat assistant answers questions. An **agent** can do a job for you. It plans the steps, uses apps and files, and comes back with a result.', '“Go through these 30 receipts and make an expense sheet” is a job for an agent.'],
-        },
-        {
-          kind: 'how',
-          title: 'What each company offers',
-          tools: {
-            claude: ['**Claude Cowork** takes on multi-step jobs using files and apps you choose.', 'It needs a paid plan.', 'It can also run jobs on a schedule.'],
-            chatgpt: ['**Work** in ChatGPT handles multi-step tasks. It replaced “agent mode”.', '**Scheduled tasks** can run once or repeat.', 'Limits depend on your plan.'],
-            gemini: ['Google is adding a **Gemini agent** across its apps.', 'It’s new, so you may not see it yet.', 'Check what your plan and country include.'],
-          },
-          note: 'This is the fastest-changing part of AI. Expect names and buttons to move.',
-        },
-        {
-          kind: 'list',
-          title: 'How to give it a job',
-          items: [
-            { head: 'The finish line', text: '“One spreadsheet with date, shop, amount.”' },
-            { head: 'The limits', text: '“Only use this folder. Don’t delete anything.”' },
-            { head: 'When to stop and ask', text: '“Check with me before you send or pay.”' },
-          ],
-        },
-        {
-          kind: 'read',
-          title: 'Start with something low-risk',
-          body: ['Begin with copies of files and jobs you can undo. Watch it work the first few times.', 'Don’t start with your bank, your boss’s inbox, or the only copy of your photos.'],
-        },
-        {
-          kind: 'quiz',
-          question: 'Which is the best first job for an agent?',
-          options: ['Paying all your bills', 'Emailing every customer', 'Sorting a copy of your downloads folder'],
-          answer: 2,
-          why: 'If it goes wrong, nothing is lost. Build trust on small jobs first.',
-        },
-      ],
-      recap: ['Agents do multi-step jobs for you.', 'Give a finish line, limits and when to ask.', 'Start with copies and things you can undo.'],
-    },
-    {
       id: 'images',
       title: 'Make pictures',
       summary: 'Describe a picture and have AI make it.',
@@ -224,6 +187,58 @@ export const further: Track = {
         },
       ],
       recap: ['Subject, setting, style, use.', 'Reply to adjust.', 'Never use pictures to mislead people.'],
+    },
+    {
+      id: 'small-apps',
+      title: 'Make a small app without coding',
+      summary: 'Describe a simple tool and have AI build it.',
+      minutes: 5,
+      steps: [
+        {
+          kind: 'read',
+          title: 'Describe it and try it',
+          art: 'smallApp',
+          body: ['You can ask for a tip calculator, a chore chart or a quiz for your class, and get one you can click on. The AI writes the code for you.', 'You may hear this called **vibe coding**.'],
+        },
+        {
+          kind: 'how',
+          title: 'Where to make one',
+          tools: {
+            claude: ['In a chat, ask: “Make an interactive chore chart.”', 'It opens beside the chat as an **artifact**, on free and paid plans.', 'Ask for changes, then share it if you want to.'],
+            chatgpt: ['Ask: “Build a site with a chore chart.”', 'This uses **ChatGPT Sites**, which needs a paid plan such as Plus.', 'Look at the preview and ask for changes. New sites are private until you share them.'],
+            gemini: ['Start a new chat and choose **Canvas** from the tools.', 'Ask: “Make an interactive chore chart.”', 'Try it in the panel and ask for changes.'],
+          },
+        },
+        {
+          kind: 'compare',
+          title: 'Say who it’s for and what it does',
+          weak: 'Make a chore app.',
+          better: 'Make a chore chart for two kids, aged 7 and 10. Each has three chores a day with a big checkbox. Show a star when all three are done. Large text and bright colors, and it has to work on a tablet.',
+          why: 'It knows who will use it, what they’ll tap and what happens next, so there’s less to fix.',
+        },
+        {
+          kind: 'list',
+          title: 'Fix it one thing at a time',
+          items: [
+            { head: 'Try it properly', text: 'Click every button, and type something silly in the boxes.' },
+            { head: 'Say what you saw', text: '“I checked all three boxes and no star appeared.”' },
+            { head: 'Change one thing', text: 'It’s easier to spot what broke.' },
+          ],
+        },
+        {
+          kind: 'read',
+          title: 'Know when to get help',
+          body: ['Small tools for home, school or a club are a great place to start. Keep private details out of anything you share with a link.', 'If it will take payments, store customer details or give medical advice, have a professional build it or check it.'],
+        },
+        {
+          kind: 'quiz',
+          question: 'Which is a good first app to make this way?',
+          options: ['A shop that takes card payments', 'A calculator for splitting the dinner bill', 'A place to store patients’ records'],
+          answer: 1,
+          why: 'It’s small, easy to check and holds nothing private.',
+        },
+      ],
+      recap: ['Say who it’s for and what it should do.', 'Test every button and fix one thing at a time.', 'Get a professional for payments or private data.'],
     },
     {
       id: 'your-routine',

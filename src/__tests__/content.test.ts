@@ -1,10 +1,11 @@
-// Checks lesson data for mistakes TypeScript can't see, using the same track list the app shows.
+// Checks lesson data for mistakes TypeScript can't see, using the same module list the app shows.
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { allLessons, findLesson, headingOf, nextLesson, plain, resumeIndex, tracks } from '@/content';
+import { allLessons, findLesson, headingOf, nextLesson, modules, plain, resumeIndex } from '@/content';
 import { glossary } from '@/content/glossary';
 import { prompts } from '@/content/prompts';
+import { searchLessons } from '@/content/search';
 import type { Step } from '@/content/types';
 
 const lessons = allLessons.map((l) => l.lesson);
@@ -52,9 +53,9 @@ function texts(step: Step): { rich: string[]; literal: string[] } {
 }
 
 describe('app-wide lists', () => {
-  it('shows every track file', () => {
-    const files = readdirSync(join(__dirname, '../content/tracks')).map((f) => f.replace('.ts', ''));
-    expect(tracks.map((t) => t.id).sort()).toEqual(files.sort());
+  it('shows every module file', () => {
+    const files = readdirSync(join(__dirname, '../content/modules')).map((f) => f.replace('.ts', ''));
+    expect(modules.map((t) => t.id).sort()).toEqual(files.sort());
   });
 
   it('has no repeated ids or terms', () => {
@@ -119,3 +120,31 @@ describe('resumeIndex', () => {
 });
 
 it('plain removes bold marks', () => expect(plain('a **b** c **d**')).toBe('a b c d'));
+
+describe('searchLessons', () => {
+  const search = (q: string) => searchLessons(q).map((l) => l.lesson.id);
+  it('puts title matches first', () => {
+    // "AI that takes action" comes earlier in the module, but only the other title says "agents".
+    const found = search('agents');
+    expect(found).toContain('agents');
+    expect(found.indexOf('scheduled-agents')).toBeLessThan(found.indexOf('agents'));
+  });
+  it.each([
+    ['images', 'images'],
+    ['password', 'what-not-to-share'],
+    ['google sheets', 'excel-formulas'],
+    ['connectors', 'connected-apps'],
+    ['powerpoint', 'slides'],
+    ['how do I make a picture', 'images'],
+    ['emails', 'email'],
+    ['hooks', 'what-is-a-hook'],
+    ['excel formulas', 'excel-formulas'],
+    ['what is ai', 'what-is-ai'],
+  ])('%j finds %s near the top', (query, id) => expect(search(query).slice(0, 3)).toContain(id));
+  it('ignores filler words', () => expect(search('how do I plan a trip')).toEqual(search('plan trip')));
+  it('finds lessons by module name', () => expect(search(' EXCEL ')).toEqual(expect.arrayContaining(['excel-formulas', 'excel-analysis'])));
+  it('finds lessons by the glossary words they teach', () => expect(search('hallucination')).toContain('made-up-answers'));
+  it('needs every word to match', () => expect(search('trip zzz')).toEqual([]));
+  it('matches the start of words only', () => expect(search('mail')).not.toContain('email'));
+  it('finds nothing for a blank search', () => expect(search('  ')).toEqual([]));
+});

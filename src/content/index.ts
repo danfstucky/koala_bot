@@ -1,20 +1,23 @@
-import { asking } from './tracks/asking';
-import { basics } from './tracks/basics';
-import { everyday } from './tracks/everyday';
-import { further } from './tracks/further';
-import { safety } from './tracks/safety';
-import { skills } from './tracks/skills';
-import { work } from './tracks/work';
-import type { Lesson, Step, Track } from './types';
+import { agents } from './modules/agents';
+import { asking } from './modules/asking';
+import { basics } from './modules/basics';
+import { connect } from './modules/connect';
+import { everyday } from './modules/everyday';
+import { further } from './modules/further';
+import { safety } from './modules/safety';
+import { skills } from './modules/skills';
+import { spreadsheets } from './modules/spreadsheets';
+import { work } from './modules/work';
+import type { Lesson, Module, Step } from './types';
 
 /** In teaching order. */
-export const tracks: Track[] = [basics, asking, safety, everyday, work, skills, further];
+export const modules: Module[] = [basics, asking, safety, everyday, work, spreadsheets, skills, agents, connect, further];
 
-export const allLessons: { lesson: Lesson; track: Track }[] = tracks.flatMap((track) =>
-  track.lessons.map((lesson) => ({ lesson, track })),
+export const allLessons: { lesson: Lesson; module: Module }[] = modules.flatMap((module) =>
+  module.lessons.map((lesson) => ({ lesson, module })),
 );
 
-export const findTrack = (id: string) => tracks.find((t) => t.id === id);
+export const findModule = (id: string) => modules.find((t) => t.id === id);
 export const findLesson = (id: string) => allLessons.find((l) => l.lesson.id === id);
 
 /** The heading of a step. It also marks the reader's place in a lesson. */
