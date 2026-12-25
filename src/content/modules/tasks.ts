@@ -53,7 +53,7 @@ export const tasks: Module = {
         },
         {
           kind: 'quiz',
-          question: 'Which task is the best one to start with?',
+          question: 'You’re choosing the first work task to try with AI. Which one is best to start with?',
           options: ['A yearly report you’ve never done before', 'A weekly update you know by heart', 'A decision about someone’s pay'],
           answer: 1,
           why: 'You’ll get to practice every week, and you’ll spot mistakes quickly because you know what it should say.',

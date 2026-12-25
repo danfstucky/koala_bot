@@ -1,23 +1,16 @@
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeInRight } from 'react-native-reanimated';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
-import { announce } from '@/components/announce';
 import { Icon } from '@/components/Icon';
+import { announceResult, Player, useDoubleTapGuard } from '@/components/Player';
 import { PoseScene, StepView } from '@/components/StepView';
-import { Button, IconButton, ProgressBar, tap, Txt } from '@/components/ui';
+import { Button, tap, Txt } from '@/components/ui';
 import { useLeave } from '@/components/useLeave';
-import { findLesson, headingOf, nextLesson, plain, resumeIndex, verdict } from '@/content';
+import { findLesson, headingOf, nextLesson, resumeIndex } from '@/content';
 import type { Lesson, Module } from '@/content/types';
 import { useProgress, useSettings } from '@/state/store';
-import { MAX_WIDTH, space } from '@/theme';
-
-/** Space above and below a step, which its picture can't use. */
-const PAD = { top: space.m, bottom: space.xl };
-/** How long Continue ignores presses after an answer is checked, so a double tap can't skip the result. */
-const DOUBLE_TAP_MS = 500;
+import { space } from '@/theme';
 
 export default function LessonScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -44,13 +37,9 @@ function LessonPlayer({ lesson, module }: { lesson: Lesson; module: Module }) {
   const [selected, setSelected] = useState<number>();
   const picked = answered ? pick : selected;
   const checking = quiz !== null && !answered;
-  const checkedAt = useRef(0);
+  const { checked, guarded } = useDoubleTapGuard(step === null);
   const [room, setRoom] = useState<number>();
   const following = nextLesson({ ...done, [lesson.id]: true }, lesson.id);
-
-  useEffect(() => {
-    announce(heading);
-  }, [heading]);
 
   const go = (to: number) => {
     tap();
@@ -63,66 +52,27 @@ function LessonPlayer({ lesson, module }: { lesson: Lesson; module: Module }) {
   const check = () => {
     if (!quiz || selected === undefined) return;
     tap();
-    checkedAt.current = Date.now();
+    checked();
     saveAnswer(lesson.id, quiz.question, quiz.options[selected]);
-    const right = selected === quiz.answer;
-    announce(`${verdict(right)} ${right ? '' : `The answer is: ${quiz.options[quiz.answer]}. `}${plain(quiz.why)}`);
+    announceResult(quiz, selected === quiz.answer);
   };
 
-  const next = () => {
-    if (Date.now() - checkedAt.current >= DOUBLE_TAP_MS) go(index + 1);
-  };
+  const next = guarded(() => go(index + 1));
 
   const leave = useLeave();
 
   return (
-    <SafeAreaView style={[styles.screen, { backgroundColor: quiz ? colors.sky : colors.bg }]}>
-      <View style={styles.header}>
-        <IconButton name="close" label="Close lesson" onPress={leave} />
-        <View
-          style={styles.flex}
-          accessible
-          accessibilityRole="progressbar"
-          accessibilityLabel="Lesson progress"
-          aria-valuemin={0}
-          aria-valuemax={total}
-          aria-valuenow={index}
-          aria-valuetext={step ? `Step ${index + 1} of ${total}` : 'Lesson complete'}>
-          <ProgressBar value={index / total} />
-        </View>
-        <Txt size="small" color="inkSoft">
-          {step ? `${index + 1} of ${total}` : 'Done'}
-        </Txt>
-      </View>
-
-      {/* The key resets the scroll position on every step. */}
-      <ScrollView
-        key={index}
-        testID="lesson-scroll"
-        style={styles.flex}
-        contentContainerStyle={styles.content}
-        onLayout={(e) => setRoom(e.nativeEvent.layout.height - PAD.top - PAD.bottom)}>
-        <Animated.View entering={FadeInRight.duration(220)}>
-          {step ? (
-            <StepView step={step} back={back} room={room} picked={picked} answered={answered} onPick={setSelected} />
-          ) : (
-            <View style={styles.stack}>
-              <PoseScene pose="cheer" back={back} size={220} />
-              <Txt size="hero">Nicely done</Txt>
-              <Txt>What to remember from “{lesson.title}”:</Txt>
-              {lesson.recap.map((point) => (
-                <View key={point} style={styles.point}>
-                  <Icon name="check" color={colors.good} />
-                  <Txt style={styles.flex}>{point}</Txt>
-                </View>
-              ))}
-            </View>
-          )}
-        </Animated.View>
-      </ScrollView>
-
-      <View style={[styles.footer, { borderTopColor: colors.line }]}>
-        {step ? (
+    <Player
+      name="Lesson"
+      unit="Step"
+      index={index}
+      total={total}
+      heading={heading}
+      asking={quiz !== null}
+      onClose={leave}
+      onRoom={setRoom}
+      footer={
+        step ? (
           <View style={styles.row}>
             {index > 0 ? <Button kind="quiet" label="Back" onPress={() => go(index - 1)} /> : null}
             <Button
@@ -133,26 +83,36 @@ function LessonPlayer({ lesson, module }: { lesson: Lesson; module: Module }) {
             />
           </View>
         ) : (
-          <View style={styles.footerStack}>
+          <>
             {following ? (
-              <Button label={`Next: ${following.lesson.title}`} onPress={() => router.replace(`/lesson/${following.lesson.id}`)} />
+              <Button label={`Next: ${following.lesson.title}`} onPress={guarded(() => router.replace(`/lesson/${following.lesson.id}`))} />
             ) : null}
-            <Button kind="quiet" label="That’s enough for now" onPress={leave} />
-          </View>
-        )}
-      </View>
-    </SafeAreaView>
+            <Button kind="quiet" label="That’s enough for now" onPress={guarded(leave)} />
+          </>
+        )
+      }>
+      {step ? (
+        <StepView step={step} back={back} room={room} picked={picked} answered={answered} onPick={setSelected} />
+      ) : (
+        <View style={styles.stack}>
+          <PoseScene pose="cheer" back={back} size={220} />
+          <Txt size="hero">Nicely done</Txt>
+          <Txt>What to remember from “{lesson.title}”:</Txt>
+          {lesson.recap.map((point) => (
+            <View key={point} style={styles.point}>
+              <Icon name="check" color={colors.good} />
+              <Txt style={styles.flex}>{point}</Txt>
+            </View>
+          ))}
+        </View>
+      )}
+    </Player>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1 },
   flex: { flex: 1 },
   stack: { gap: space.m },
-  header: { width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: space.m, paddingHorizontal: space.m, paddingVertical: space.s },
-  content: { width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center', paddingHorizontal: space.m + 4, paddingTop: PAD.top, paddingBottom: PAD.bottom },
-  footer: { borderTopWidth: 1, paddingHorizontal: space.m + 4, paddingVertical: space.m - 4 },
-  row: { flexDirection: 'row', gap: space.m - 4, width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center' },
-  footerStack: { gap: space.s, width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center' },
+  row: { flexDirection: 'row', gap: space.m - 4 },
   point: { flexDirection: 'row', gap: space.s + 2, alignItems: 'flex-start' },
 });

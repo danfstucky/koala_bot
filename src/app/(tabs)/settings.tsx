@@ -8,13 +8,13 @@ import { FACTS_CHECKED } from '@/content/types';
 import { TEXT_SIZES, useProgress, useSettings } from '@/state/store';
 import { space } from '@/theme';
 
-const CONFIRM = 'Clear every finished lesson? You can’t undo this.';
+const CONFIRM = 'Clear every finished lesson, your quiz result and your koala’s outfit? You can’t undo this.';
 
 export default function Settings() {
   const { appearance, textSize, tool, update } = useSettings();
-  const { answers, done, place, resetProgress } = useProgress();
+  const { answers, done, finalQuiz, place, resetProgress } = useProgress();
   const [confirming, setConfirming] = useState(false);
-  const hasProgress = [done, place, answers].some((r) => Object.keys(r).length > 0);
+  const hasProgress = finalQuiz.run !== null || finalQuiz.passed !== null || [done, place, answers].some((r) => Object.keys(r).length > 0);
 
   return (
     <Page title="Settings">
@@ -75,7 +75,7 @@ export default function Settings() {
       <View style={styles.group}>
         <Txt size="heading">About Koala Bot</Txt>
         <Txt color="inkSoft">
-          Koala Bot is independent. It is not made or endorsed by Anthropic, Google or OpenAI. Claude, Gemini, ChatGPT and other product names belong to their owners.
+          Koala Bot is independent. It is not made or endorsed by Anthropic, Google, Microsoft or OpenAI. Claude, Copilot, Gemini, ChatGPT and other product names belong to their owners.
         </Txt>
         <Txt color="inkSoft">Product steps were last checked in {FACTS_CHECKED}. Lessons are for general learning, not medical, legal or financial advice.</Txt>
       </View>

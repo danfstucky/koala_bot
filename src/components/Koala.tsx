@@ -1,23 +1,27 @@
-import type { ReactNode } from 'react';
+import { createContext, use, type ReactNode } from 'react';
 import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
 
 import { GOLD, GREEN, INK, LEAF, PAPER, RED } from '@/components/artColors';
+import { FURS, type Hat, type Look } from '@/theme/koalaLooks';
 import type { Pose } from '@/content/types';
+import { useSettings } from '@/state/store';
 
-const FUR = '#8FA0AA';
-const SHADE = '#73858F';
+/** The fur color for everything drawn inside. Koalas in lesson pictures stay gray. */
+const FurContext = createContext<{ fur: string; shade: string }>(FURS.gray);
+
 const PALE = '#EDF2F3';
 const PINK = '#E8A0A9';
 
 /** Head centered on 100,82. */
 export function KoalaHead({ asleep = false }: { asleep?: boolean }) {
+  const { fur } = use(FurContext);
   return (
     <G>
-      <Path d="M62 40C54 24 36 24 32 36C18 34 12 50 20 60C12 72 22 88 36 84C46 92 62 86 66 74Z" fill={FUR} />
-      <Path d="M138 40C146 24 164 24 168 36C182 34 188 50 180 60C188 72 178 88 164 84C154 92 138 86 134 74Z" fill={FUR} />
+      <Path d="M62 40C54 24 36 24 32 36C18 34 12 50 20 60C12 72 22 88 36 84C46 92 62 86 66 74Z" fill={fur} />
+      <Path d="M138 40C146 24 164 24 168 36C182 34 188 50 180 60C188 72 178 88 164 84C154 92 138 86 134 74Z" fill={fur} />
       <Path d="M58 48C50 38 40 40 38 48C28 48 26 58 32 63C28 72 38 78 45 74C52 78 60 72 62 64Z" fill={PALE} />
       <Path d="M142 48C150 38 160 40 162 48C172 48 174 58 168 63C172 72 162 78 155 74C148 78 140 72 138 64Z" fill={PALE} />
-      <Path d="M100 38C132 38 148 58 148 84C148 110 128 124 100 124C72 124 52 110 52 84C52 58 68 38 100 38Z" fill={FUR} />
+      <Path d="M100 38C132 38 148 58 148 84C148 110 128 124 100 124C72 124 52 110 52 84C52 58 68 38 100 38Z" fill={fur} />
       <Path d="M100 102C116 102 124 108 122 115C116 121 108 124 100 124C92 124 84 121 78 115C76 108 84 102 100 102Z" fill={PALE} />
       <Ellipse cx={70} cy={98} rx={8} ry={5.5} fill={PINK} opacity={0.75} />
       <Ellipse cx={130} cy={98} rx={8} ry={5.5} fill={PINK} opacity={0.75} />
@@ -39,7 +43,8 @@ export function KoalaHead({ asleep = false }: { asleep?: boolean }) {
 }
 
 function Arm({ d }: { d: string }) {
-  return <Path d={d} stroke={SHADE} strokeWidth={19} strokeLinecap="round" strokeLinejoin="round" fill="none" />;
+  const { shade } = use(FurContext);
+  return <Path d={d} stroke={shade} strokeWidth={19} strokeLinecap="round" strokeLinejoin="round" fill="none" />;
 }
 
 function Leaf({ x, y, turn, size = 1, dark = false }: { x: number; y: number; turn: number; size?: number; dark?: boolean }) {
@@ -50,6 +55,69 @@ function Leaf({ x, y, turn, size = 1, dark = false }: { x: number; y: number; tu
     </G>
   );
 }
+
+/** Hats sit on the head, which is drawn around 100,82. Drawn last, over anything a pose has up there. */
+const HAT_ART: Record<Hat, ReactNode> = {
+  none: null,
+  cap: (
+    <G>
+      <Path d="M68 54V34H132V54Q100 38 68 54Z" fill="#3C4C54" />
+      <Path d="M100 5L146 22L100 39L54 22Z" fill={INK} />
+      <Path d="M100 22L137 26V44" stroke={GOLD} strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <Path d="M133 43H141L143 56H131Z" fill={GOLD} />
+      <Circle cx={100} cy={22} r={3.5} fill={GOLD} />
+    </G>
+  ),
+  party: (
+    <G>
+      <Path d="M72 48L102 8L130 48Q100 36 72 48Z" fill={RED} />
+      <Path d="M84 32L92 21L120 34L127 44Q122 41 116 40Z" fill={GOLD} />
+      <Circle cx={102} cy={9} r={8} fill={PAPER} />
+    </G>
+  ),
+  sun: (
+    <G>
+      <Ellipse cx={100} cy={48} rx={60} ry={11} fill="#D9AE55" />
+      <Path d="M68 46C66 8 134 8 132 46Q100 56 68 46Z" fill="#EBC976" />
+      <Path d="M67 38Q100 48 133 38V47Q100 57 67 47Z" fill={RED} />
+    </G>
+  ),
+  beanie: (
+    <G>
+      <Path d="M58 54C58 14 142 14 142 54Z" fill="#2F6697" />
+      <Path d="M80 26Q74 38 74 50M100 24V50M120 26Q126 38 126 50" stroke="#275580" strokeWidth={4} strokeLinecap="round" fill="none" />
+      <Rect x={53} y={46} width={94} height={16} rx={8} fill={PAPER} />
+      <Circle cx={100} cy={16} r={11} fill={PAPER} />
+    </G>
+  ),
+  crown: (
+    <G>
+      <Path d="M66 52L58 18L80 33L100 8L120 33L142 18L134 52Q100 40 66 52Z" fill={GOLD} stroke="#C98F1C" strokeWidth={2.5} strokeLinejoin="round" />
+      <Circle cx={100} cy={34} r={5} fill={RED} />
+      <Circle cx={79} cy={41} r={3.6} fill="#2F6697" />
+      <Circle cx={121} cy={41} r={3.6} fill="#2F6697" />
+    </G>
+  ),
+  flowers: (
+    <G>
+      <Path d="M58 60Q100 22 142 60" stroke={GREEN} strokeWidth={6} strokeLinecap="round" fill="none" />
+      {[
+        [62, 55, RED],
+        [80, 44, PAPER],
+        [100, 39, RED],
+        [120, 44, PAPER],
+        [138, 55, RED],
+      ].map(([x, y, color]) => (
+        <G key={x}>
+          {[0, 72, 144, 216, 288].map((a) => (
+            <Circle key={a} cx={0} cy={-6} r={5} transform={`translate(${x} ${y}) rotate(${a})`} fill={color as string} />
+          ))}
+          <Circle cx={x as number} cy={y as number} r={4} fill={GOLD} />
+        </G>
+      ))}
+    </G>
+  ),
+};
 
 /** What each pose holds, and where its arms go. Drawn over the body. */
 const POSES: Record<Pose, ReactNode> = {
@@ -187,16 +255,34 @@ const POSES: Record<Pose, ReactNode> = {
   ),
 };
 
+/** Wears the look the reader chose. */
 export function Koala({ pose, size = 180 }: { pose: Pose; size?: number }) {
+  const { fur: furId, hat } = useSettings().look;
+  const { fur, shade } = FURS[furId];
   return (
     <Svg width={size} height={size} viewBox="0 0 200 200" accessible={false}>
       <Ellipse cx={100} cy={192} rx={62} ry={7} fill="#15302A" opacity={0.12} />
-      <Path d="M100 108C130 108 146 130 146 156C146 180 128 192 100 192C72 192 54 180 54 156C54 130 70 108 100 108Z" fill={FUR} />
+      <Path d="M100 108C130 108 146 130 146 156C146 180 128 192 100 192C72 192 54 180 54 156C54 130 70 108 100 108Z" fill={fur} />
       <Path d="M100 122C120 122 128 138 128 156C128 176 118 186 100 186C82 186 72 176 72 156C72 138 80 122 100 122Z" fill={PALE} />
-      <Ellipse cx={66} cy={186} rx={18} ry={10} fill={SHADE} />
-      <Ellipse cx={134} cy={186} rx={18} ry={10} fill={SHADE} />
-      <KoalaHead />
-      {POSES[pose]}
+      <Ellipse cx={66} cy={186} rx={18} ry={10} fill={shade} />
+      <Ellipse cx={134} cy={186} rx={18} ry={10} fill={shade} />
+      <FurContext value={FURS[furId]}>
+        <KoalaHead />
+        {POSES[pose]}
+      </FurContext>
+      {HAT_ART[hat]}
+    </Svg>
+  );
+}
+
+/** Just the head, for choosing a look. */
+export function KoalaFace({ look, size }: { look: Look; size: number }) {
+  return (
+    <Svg width={size} height={(size * 128) / 180} viewBox="10 0 180 128" accessible={false}>
+      <FurContext value={FURS[look.fur]}>
+        <KoalaHead />
+      </FurContext>
+      {HAT_ART[look.hat]}
     </Svg>
   );
 }
@@ -205,23 +291,31 @@ export function Koala({ pose, size = 180 }: { pose: Pose; size?: number }) {
 const TREE_TOP = -280;
 const TREE_HEIGHT = 580;
 
+const LIGHT_ROWS = [-120, -80, -40, 0, 40, 80, 120, 160, 200, 240];
+const LIGHTS = [GOLD, RED, PAPER, '#6FB3E0'];
+const STAR = 'M0 -10L3 -3.2L10 -2.6L4.6 2L6.3 9L0 5.2L-6.3 9L-4.6 2L-10 -2.6L-3 -3.2Z';
+
 /**
  * The home screen's gum tree. The koala climbs as lessons are finished, and a
- * branch blossoms for each finished module.
+ * branch blossoms for each finished module. Passing the final quiz hangs up lights and stars.
  */
 export function ClimbingTree({
   progress,
   blossoms,
+  celebrate,
   trunk,
   trunkShade,
   width = 170,
 }: {
   progress: number;
   blossoms: boolean[];
+  celebrate: boolean;
   trunk: string;
   trunkShade: string;
   width?: number;
 }) {
+  const { look } = useSettings();
+  const { fur, shade } = FURS[look.fur];
   // Spread over the part of the trunk that shows, however many modules there are.
   const gap = 240 / Math.max(1, blossoms.length - 1);
   const y = 116 - 146 * Math.min(1, Math.max(0, progress));
@@ -230,6 +324,18 @@ export function ClimbingTree({
       <Path d="M72 -290H104V-150C104 60 108 200 118 310H60C68 200 72 60 72 -150V-290Z" fill={trunk} />
       <Path d="M93 -290H104V-150C104 60 108 200 118 310H100C96 200 93 60 93 -150V-290Z" fill={trunkShade} opacity={0.6} />
       <Path d="M78 40Q84 60 79 84M86 120Q82 150 88 176M76 220Q82 240 78 270" stroke={trunkShade} strokeWidth={4} strokeLinecap="round" fill="none" />
+      {celebrate ? (
+        <G>
+          {LIGHT_ROWS.map((ly, row) => (
+            <G key={ly}>
+              <Path d={`M${70 - row * 0.8} ${ly}Q88 ${ly + 22} ${106 + row * 0.8} ${ly + 6}`} stroke={GREEN} strokeWidth={2.5} fill="none" />
+              {[0, 1, 2].map((i) => (
+                <Circle key={i} cx={75 + i * 13} cy={ly + [8, 14, 11][i]} r={4.6} fill={LIGHTS[(row + i) % LIGHTS.length]} />
+              ))}
+            </G>
+          ))}
+        </G>
+      ) : null}
       {blossoms.map((open, i) => {
         const by = 236 - i * gap;
         const right = i % 2 === 0;
@@ -250,14 +356,18 @@ export function ClimbingTree({
                 <Circle cx={tip} cy={by - 17} r={4.5} fill={GOLD} />
               </G>
             ) : null}
+            {celebrate ? <Path d={STAR} transform={`translate(${tip - dir * 14} ${by + 13})`} fill={GOLD} stroke="#C98F1C" strokeWidth={1.5} strokeLinejoin="round" /> : null}
           </G>
         );
       })}
       <G transform={`translate(28 ${y}) scale(0.6)`}>
-        <Path d="M100 104C130 104 142 128 142 152C142 178 126 190 100 190C74 190 58 178 58 152C58 128 70 104 100 104Z" fill={FUR} />
-        <Path d="M66 138Q58 146 66 152M134 138Q142 146 134 152" stroke={SHADE} strokeWidth={19} strokeLinecap="round" fill="none" />
-        <Path d="M72 180Q60 180 62 170M128 180Q140 180 138 170" stroke={SHADE} strokeWidth={19} strokeLinecap="round" fill="none" />
-        <KoalaHead />
+        <Path d="M100 104C130 104 142 128 142 152C142 178 126 190 100 190C74 190 58 178 58 152C58 128 70 104 100 104Z" fill={fur} />
+        <Path d="M66 138Q58 146 66 152M134 138Q142 146 134 152" stroke={shade} strokeWidth={19} strokeLinecap="round" fill="none" />
+        <Path d="M72 180Q60 180 62 170M128 180Q140 180 138 170" stroke={shade} strokeWidth={19} strokeLinecap="round" fill="none" />
+        <FurContext value={FURS[look.fur]}>
+          <KoalaHead />
+        </FurContext>
+        {HAT_ART[look.hat]}
       </G>
     </Svg>
   );

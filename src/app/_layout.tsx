@@ -37,6 +37,8 @@ function Screens() {
           <Stack.Screen name="find" />
           <Stack.Screen name="module/[id]" />
           <Stack.Screen name="lesson/[id]" />
+          <Stack.Screen name="quiz" />
+          <Stack.Screen name="dress-up" />
         </Stack.Protected>
       </Stack>
     </>

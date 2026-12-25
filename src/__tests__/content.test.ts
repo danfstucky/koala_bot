@@ -3,6 +3,7 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { allLessons, findLesson, headingOf, nextLesson, modules, plain, resumeIndex } from '@/content';
+import { drawQuiz, finalQuestions, findQuestion, PASS_MARK, PER_MODULE, QUIZ_LENGTH, TERMS_PER_RUN } from '@/content/finalQuiz';
 import { glossary } from '@/content/glossary';
 import { prompts } from '@/content/prompts';
 import { searchLessons } from '@/content/search';
@@ -115,6 +116,51 @@ describe.each(lessons)('lesson $id', (lesson) => {
     expect(all.flatMap((t) => t.rich).filter((t) => t.split('**').length % 2 === 0)).toEqual([]);
     const literal = [lesson.title, lesson.summary, ...lesson.recap, ...all.flatMap((t) => t.literal)];
     expect(literal.filter((t) => t.includes('**'))).toEqual([]);
+  });
+});
+
+describe('final quiz', () => {
+  it('has a pool of 70, and draws 20', () => {
+    expect(finalQuestions).toHaveLength(70);
+    expect(QUIZ_LENGTH).toBe(20);
+    expect(drawQuiz()).toHaveLength(QUIZ_LENGTH);
+    expect(PASS_MARK).toBeLessThanOrEqual(QUIZ_LENGTH);
+  });
+
+  it('has no repeated ids or questions', () => {
+    expect(repeated(finalQuestions.map((q) => q.id))).toEqual([]);
+    expect(repeated(finalQuestions.map((q) => q.question))).toEqual([]);
+  });
+
+  it.each(finalQuestions)('$id links to a lesson in its module, and has clean text', (q) => {
+    expect(findLesson(q.lesson)?.module.id).toBe(q.module);
+    expect(repeated(q.options)).toEqual([]);
+    expect(JSON.stringify(q)).not.toMatch(/[—–]|\*\*/);
+  });
+
+  it('cannot be passed by always picking the same place, or the longest answer', () => {
+    const { length } = finalQuestions;
+    for (const place of [0, 1, 2]) expect(finalQuestions.filter((q) => q.answer === place).length / length).toBeLessThan(0.5);
+    const longest = finalQuestions.filter((q) => q.options.every((o) => o.length <= q.options[q.answer].length));
+    expect(longest.length / length).toBeLessThan(0.5);
+  });
+
+  it('draws the right number of terms, and from each module, without repeats', () => {
+    for (let i = 0; i < 50; i++) {
+      const drawn = drawQuiz();
+      expect(repeated(drawn)).toEqual([]);
+      expect(drawn.filter((id) => findQuestion(id)!.term)).toHaveLength(TERMS_PER_RUN);
+      for (const [module, count] of Object.entries(PER_MODULE)) {
+        expect(drawn.filter((id) => !findQuestion(id)!.term && findQuestion(id)!.module === module)).toHaveLength(count);
+      }
+    }
+  });
+
+  it('avoids the questions from the last run', () => {
+    for (let i = 0; i < 50; i++) {
+      const last = drawQuiz();
+      expect(drawQuiz(last).filter((id) => last.includes(id))).toEqual([]);
+    }
   });
 });
 

@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, render, waitFor } from '@testing-library/react-native';
 import { useEffect } from 'react';
 
+import { finalQuestions, PASS_MARK, QUIZ_LENGTH } from '@/content/finalQuiz';
 import { KEY, StoreProvider, UNREADABLE_KEY, useProgress, useSettings } from '@/state/store';
 
 type Store = ReturnType<typeof useSettings> & ReturnType<typeof useProgress>;
@@ -131,6 +132,87 @@ it('clearing progress keeps settings', async () => {
   });
   await act(() => store!.resetProgress());
   expect(await onDisk()).toMatchObject({ welcomed: true, tool: 'gemini', done: {}, place: {}, answers: {} });
+});
+
+describe('final quiz', () => {
+  const play = async (right: number) => {
+    await act(() => store!.startFinalQuiz());
+    for (const [i, id] of store!.finalQuiz.run!.ids.entries()) await act(() => store!.markFinalQuiz(id, i < right));
+  };
+
+  it('does not pass one short of the mark, or count toward lessons', async () => {
+    await open();
+    await play(PASS_MARK - 1);
+    expect(store!.finalQuiz).toMatchObject({ passed: null, best: { score: PASS_MARK - 1, total: QUIZ_LENGTH } });
+    expect(store!.look).toEqual({ fur: 'gray', hat: 'none' });
+    expect(store!.done).toEqual({});
+  });
+
+  it('gives a graduation cap on the first pass only, and keeps the best score', async () => {
+    await open();
+    await play(PASS_MARK);
+    const { passed } = store!.finalQuiz;
+    expect(passed).not.toBeNull();
+    expect(store!.look.hat).toBe('cap');
+    await act(() => store!.update({ look: { fur: 'sky', hat: 'crown' } }));
+    await play(PASS_MARK + 2);
+    await play(3);
+    expect(store!.finalQuiz).toMatchObject({ passed, best: { score: PASS_MARK + 2, total: QUIZ_LENGTH } });
+    expect(store!.look).toEqual({ fur: 'sky', hat: 'crown' });
+    expect(await onDisk()).toMatchObject({ look: { fur: 'sky', hat: 'crown' }, finalQuiz: { passed } });
+  });
+
+  it('keeps the first answer to a question', async () => {
+    await open();
+    await act(() => store!.startFinalQuiz());
+    const [id] = store!.finalQuiz.run!.ids;
+    await act(() => store!.markFinalQuiz(id, false));
+    await act(() => store!.markFinalQuiz(id, true));
+    expect(store!.finalQuiz.run!.marks).toEqual({ [id]: 'wrong' });
+  });
+
+  it('drops a run with a question that no longer exists, and an unknown look, but keeps the pass', async () => {
+    const finalQuiz = { passed: 'x', best: { score: 17, total: 20 }, run: { ids: [...finalQuestions.slice(0, 19).map((q) => q.id), 'gone'], marks: {} } };
+    await AsyncStorage.setItem(KEY, JSON.stringify({ finalQuiz, look: { fur: 'plaid', hat: 'crown' } }));
+    await open();
+    expect(store!.finalQuiz).toEqual({ passed: 'x', best: { score: 17, total: 20 }, run: null });
+    expect(store!.look).toEqual({ fur: 'gray', hat: 'crown' });
+  });
+
+  it('ignores saved marks it does not understand, so those questions are asked again', async () => {
+    const ids = finalQuestions.slice(0, 4).map((q) => q.id);
+    const marks = { [ids[0]]: 'right', [ids[1]]: 'maybe', [ids[2]]: 1, [ids[3]]: 'wrong' };
+    await AsyncStorage.setItem(KEY, JSON.stringify({ finalQuiz: { passed: null, best: null, run: { ids, marks } } }));
+    await open();
+    expect(store!.finalQuiz.run).toEqual({ ids, marks: { [ids[0]]: 'right', [ids[3]]: 'wrong' } });
+  });
+
+  it('judges a saved run by its own length, not the current one', async () => {
+    const ids = finalQuestions.slice(0, 10).map((q) => q.id);
+    const marks = Object.fromEntries(ids.slice(0, -1).map((id, i) => [id, i < 7 ? 'right' : 'wrong']));
+    await AsyncStorage.setItem(KEY, JSON.stringify({ finalQuiz: { passed: null, best: null, run: { ids, marks } } }));
+    await open();
+    await act(() => store!.markFinalQuiz(ids[9], true));
+    expect(store!.finalQuiz.passed).not.toBeNull();
+    expect(store!.finalQuiz.best).toEqual({ score: 8, total: 10 });
+  });
+
+  it('keeps the koala plain until the quiz is passed', async () => {
+    await AsyncStorage.setItem(KEY, JSON.stringify({ look: { fur: 'sky', hat: 'crown' } }));
+    await open();
+    expect(store!.look).toEqual({ fur: 'gray', hat: 'none' });
+    await act(() => store!.update({ textSize: 'large', look: { fur: 'sky', hat: 'crown' } }));
+    expect(store!.look).toEqual({ fur: 'gray', hat: 'none' });
+    expect(store!.textSize).toBe('large');
+  });
+
+  it('is cleared with the rest of the progress', async () => {
+    await open();
+    await play(PASS_MARK);
+    await act(() => store!.resetProgress());
+    expect(store!.finalQuiz).toEqual({ passed: null, best: null, run: null });
+    expect(store!.look).toEqual({ fur: 'gray', hat: 'none' });
+  });
 });
 
 it('does not re-render text when only progress changes', async () => {

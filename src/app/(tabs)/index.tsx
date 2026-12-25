@@ -7,12 +7,13 @@ import { ClimbingTree, Koala } from '@/components/Koala';
 import { searchFrame } from '@/components/SearchField';
 import { Button, ProgressBar, Txt } from '@/components/ui';
 import { allLessons, modules, nextLesson, resumeIndex } from '@/content';
+import { isFinished, isMidway, PASS_MARK, QUIZ_LENGTH } from '@/content/finalQuiz';
 import { useProgress, useSettings } from '@/state/store';
 import { MAX_WIDTH, radius, space } from '@/theme';
 
 export default function Learn() {
   const { colors } = useSettings();
-  const { done, place } = useProgress();
+  const { done, finalQuiz, place } = useProgress();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   // The tree gives up space on small phones so the heading fits.
@@ -20,6 +21,8 @@ export default function Learn() {
 
   const finished = allLessons.filter((l) => done[l.lesson.id]).length;
   const next = nextLesson(done);
+  const passed = finalQuiz.passed !== null;
+  const midQuiz = finalQuiz.run !== null && isMidway(finalQuiz.run);
   const started = next ? resumeIndex(next.lesson, place[next.lesson.id]) > 0 : false;
 
   return (
@@ -31,12 +34,25 @@ export default function Learn() {
             <Txt>
               {finished} of {allLessons.length} lessons done
             </Txt>
+            {passed ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Final quiz passed. Dress up your koala"
+                onPress={() => router.push('/dress-up')}
+                style={({ pressed }) => [styles.award, { backgroundColor: colors.surface }, pressed && styles.pressed]}>
+                <Icon name="star" color={colors.primary} size={22} />
+                <Txt size="small" bold color="primary" style={styles.awardText}>
+                  Dress up your koala
+                </Txt>
+              </Pressable>
+            ) : null}
           </View>
           <View style={styles.tree}>
             <ClimbingTree
               width={treeWidth}
               progress={finished / allLessons.length}
               blossoms={modules.map((t) => t.lessons.every((l) => done[l.id]))}
+              celebrate={passed}
               trunk={colors.trunk}
               trunkShade={colors.trunkShade}
             />
@@ -61,7 +77,7 @@ export default function Learn() {
         ) : (
           <View style={[styles.next, { backgroundColor: colors.surface }]}>
             <Txt size="title">Every lesson, done.</Txt>
-            <Txt>Come back to any lesson for a refresher, or try something from the Prompts tab.</Txt>
+            <Txt>Come back to any lesson for a refresher, try something from the Prompts tab, or take the final quiz at the bottom of this page.</Txt>
           </View>
         )}
 
@@ -109,6 +125,24 @@ export default function Learn() {
             </Pressable>
           );
         })}
+
+        <View style={[styles.next, { backgroundColor: colors.surface }]}>
+          <Txt size="small" color="inkSoft">
+            {!passed ? 'Optional' : finalQuiz.best ? `Passed. Best score: ${finalQuiz.best.score} of ${finalQuiz.best.total}` : 'Passed'}
+          </Txt>
+          <Txt size="title">Final quiz</Txt>
+          <Txt color="inkSoft">
+            {passed
+              ? 'Take it again whenever you like. You’ll get different questions, and you can’t lose what you’ve earned.'
+              : `${QUIZ_LENGTH} questions from the whole course. Get ${PASS_MARK} right to light up the tree and dress up your koala.`}
+          </Txt>
+          <Button
+            kind={passed ? 'quiet' : 'primary'}
+            label={midQuiz ? 'Continue the quiz' : passed || (finalQuiz.run && isFinished(finalQuiz.run)) ? 'Take it again' : 'Take the quiz'}
+            onPress={() => router.push('/quiz')}
+            style={styles.nextButton}
+          />
+        </View>
       </View>
     </ScrollView>
   );
@@ -119,6 +153,8 @@ const styles = StyleSheet.create({
   content: { paddingBottom: space.xxl },
   hero: { width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center', paddingHorizontal: space.m + 4, paddingBottom: 72, overflow: 'hidden' },
   heroText: { gap: space.s, paddingTop: space.m },
+  award: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: space.s, minHeight: 48, borderRadius: radius.m, paddingHorizontal: space.m - 2, paddingVertical: space.s, marginTop: space.s },
+  awardText: { flexShrink: 1 },
   tree: { position: 'absolute', right: 4, bottom: 0 },
   inner: { width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center', paddingHorizontal: space.m + 4, gap: space.m, marginTop: -56 },
   next: { borderRadius: radius.l, padding: space.l, gap: space.xs },

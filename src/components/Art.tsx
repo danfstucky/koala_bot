@@ -635,6 +635,29 @@ const ART: Record<ArtName, ReactNode> = {
       <Circle cx={160} cy={33} r={6} fill={RED} />
     </G>
   ),
+  // Your work badge gets you into the assistant your employer set up.
+  workBadge: (
+    <G>
+      <Path d="M58 0L84 40L110 0" stroke={BLUE} strokeWidth={8} strokeLinejoin="round" fill="none" />
+      <Page x={42} y={38} w={84} h={112}>
+        <Rect x={30} y={7} width={24} height={7} rx={3.5} fill={LINE} />
+        <G transform="translate(42 46)">
+          <Helper x={0} y={0} />
+        </G>
+        <Lines x={18} y={84} widths={[48]} color={INK} thick={6} />
+        <Lines x={26} y={98} widths={[32]} />
+      </Page>
+      <Arrow x={138} y={92} w={28} />
+      <Rect x={180} y={30} width={114} height={84} rx={9} fill={INK} />
+      <Rect x={187} y={37} width={100} height={70} rx={4} fill={PAPER} />
+      <Path d="M227 114H247L252 134H222Z" fill="#5D707A" />
+      <Rect x={206} y={132} width={62} height={8} rx={4} fill="#5D707A" />
+      <Lines x={198} y={52} widths={[42, 34]} color={BLUE} thick={6} gap={13} />
+      <Lines x={198} y={82} widths={[52, 38]} gap={12} />
+      <Path d="M274 84L298 92V110Q298 128 274 138Q250 128 250 110V92Z" fill={LEAF} stroke={PAPER} strokeWidth={4} />
+      <Path d="M264 110L272 118L285 102" stroke={PAPER} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </G>
+  ),
   // Your name goes at the bottom.
   signature: (
     <G>

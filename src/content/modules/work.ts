@@ -3,7 +3,7 @@ import type { Module } from '../types';
 export const work: Module = {
   id: 'work',
   title: 'AI at work',
-  summary: 'Email, meetings, reports and presentations.',
+  summary: 'Copilot, email, meetings, reports and presentations.',
   pose: 'laptop',
   color: '#D3CDEE',
   lessons: [
@@ -53,6 +53,78 @@ export const work: Module = {
         },
       ],
       recap: ['Use the tools your workplace approves.', 'Read everything before you send it.', 'Start with frequent, fiddly, easy-to-check tasks.'],
+    },
+    {
+      id: 'workplace-ai',
+      title: 'The AI your workplace gave you',
+      summary: 'Microsoft Copilot, and what to check in any work assistant.',
+      minutes: 5,
+      steps: [
+        {
+          kind: 'read',
+          title: 'You may not get to choose',
+          art: 'workBadge',
+          body: ['Lots of workplaces run on Microsoft 365, the family of Word, Excel, Outlook and Teams. If yours does, the AI you’re given may be **Microsoft Copilot**.', 'What you’ve learned so far works there too. Give it background, treat the first answer as a draft, and check the facts.'],
+        },
+        {
+          kind: 'list',
+          title: 'Which Copilot do you have?',
+          intro: 'The names are confusing, and they changed in 2026. Your IT team can tell you which one is yours.',
+          items: [
+            { head: 'Copilot Chat', text: 'Comes with many work accounts. It knows the web, plus files you add and what you have open in Outlook or Teams.' },
+            { head: 'Copilot with a paid license', text: 'Your employer pays extra. It can also search the work emails, meetings, chats and files you have access to.' },
+            { head: 'Copilot on a personal account', text: 'For life at home. Keep work files out of it.' },
+          ],
+        },
+        {
+          kind: 'list',
+          title: 'Find it, and check where you are',
+          items: [
+            { head: 'Open it', text: 'Use the Copilot app, go to **copilot.cloud.microsoft**, or look for its icon in Outlook or Teams.' },
+            { head: 'Use your work account', text: 'Look for the word **Work** under your name.' },
+            { head: 'Look for the green shield', text: 'It means your employer’s data protection is on.' },
+            { head: 'Can’t find it?', text: 'Your workplace may have turned it off. Ask before you use something else.' },
+          ],
+        },
+        {
+          kind: 'read',
+          title: 'What the shield does and doesn’t do',
+          body: ['With the shield on, Microsoft says your chats aren’t used to train its AI models.', 'They **are** logged, and your employer may be able to look at them. Use your own account on your own device for anything personal, like health questions or a job search.'],
+        },
+        {
+          kind: 'compare',
+          title: 'Point it at your work',
+          weak: 'Catch me up on the Henderson order.',
+          better: 'Look through my emails and Teams chats from the last two weeks about the Henderson order. List what was agreed, what’s still open and who is waiting on me. Link to the message each one came from.',
+          why: 'This one needs the paid license, because it searches your messages. With Copilot Chat, open the email or add the file first, then ask about that.',
+        },
+        {
+          kind: 'list',
+          title: 'Two checks before you use the answer',
+          items: [
+            { head: 'Did it use the right file?', text: 'It may pick last year’s version. Open the link and look at the date.' },
+            { head: 'Can everyone see this?', text: 'It can use any work file you’re able to open, including private ones. Check who’ll read your answer before you share it.' },
+          ],
+        },
+        {
+          kind: 'list',
+          title: 'If your workplace uses something else',
+          intro: 'It might be Gemini in Gmail and Google Docs, a business version of ChatGPT or Claude, or a chatbot with your company’s name on it. Find out:',
+          items: [
+            { head: 'What can it see?', text: 'Only what you paste, or your files and email too?' },
+            { head: 'What can I put in it?', text: 'Some tools are approved for customer data, and some aren’t.' },
+            { head: 'Who can see my chats?', text: 'Assume your employer can until somebody tells you otherwise.' },
+          ],
+        },
+        {
+          kind: 'quiz',
+          question: 'You want Copilot to summarize a work contract, but it’s signed in to your personal account. What do you do?',
+          options: ['Carry on, since it’s the same Copilot', 'Switch to your work account first', 'Paste in half of the contract'],
+          answer: 1,
+          why: 'Your personal account doesn’t have your employer’s protections. Look for “Work” under your name and the green shield.',
+        },
+      ],
+      recap: ['Sign in with your work account and look for the green shield.', 'Your employer may be able to see your chats.', 'Check which file it used, and who’ll see the answer.'],
     },
     {
       id: 'email',

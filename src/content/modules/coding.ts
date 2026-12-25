@@ -51,7 +51,7 @@ export const coding: Module = {
         },
         {
           kind: 'quiz',
-          question: 'Which is a good first app to make this way?',
+          question: 'Which is a good first app to make with AI?',
           options: ['A shop that takes card payments', 'A calculator for splitting the dinner bill', 'A place to store patients’ records'],
           answer: 1,
           why: 'It’s small, easy to check and holds nothing private.',
@@ -155,7 +155,7 @@ export const coding: Module = {
         },
         {
           kind: 'quiz',
-          question: 'Which folder should you use for your first project?',
+          question: 'Which folder should you use for your first project with a coding tool?',
           options: ['Your whole Documents folder', 'A new, empty folder', 'Your work’s shared drive'],
           answer: 1,
           why: 'There’s nothing in it to damage, and the tool won’t read files it doesn’t need.',
@@ -207,7 +207,7 @@ export const coding: Module = {
         },
         {
           kind: 'quiz',
-          question: 'It has combined 12 spreadsheets into one. What’s a quick way to check it?',
+          question: 'Your coding tool has combined 12 spreadsheets into one. What’s a quick way to check that nothing is missing?',
           options: ['See if the file opens', 'Compare the number of rows and a total with the originals', 'Ask if it’s happy with the result'],
           answer: 1,
           why: 'If the rows and totals match, nothing was lost or counted twice.',
@@ -258,7 +258,7 @@ export const coding: Module = {
         },
         {
           kind: 'quiz',
-          question: 'What’s the most useful thing to include when something breaks?',
+          question: 'Something in your project breaks. What’s the most useful thing to tell your coding tool?',
           options: ['What you did, what you expected and what happened', 'How urgent it is', 'The word “please” in capitals'],
           answer: 0,
           why: 'Those three things help it find the cause. Without them it has to guess.',
@@ -313,7 +313,7 @@ export const coding: Module = {
         },
         {
           kind: 'quiz',
-          question: 'It asks to run a command you don’t understand. What do you do?',
+          question: 'Your coding tool asks to run a command you don’t understand. What should you do?',
           options: ['Approve it, since it probably knows best', 'Ask what it does and what could go wrong', 'Switch off the permission questions'],
           answer: 1,
           why: 'It can explain any command in plain English. If you’re still unsure, say no and ask for another way.',

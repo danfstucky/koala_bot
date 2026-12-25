@@ -5,7 +5,7 @@ Read this first when picking the work back up. Tick items only when the file is 
 ## Decisions
 - Expo SDK 58, Expo Router, TypeScript. No backend: lessons ship in the app, progress is stored on the phone.
 - One idea per screen, big "Continue" button, nothing locked. Respects system font scaling plus an in-app text size.
-- Examples only use Claude (Anthropic), ChatGPT (OpenAI) and Gemini (Google). No company logos.
+- Examples only use Claude (Anthropic), ChatGPT (OpenAI) and Gemini (Google). The exception is `workplace-ai`, which covers Microsoft Copilot because many employers provide it. No company logos.
 - Lessons are data (`src/content`), so text can change without touching UI.
 - Text uses the phone's own font. No decorative fonts: they made the app look AI-made.
 - Copy should sound like a person wrote it: no em dashes, no "X, not Y" or "No X, no Y" slogans, no clipped one-liners, and use contractions.
@@ -17,6 +17,8 @@ Read this first when picking the work back up. Tick items only when the file is 
 - Lists for reading are flat with leaf marks. Only quiz answers look pressable: a tinted screen, a "Your turn" tag, raised boxes with circles, then "Check answer".
 
 - Saved place and quiz answers are keyed by the step's heading, so steps can be added or moved. Rewording a heading only sends a reader part-way through that lesson back to its start.
+- The final quiz (`src/content/finalQuiz.ts`) is optional and never counts toward finished lessons. Each run draws 20 of 70 questions: 3 that ask what a term means and 17 weighted toward the everyday modules. It skips the last run's questions. 16 right (four in five) passes. Lessons and the quiz share one frame, `src/components/Player.tsx`. A pass can't be lost by retaking it.
+- Passing lights up the home tree and opens `dress-up`, where the reader picks the koala's color and hat (`src/theme/koalaLooks.ts`). The look shows on every koala except the ones in lesson pictures.
 - If saved progress can't be read, the app never writes over it. Unreadable data is copied to `koala-bot.v1.unreadable` first.
 - Progress is not backed up to iCloud or Google Drive, to match "Saved on this device only" in Settings. A new phone starts fresh.
 
@@ -26,11 +28,11 @@ Read this first when picking the work back up. Tick items only when the file is 
 - [x] Modules: 1 basics, 2 asking, 3 safety, 4 everyday, 5 further (more AI features), 6 work, 7 tasks (common job tasks), 8 spreadsheets, 9 skills (ends with the AI routine), 10 agents (tools, connecting apps, then agents), 11 coding (starts with small apps), 12 connect (MCP and hooks)
 - [x] Prompt library, glossary
 - [x] Koala illustrations, app icon, splash
-- [x] Screens: welcome, learn, find, module, lesson, prompts, words, settings
+- [x] Screens: welcome, learn, find, module, lesson, prompts, words (shown as Glossary), settings, quiz, dress-up
 - [x] Typecheck, lint, tests (`src/__tests__`, including the lesson checks), screenshots
 
 ## Not done yet
 - Run on a real iPhone and Android phone (only checked in a browser so far, plus both native bundles build).
 - Screen reader pass with VoiceOver and TalkBack.
 - App store setup: bundle identifiers, EAS account, privacy policy, store screenshots.
-- Re-check product steps every few months, then update `FACTS_CHECKED` in `src/content/types.ts`.
+- Re-check product steps every few months, then update `FACTS_CHECKED` in `src/content/types.ts`. Copilot's names and account types (`workplace-ai`) change often too.

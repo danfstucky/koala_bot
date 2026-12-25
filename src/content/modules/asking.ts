@@ -56,7 +56,7 @@ export const asking: Module = {
         },
         {
           kind: 'quiz',
-          question: '“Plan a dinner.” Which addition helps most?',
+          question: 'You ask AI to “plan a dinner”. Which addition will improve its answer most?',
           options: ['“Please be quick”', '“Use good grammar”', '“For six people, one vegetarian, $60 budget”'],
           answer: 2,
           why: 'Background gives the AI something to work with. Without it, the AI has to guess who is coming and what they can eat.',
@@ -161,7 +161,7 @@ export const asking: Module = {
         },
         {
           kind: 'quiz',
-          question: 'You have been planning a vacation and now want help with a work email. What is best?',
+          question: 'You’ve been planning a vacation in an AI chat, and now you want help with a work email. What should you do?',
           options: ['Start a new chat', 'Carry on in the same chat', 'Delete your account'],
           answer: 0,
           why: 'Start a new chat for a new subject. It keeps answers focused and makes old chats easier to find.',

@@ -86,7 +86,7 @@ export const further: Module = {
         },
         {
           kind: 'quiz',
-          question: 'It keeps suggesting recipes for a diet you gave up last year. What’s the lasting fix?',
+          question: 'Your assistant keeps suggesting recipes for a diet you gave up last year. What’s the lasting fix?',
           options: ['Update or delete that memory', 'Correct it in every new chat', 'Stop asking about food'],
           answer: 0,
           why: 'The old diet is probably saved. Once you change it, new chats will stop using it.',
@@ -181,7 +181,7 @@ export const further: Module = {
         },
         {
           kind: 'quiz',
-          question: 'The picture is nearly right, but the sky is too dark. What do you do?',
+          question: 'AI made you a picture that’s nearly right, but the sky is too dark. What’s the best way to fix it?',
           options: ['Reply “Same picture, brighter sky”', 'Start again with a new account', 'Accept it'],
           answer: 0,
           why: 'Pictures work like conversations too. Say what to keep and what to change.',

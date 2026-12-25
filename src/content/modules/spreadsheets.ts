@@ -54,7 +54,7 @@ export const spreadsheets: Module = {
         },
         {
           kind: 'quiz',
-          question: 'How do you know the formula is right?',
+          question: 'AI wrote you an Excel formula. How can you tell if it gives the right answer?',
           options: ['Test it on a few rows you can add up yourself', 'It didn’t show an error', 'The AI said it was correct'],
           answer: 0,
           why: 'A formula can run perfectly and still answer the wrong question. Check a small piece by hand.',
@@ -112,7 +112,7 @@ export const spreadsheets: Module = {
         },
         {
           kind: 'quiz',
-          question: 'AI says sales rose 40%. Your gut says that’s too high. What next?',
+          question: 'AI looked at your spreadsheet and says sales rose 40%. Your gut says that’s too high. What should you do next?',
           options: ['Put it in the report', 'Ask it to redo the sum until it looks right', 'Ask which rows it used, and check the totals'],
           answer: 2,
           why: 'Your instinct is valuable. Often the cause is simple, like a duplicated month or a total counted twice.',

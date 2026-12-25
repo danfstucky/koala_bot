@@ -99,7 +99,7 @@ export const basics: Module = {
         },
         {
           kind: 'quiz',
-          question: 'You’re brand new. What is a sensible first move?',
+          question: 'You’re brand new to AI assistants. What’s a sensible first step?',
           options: ['Pay for all three', 'Use one free version for a week', 'Wait until you have read every review'],
           answer: 1,
           why: 'One free app is enough to build the habit. You’ll soon know if you need more.',

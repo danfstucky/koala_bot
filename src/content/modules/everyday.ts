@@ -47,7 +47,7 @@ export const everyday: Module = {
         },
         {
           kind: 'quiz',
-          question: 'Someone at your table has a serious allergy. What is right?',
+          question: 'You’re using AI to plan a meal for someone with a serious allergy. What should you do?',
           options: ['Trust the AI’s ingredient list', 'Tell the AI, and still read every label', 'Avoid using AI for cooking'],
           answer: 1,
           why: 'Tell it so the ideas fit, then check the packages. Recipes and products vary.',
@@ -231,7 +231,7 @@ export const everyday: Module = {
         },
         {
           kind: 'quiz',
-          question: 'Which request helps you learn the most?',
+          question: 'You’re stuck on some schoolwork. Which request to AI will help you learn the most?',
           options: ['“Give me the next hint, not the answer”', '“Write my essay”', '“Just tell me the answer”'],
           answer: 0,
           why: 'Learning happens when you do the thinking. Hints keep you moving without doing it for you.',

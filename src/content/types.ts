@@ -35,6 +35,7 @@ export type ArtName =
   | 'tutor'
   | 'nextStep'
   | 'workRules'
+  | 'workBadge'
   | 'signature'
   | 'beforeSend'
   | 'formula'

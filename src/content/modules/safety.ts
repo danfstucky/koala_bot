@@ -50,7 +50,7 @@ export const safety: Module = {
         },
         {
           kind: 'quiz',
-          question: 'The AI gives you a perfect quote for a speech. What next?',
+          question: 'The AI gives you a perfect quote for a speech. What should you do before you use it?',
           options: ['Use it, because it sounded certain', 'Ask the AI “are you sure?” and trust the reply', 'Look the quote up somewhere reliable'],
           answer: 2,
           why: 'Sounding certain tells you nothing. Asking “are you sure?” can help, but it may be wrong twice. Check outside the chat.',
@@ -92,7 +92,7 @@ export const safety: Module = {
         },
         {
           kind: 'quiz',
-          question: 'You want help understanding a bank letter. What is the safest way?',
+          question: 'You want AI to help you understand a bank letter. What’s the safest way to share it?',
           options: ['Cover the account number and name, then share it', 'Share the whole letter', 'Type in your banking password so it can check'],
           answer: 0,
           why: 'The AI only needs the wording of the letter. Never give your password to anyone, including an AI.',
@@ -248,7 +248,7 @@ export const safety: Module = {
         },
         {
           kind: 'quiz',
-          question: 'Which is a good use of AI?',
+          question: 'Which is a safe way to use AI for your health?',
           options: ['Listing questions to ask your doctor', 'Choosing your own dose', 'Deciding to skip a check-up'],
           answer: 0,
           why: 'Walking in prepared makes a short appointment much more useful.',

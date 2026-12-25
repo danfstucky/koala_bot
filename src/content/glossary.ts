@@ -14,6 +14,7 @@ export const glossary: { term: string; meaning: string; lesson?: string }[] = [
   { term: 'Coding tool', meaning: 'AI that writes, changes and runs files on your computer. Also called a coding agent.', lesson: 'what-are-coding-tools' },
   { term: 'Connector', meaning: 'A link that lets your assistant use another app, such as your calendar.', lesson: 'connected-apps' },
   { term: 'Context', meaning: 'Everything the AI can see when it answers: your message, the chat so far, and any files.', lesson: 'four-parts' },
+  { term: 'Copilot', meaning: 'Microsoft’s AI assistant. Many workplaces provide it with Word, Excel, Outlook and Teams.', lesson: 'workplace-ai' },
   { term: 'Deepfake', meaning: 'A fake photo, video or voice of a real person, made with AI.', lesson: 'ai-scams' },
   { term: 'Diff', meaning: 'A view that shows which lines were added and which were removed.', lesson: 'first-coding-task' },
   { term: 'Gem', meaning: 'Gemini’s older name for a saved custom helper. Google has been replacing Gems with Skills.', lesson: 'build-a-skill' },

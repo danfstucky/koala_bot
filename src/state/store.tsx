@@ -2,6 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
 
+import { FUR_IDS, GRADUATE, HAT_IDS, PLAIN, type Look } from '@/theme/koalaLooks';
+import { drawQuiz, findQuestion, isFinished, isPass, scoreOf, type QuizRun } from '@/content/finalQuiz';
 import { TOOL_IDS, type ToolId } from '@/content/types';
 import { palettes, type Colors } from '@/theme';
 
@@ -20,6 +22,16 @@ export const TEXT_SIZES: { value: TextSize; label: string }[] = [
   { value: 'largest', label: 'Largest' },
 ];
 
+/** The optional quiz on the whole course. It never counts toward finished lessons. */
+export type FinalQuiz = {
+  /** When it was first passed. */
+  passed: string | null;
+  /** Kept with the length of that quiz, in case the length changes later. */
+  best: { score: number; total: number } | null;
+  /** The latest run, finished or not. */
+  run: QuizRun | null;
+};
+
 type Saved = {
   welcomed: boolean;
   tool: ToolId;
@@ -31,6 +43,9 @@ type Saved = {
   place: Record<string, string>;
   /** Lesson id to its quiz questions and the option picked. Cleared when the lesson is finished. */
   answers: Record<string, Record<string, string>>;
+  finalQuiz: FinalQuiz;
+  /** The koala's color and hat. Stays plain until the final quiz is passed. */
+  look: Look;
 };
 
 const initial: Saved = {
@@ -41,6 +56,8 @@ const initial: Saved = {
   done: {},
   place: {},
   answers: {},
+  finalQuiz: { passed: null, best: null, run: null },
+  look: PLAIN,
 };
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -48,10 +65,28 @@ const oneOf = <T,>(options: T[], v: unknown, fallback: T) => (options.includes(v
 const strings = (v: unknown) =>
   Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter((e): e is [string, string] => typeof e[1] === 'string'));
 
+function parseFinalQuiz(v: unknown): FinalQuiz {
+  if (!isObject(v)) return initial.finalQuiz;
+  const saved = isObject(v.run) ? v.run : {};
+  // A run with a question that has since been removed can't be finished, so it's dropped.
+  const ids = Array.isArray(saved.ids) && saved.ids.length > 0 && saved.ids.every((id) => typeof id === 'string' && findQuestion(id)) ? (saved.ids as string[]) : null;
+  const marks = Object.fromEntries(
+    Object.entries(strings(saved.marks)).filter((e): e is [string, 'right' | 'wrong'] => e[1] === 'right' || e[1] === 'wrong'),
+  );
+  const best = isObject(v.best) ? v.best : {};
+  return {
+    passed: typeof v.passed === 'string' ? v.passed : null,
+    best: typeof best.score === 'number' && typeof best.total === 'number' ? { score: best.score, total: best.total } : null,
+    run: ids ? { ids, marks } : null,
+  };
+}
+
 /** Reads saved data, replacing any value this version does not understand. Throws if it is not saved data at all. */
 function parse(raw: string): Saved {
   const v: unknown = JSON.parse(raw);
   if (!isObject(v)) throw new Error('Saved data is not an object');
+  const finalQuiz = parseFinalQuiz(v.finalQuiz);
+  const look = finalQuiz.passed !== null && isObject(v.look) ? v.look : {};
   return {
     welcomed: v.welcomed === true,
     tool: oneOf(TOOL_IDS, v.tool, initial.tool),
@@ -60,6 +95,8 @@ function parse(raw: string): Saved {
     done: strings(v.done),
     place: strings(v.place),
     answers: Object.fromEntries(Object.entries(isObject(v.answers) ? v.answers : {}).map(([id, a]) => [id, strings(a)])),
+    finalQuiz,
+    look: { fur: oneOf(FUR_IDS, look.fur, PLAIN.fur), hat: oneOf(HAT_IDS, look.hat, PLAIN.hat) },
   };
 }
 
@@ -83,18 +120,22 @@ async function load(): Promise<{ saved: Saved; canSave: boolean }> {
   }
 }
 
-type Settings = Pick<Saved, 'welcomed' | 'tool' | 'textSize' | 'appearance'> & {
+type Settings = Pick<Saved, 'welcomed' | 'tool' | 'textSize' | 'appearance' | 'look'> & {
   colors: Colors;
   isDark: boolean;
   scale: number;
-  update: (change: Partial<Pick<Saved, 'welcomed' | 'tool' | 'textSize' | 'appearance'>>) => void;
+  update: (change: Partial<Pick<Saved, 'welcomed' | 'tool' | 'textSize' | 'appearance' | 'look'>>) => void;
 };
 
-type Progress = Pick<Saved, 'done' | 'place' | 'answers'> & {
+type Progress = Pick<Saved, 'done' | 'place' | 'answers' | 'finalQuiz'> & {
   /** Pass null when the reader is back at the start. */
   savePlace: (lessonId: string, heading: string | null) => void;
   saveAnswer: (lessonId: string, question: string, option: string) => void;
   finish: (lessonId: string) => void;
+  /** Draws new questions, dropping any run in progress. */
+  startFinalQuiz: () => void;
+  /** Saves an answer. The last one settles the score, so closing the app early can't lose a pass. */
+  markFinalQuiz: (questionId: string, right: boolean) => void;
   resetProgress: () => void;
 };
 
@@ -128,7 +169,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const patch = useCallback((fn: (s: Saved) => Saved) => setSaved((s) => (s ? fn(s) : s)), []);
 
-  const { welcomed, tool, textSize, appearance, done, place, answers } = saved ?? initial;
+  const { welcomed, tool, textSize, appearance, done, place, answers, finalQuiz, look } = saved ?? initial;
 
   const settings = useMemo<Settings>(() => {
     const isDark = appearance === 'system' ? system === 'dark' : appearance === 'dark';
@@ -137,18 +178,21 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       tool,
       textSize,
       appearance,
+      look,
       isDark,
       colors: isDark ? palettes.dark : palettes.light,
       scale: SCALE[textSize],
-      update: (change) => patch((s) => ({ ...s, ...change })),
+      // The koala can only change once the final quiz is passed.
+      update: (change) => patch((s) => ({ ...s, ...change, look: (s.finalQuiz.passed !== null && change.look) || s.look })),
     };
-  }, [welcomed, tool, textSize, appearance, system, patch]);
+  }, [welcomed, tool, textSize, appearance, look, system, patch]);
 
   const progress = useMemo<Progress>(
     () => ({
       done,
       place,
       answers,
+      finalQuiz,
       savePlace: (id, heading) =>
         patch((s) => ({ ...s, place: heading === null ? without(s.place, id) : { ...s.place, [id]: heading } })),
       saveAnswer: (id, question, option) =>
@@ -160,9 +204,29 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           answers: without(s.answers, id),
           done: { ...s.done, [id]: s.done[id] ?? new Date().toISOString() },
         })),
-      resetProgress: () => patch((s) => ({ ...s, done: {}, place: {}, answers: {} })),
+      startFinalQuiz: () => {
+        const ids = drawQuiz(finalQuiz.run?.ids);
+        patch((s) => ({ ...s, finalQuiz: { ...s.finalQuiz, run: { ids, marks: {} } } }));
+      },
+      markFinalQuiz: (id, right) =>
+        patch((s) => {
+          const { passed, best, run } = s.finalQuiz;
+          if (!run || !run.ids.includes(id) || run.marks[id]) return s;
+          const marked: QuizRun = { ...run, marks: { ...run.marks, [id]: right ? 'right' : 'wrong' } };
+          if (!isFinished(marked)) return { ...s, finalQuiz: { passed, best, run: marked } };
+          const result = { score: scoreOf(marked), total: marked.ids.length };
+          const beaten = !best || result.score / result.total > best.score / best.total;
+          const firstPass = !passed && isPass(marked);
+          return {
+            ...s,
+            finalQuiz: { passed: firstPass ? new Date().toISOString() : passed, best: beaten ? result : best, run: marked },
+            look: firstPass ? GRADUATE : s.look,
+          };
+        }),
+      resetProgress: () =>
+        patch((s) => ({ ...s, done: {}, place: {}, answers: {}, finalQuiz: initial.finalQuiz, look: PLAIN })),
     }),
-    [done, place, answers, patch],
+    [done, place, answers, finalQuiz, patch],
   );
 
   // The splash screen stays up until saved progress is read.
