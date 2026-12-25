@@ -50,7 +50,7 @@ export const asking: Module = {
         {
           kind: 'try',
           title: 'Fill in the blanks',
-          intro: 'Copy this and replace the parts in brackets.',
+          intro: 'Type your own details, then copy the finished prompt.',
           prompt:
             'Write a [message / email / plan] for [who it’s for].\nBackground: [what is going on].\nKeep it to [length] and make it sound [friendly / formal / calm].',
         },

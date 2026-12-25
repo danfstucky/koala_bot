@@ -4,7 +4,9 @@ import Animated, { FadeInRight } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { announce } from '@/components/announce';
+import { KeyboardSpace } from '@/components/KeyboardSpace';
 import { IconButton, ProgressBar, Txt } from '@/components/ui';
+import { canReadAloud, useReadAloud } from '@/components/useReadAloud';
 import { plain, verdict } from '@/content';
 import { useSettings } from '@/state/store';
 import { MAX_WIDTH, space } from '@/theme';
@@ -41,7 +43,7 @@ export function announceResult({ options, answer, why }: { options: readonly str
 
 type Props = {
   /** What this is, for the close button and the progress bar. */
-  name: 'Lesson' | 'Quiz';
+  name: 'Lesson' | 'Quiz' | 'Review';
   /** What one screen is called. */
   unit: 'Step' | 'Question';
   /** The screen showing. Equal to `total` on the finish screen. */
@@ -49,6 +51,8 @@ type Props = {
   total: number;
   /** Spoken whenever it changes. */
   heading: string;
+  /** What the Read aloud button reads out. */
+  speech: string[];
   /** Whether this screen asks a question, which tints it. */
   asking: boolean;
   onClose: () => void;
@@ -59,9 +63,10 @@ type Props = {
 };
 
 /** The frame around lessons and the final quiz: progress at the top, one screen at a time, buttons at the bottom. */
-export function Player({ name, unit, index, total, heading, asking, onClose, onRoom, footer, children }: Props) {
+export function Player({ name, unit, index, total, heading, speech, asking, onClose, onRoom, footer, children }: Props) {
   const { colors } = useSettings();
   const finished = index >= total;
+  const { speaking, toggle } = useReadAloud(speech);
 
   useEffect(() => {
     announce(heading);
@@ -69,37 +74,44 @@ export function Player({ name, unit, index, total, heading, asking, onClose, onR
 
   return (
     <SafeAreaView style={[styles.flex, { backgroundColor: asking ? colors.sky : colors.bg }]}>
-      <View style={styles.header}>
-        <IconButton name="close" label={`Close ${name.toLowerCase()}`} onPress={onClose} />
-        <View
-          style={styles.flex}
-          accessible
-          accessibilityRole="progressbar"
-          accessibilityLabel={`${name} progress`}
-          aria-valuemin={0}
-          aria-valuemax={total}
-          aria-valuenow={index}
-          aria-valuetext={finished ? `${name} complete` : `${unit} ${index + 1} of ${total}`}>
-          <ProgressBar value={index / total} />
+      <KeyboardSpace>
+        <View style={styles.header}>
+          <IconButton name="close" label={`Close ${name.toLowerCase()}`} onPress={onClose} />
+          <View
+            style={styles.flex}
+            accessible
+            accessibilityRole="progressbar"
+            accessibilityLabel={`${name} progress`}
+            aria-valuemin={0}
+            aria-valuemax={total}
+            aria-valuenow={index}
+            aria-valuetext={finished ? `${name} complete` : `${unit} ${index + 1} of ${total}`}>
+            <ProgressBar value={index / total} />
+          </View>
+          <Txt size="small" color="inkSoft">
+            {finished ? 'Done' : `${index + 1} of ${total}`}
+          </Txt>
+          {canReadAloud() ? (
+            <IconButton name={speaking ? 'stop' : 'listen'} label={speaking ? 'Stop reading' : 'Read aloud'} onPress={toggle} />
+          ) : null}
         </View>
-        <Txt size="small" color="inkSoft">
-          {finished ? 'Done' : `${index + 1} of ${total}`}
-        </Txt>
-      </View>
 
-      {/* The key resets the scroll position on every screen. */}
-      <ScrollView
-        key={index}
-        testID="player-scroll"
-        style={styles.flex}
-        contentContainerStyle={styles.content}
-        onLayout={(e) => onRoom?.(e.nativeEvent.layout.height - PAD.top - PAD.bottom)}>
-        <Animated.View entering={FadeInRight.duration(220)}>{children}</Animated.View>
-      </ScrollView>
+        {/* The key resets the scroll position on every screen. */}
+        <ScrollView
+          key={index}
+          testID="player-scroll"
+          automaticallyAdjustKeyboardInsets
+          keyboardShouldPersistTaps="handled"
+          style={styles.flex}
+          contentContainerStyle={styles.content}
+          onLayout={(e) => onRoom?.(e.nativeEvent.layout.height - PAD.top - PAD.bottom)}>
+          <Animated.View entering={FadeInRight.duration(220)}>{children}</Animated.View>
+        </ScrollView>
 
-      <View style={[styles.footer, { borderTopColor: colors.line }]}>
-        <View style={styles.footerStack}>{footer}</View>
-      </View>
+        <View style={[styles.footer, { borderTopColor: colors.line }]}>
+          <View style={styles.footerStack}>{footer}</View>
+        </View>
+      </KeyboardSpace>
     </SafeAreaView>
   );
 }

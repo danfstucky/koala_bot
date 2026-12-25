@@ -8,6 +8,7 @@ import { PoseScene, StepView } from '@/components/StepView';
 import { Button, tap, Txt } from '@/components/ui';
 import { useLeave } from '@/components/useLeave';
 import { findLesson, headingOf, nextLesson, resumeIndex } from '@/content';
+import { stepSpeech } from '@/content/speech';
 import type { Lesson, Module } from '@/content/types';
 import { useProgress, useSettings } from '@/state/store';
 import { space } from '@/theme';
@@ -21,7 +22,7 @@ export default function LessonScreen() {
 }
 
 function LessonPlayer({ lesson, module }: { lesson: Lesson; module: Module }) {
-  const { colors } = useSettings();
+  const { colors, tool } = useSettings();
   const { answers, done, finish, place, saveAnswer, savePlace } = useProgress();
   const router = useRouter();
   const total = lesson.steps.length;
@@ -60,6 +61,7 @@ function LessonPlayer({ lesson, module }: { lesson: Lesson; module: Module }) {
   const next = guarded(() => go(index + 1));
 
   const leave = useLeave();
+  const remember = `What to remember from “${lesson.title}”:`;
 
   return (
     <Player
@@ -68,6 +70,7 @@ function LessonPlayer({ lesson, module }: { lesson: Lesson; module: Module }) {
       index={index}
       total={total}
       heading={heading}
+      speech={step ? stepSpeech(step, tool, answered) : ['Nicely done', remember, ...lesson.recap]}
       asking={quiz !== null}
       onClose={leave}
       onRoom={setRoom}
@@ -97,7 +100,7 @@ function LessonPlayer({ lesson, module }: { lesson: Lesson; module: Module }) {
         <View style={styles.stack}>
           <PoseScene pose="cheer" back={back} size={220} />
           <Txt size="hero">Nicely done</Txt>
-          <Txt>What to remember from “{lesson.title}”:</Txt>
+          <Txt>{remember}</Txt>
           {lesson.recap.map((point) => (
             <View key={point} style={styles.point}>
               <Icon name="check" color={colors.good} />

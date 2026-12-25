@@ -3,10 +3,13 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { allLessons, findLesson, headingOf, nextLesson, modules, plain, resumeIndex } from '@/content';
+import { LABELS, SAMPLES, blanksIn, choices, fillPrompt, promptParts } from '@/content/blanks';
 import { drawQuiz, finalQuestions, findQuestion, PASS_MARK, PER_MODULE, QUIZ_LENGTH, TERMS_PER_RUN } from '@/content/finalQuiz';
 import { glossary } from '@/content/glossary';
 import { prompts } from '@/content/prompts';
+import { dueReview, REVIEW_LENGTH, type Review } from '@/content/review';
 import { searchLessons } from '@/content/search';
+import { stepSpeech } from '@/content/speech';
 import type { Step } from '@/content/types';
 
 const lessons = allLessons.map((l) => l.lesson);
@@ -223,4 +226,91 @@ describe('searchLessons', () => {
   it('needs every word to match', () => expect(search('trip zzz')).toEqual([]));
   it('matches the start of words only', () => expect(search('mail')).not.toContain('email'));
   it('finds nothing for a blank search', () => expect(search('  ')).toEqual([]));
+});
+
+describe('prompt blanks', () => {
+  const all = [...prompts.map((p) => p.text), ...lessons.flatMap((l) => l.steps.flatMap((s) => (s.kind === 'try' ? [s.prompt] : [])))];
+
+  it.each(all)('gives every blank its own label, and copies unchanged when nothing is filled in: %s', (text) => {
+    const parts = promptParts(text);
+    expect(fillPrompt(parts, {})).toBe(text);
+    expect(repeated(blanksIn(parts).map((b) => b.label))).toEqual([]);
+  });
+
+  it('has no label for a blank that no prompt uses', () => {
+    const used = new Set(all.flatMap((text) => blanksIn(promptParts(text)).map((b) => b.key)));
+    expect([...Object.keys(SAMPLES), ...Object.keys(LABELS)].filter((key) => !used.has(key))).toEqual([]);
+  });
+
+  it('fills in blanks, and leaves the empty ones and [paste] in brackets', () => {
+    const parts = promptParts('For [who], [30] minutes, about [topic]: [paste, without names]. Use [brackets]. Again, [who].');
+    expect(blanksIn(parts).map((b) => [b.label, b.hint])).toEqual([['Who it’s for', undefined], ['Minutes per meal', '30'], ['Topic', undefined]]);
+    expect(fillPrompt(parts, { who: ' $& us ', topic: '  ' })).toBe('For $& us, [30] minutes, about [topic]: [paste, without names]. Use [brackets]. Again, $& us.');
+  });
+});
+
+it.each([
+  ['a / b / c', 'a, b or c'],
+  ['a / b', 'a or b'],
+  ['budget, dates, must-haves', 'budget, dates, must-haves'],
+])('choices reads %j as %j', (text, spoken) => expect(choices(text)).toBe(spoken));
+
+describe('dueReview', () => {
+  const now = new Date(2026, 5, 20, 12).getTime();
+  const ago = (days: number) => new Date(now - days * 24 * 60 * 60 * 1000).toISOString();
+  const everyLesson = (days: number) => Object.fromEntries(ids.map((id) => [id, ago(days)]));
+  const seen = (right: boolean, days: number): Record<string, Review> => Object.fromEntries(finalQuestions.map((q) => [q.id, { at: ago(days), right }]));
+  const one = finalQuestions[5].id;
+
+  it('waits a day after a lesson', () => {
+    expect(dueReview(everyLesson(0.9), {}, now)).toEqual([]);
+    expect(dueReview(everyLesson(1), {}, now)).toHaveLength(REVIEW_LENGTH);
+  });
+  it('only asks about finished lessons', () => {
+    const { lesson } = finalQuestions[0];
+    const own = finalQuestions.filter((q) => q.lesson === lesson).length;
+    expect(dueReview({ [lesson]: ago(9) }, {}, now)).toHaveLength(own >= REVIEW_LENGTH ? REVIEW_LENGTH : 0);
+    expect(dueReview({}, {}, now)).toEqual([]);
+  });
+  it('brings a missed question back after a day, and a right one after two weeks', () => {
+    expect(dueReview(everyLesson(60), seen(true, 13), now)).toEqual([]);
+    expect(dueReview(everyLesson(60), seen(true, 14), now)).toHaveLength(REVIEW_LENGTH);
+    expect(dueReview(everyLesson(60), seen(false, 1), now)).toHaveLength(REVIEW_LENGTH);
+  });
+  it('puts missed questions first', () => {
+    expect(dueReview(everyLesson(60), { ...seen(true, 30), [one]: { at: ago(2), right: false } }, now)[0]).toBe(one);
+  });
+  it('offers a shorter review for a missed question, but not for a right one', () => {
+    const last = (right: boolean) => ({ ...seen(true, 1), [one]: { at: ago(20), right } });
+    expect(dueReview(everyLesson(60), last(false), now)).toEqual([one]);
+    expect(dueReview(everyLesson(60), last(true), now)).toEqual([]);
+  });
+  it('then puts the ones that have waited longest first', () => {
+    const reviews = { ...seen(true, 20), [finalQuestions[9].id]: { at: ago(40), right: true }, [one]: { at: ago(30), right: true } };
+    expect(dueReview(everyLesson(60), reviews, now).slice(0, 2)).toEqual([finalQuestions[9].id, one]);
+  });
+  it('asks for three a day, and keeps the rest if the reader stops part-way', () => {
+    const first = dueReview(everyLesson(60), {}, now);
+    const after = (n: number) => Object.fromEntries(first.slice(0, n).map((id) => [id, { at: ago(0), right: true }]));
+    expect(dueReview(everyLesson(60), after(1), now)).toEqual(first.slice(1));
+    expect(dueReview(everyLesson(60), after(3), now)).toEqual([]);
+    expect(dueReview(everyLesson(60), after(3), now + 24 * 60 * 60 * 1000)).toHaveLength(REVIEW_LENGTH);
+  });
+  it('ignores dates it can’t read', () => expect(dueReview(Object.fromEntries(ids.map((id) => [id, 'x'])), {}, now)).toEqual([]));
+});
+
+describe('stepSpeech', () => {
+  it.each(lessons)('$id reads every step without marks', (lesson) => {
+    for (const step of lesson.steps) {
+      const spoken = stepSpeech(step, 'claude');
+      expect(spoken[0]).toBe(headingOf(step));
+      expect(spoken.length).toBeGreaterThan(1);
+      expect(spoken.filter((t) => /\*\*|[[\]]/.test(t) || !t.trim())).toEqual([]);
+    }
+  });
+  it('doesn’t give away a quiz answer until it’s checked', () => {
+    const step: Step = { kind: 'quiz', question: 'Q?', options: ['A', 'B'], answer: 1, why: 'Because.' };
+    expect(stepSpeech(step, 'claude')).toEqual(['Q?', 'Answer 1: A', 'Answer 2: B']);
+    expect(stepSpeech(step, 'claude', true)).toEqual(['Q?', 'The answer is: B', 'Because.']);
+  });
 });

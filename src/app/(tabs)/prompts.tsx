@@ -14,7 +14,7 @@ export default function Prompts() {
   const [open, setOpen] = useState<string | null>(null);
 
   return (
-    <Page title="Prompts" intro="Copy one, paste it into your assistant, and replace the parts in [brackets].">
+    <Page title="Prompts" intro="Fill in the blanks, copy the prompt and paste it into your assistant. Then replace anything still in [brackets].">
       <Segments label="Kind of prompt" options={PROMPT_GROUPS.map((g) => ({ value: g, label: g }))} value={group} onChange={setGroup} />
       <View style={styles.list}>
         {prompts

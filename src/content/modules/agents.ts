@@ -506,7 +506,7 @@ export const agents: Module = {
         {
           kind: 'try',
           title: 'Start your first one',
-          intro: 'Fill in the brackets and use it with any assistant that has subagents.',
+          intro: 'Fill in the blanks and use it with any assistant that has subagents.',
           prompt:
             'I need to choose between [option 1], [option 2] and [option 3] for [purpose]. Use one subagent per option, working at the same time. Give each of them these facts: [budget, dates, must-haves]. Each should report price, pros, cons and a link for every fact, and write “couldn’t find” if something is missing. Then use another subagent to check the links. Finish with one table and your recommendation. Show me your plan before you start.',
         },

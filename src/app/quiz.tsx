@@ -4,13 +4,13 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/Icon';
-import { LessonRow } from '@/components/LessonRow';
-import { announceResult, Player, useDoubleTapGuard } from '@/components/Player';
-import { PoseScene, StepView } from '@/components/StepView';
+import { LessonsToReview } from '@/components/LessonsToReview';
+import { QuestionPlayer } from '@/components/QuestionPlayer';
+import { PoseScene } from '@/components/StepView';
 import { Button, IconButton, tap, Txt } from '@/components/ui';
 import { useLeave } from '@/components/useLeave';
-import { allLessons, modules } from '@/content';
-import { findQuestion, isFinished, isMidway, isPass, PASS_MARK, passMark, QUIZ_LENGTH, quizPlace, scoreOf, type QuizRun } from '@/content/finalQuiz';
+import { modules } from '@/content';
+import { isFinished, isMidway, isPass, PASS_MARK, passMark, QUIZ_LENGTH, quizPlace, scoreOf, type QuizRun } from '@/content/finalQuiz';
 import { useProgress, useSettings } from '@/state/store';
 import { MAX_WIDTH, space } from '@/theme';
 
@@ -96,65 +96,24 @@ function Play({ run, passedBefore, onAgain }: { run: QuizRun; passedBefore: bool
   const { markFinalQuiz } = useProgress();
   const router = useRouter();
   const leave = useLeave();
-  const total = run.ids.length;
-  const [index, setIndex] = useState(() => quizPlace(run));
-  const [selected, setSelected] = useState<number>();
-  const [checked, setChecked] = useState(false);
-  const question = index < total ? findQuestion(run.ids[index]) : undefined;
-  const guard = useDoubleTapGuard(question === undefined);
   const passed = isPass(run);
-  const heading = question ? question.question : `${passed ? 'You passed!' : 'Not this time.'} You got ${scoreOf(run)} of ${total}.`;
-
-  const check = () => {
-    if (!question || selected === undefined) return;
-    tap();
-    guard.checked();
-    const right = selected === question.answer;
-    setChecked(true);
-    markFinalQuiz(question.id, right);
-    announceResult(question, right);
-  };
-
-  const next = guard.guarded(() => {
-    tap();
-    setSelected(undefined);
-    setChecked(false);
-    setIndex(index + 1);
-  });
+  // Only the first question comes from saved progress. After that, the player keeps its own place.
+  const [startAt] = useState(() => quizPlace(run));
 
   return (
-    <Player
+    <QuestionPlayer
       name="Quiz"
-      unit="Question"
-      index={index}
-      total={total}
-      heading={heading}
-      asking={question !== undefined}
-      onClose={leave}
-      footer={
-        question ? (
-          <Button
-            label={checked ? (index === total - 1 ? 'See your score' : 'Continue') : selected === undefined ? 'Pick an answer' : 'Check answer'}
-            disabled={!checked && selected === undefined}
-            onPress={checked ? next : check}
-          />
-        ) : (
-          <ResultButtons passed={passed} onAgain={guard.guarded(onAgain)} onLeave={guard.guarded(leave)} onDressUp={guard.guarded(() => router.replace('/dress-up'))} />
-        )
-      }>
-      {question ? (
-        <StepView
-          step={{ kind: 'quiz', question: question.question, options: question.options, answer: question.answer, why: question.why }}
-          back={BACK}
-          room={undefined}
-          picked={selected}
-          answered={checked}
-          onPick={setSelected}
-        />
-      ) : (
-        <Results run={run} passedBefore={passedBefore} />
-      )}
-    </Player>
+      ids={run.ids}
+      startAt={startAt}
+      back={BACK}
+      onMark={markFinalQuiz}
+      lastLabel="See your score"
+      resultHeading={`${passed ? 'You passed!' : 'Not this time.'} You got ${scoreOf(run)} of ${run.ids.length}.`}
+      resultButtons={(guarded) => (
+        <ResultButtons passed={passed} onAgain={guarded(onAgain)} onLeave={guarded(leave)} onDressUp={guarded(() => router.replace('/dress-up'))} />
+      )}>
+      <Results run={run} passedBefore={passedBefore} />
+    </QuestionPlayer>
   );
 }
 
@@ -175,8 +134,6 @@ function Results({ run, passedBefore }: { run: QuizRun; passedBefore: boolean })
   const { colors } = useSettings();
   const total = run.ids.length;
   const passed = isPass(run);
-  const missed = new Set(run.ids.filter((id) => run.marks[id] === 'wrong').map((id) => findQuestion(id)?.lesson));
-  const review = allLessons.filter((l) => missed.has(l.lesson.id));
   return (
     <View style={styles.stack}>
       <PoseScene pose={passed ? 'cheer' : 'mug'} back={BACK} size={220} />
@@ -191,14 +148,7 @@ function Results({ run, passedBefore }: { run: QuizRun; passedBefore: boolean })
         </View>
       ) : null}
       {!passed && passedBefore ? <Txt>You’ve passed before, so your tree and your koala’s outfit stay as they are.</Txt> : null}
-      {review.length ? (
-        <View style={styles.review}>
-          <Txt size="heading">{review.length === 1 ? 'A lesson worth another look' : 'Lessons worth another look'}</Txt>
-          {review.map(({ lesson, module }) => (
-            <LessonRow key={lesson.id} lesson={lesson} module={module} showModule />
-          ))}
-        </View>
-      ) : null}
+      <LessonsToReview missed={run.ids.filter((id) => run.marks[id] === 'wrong')} />
     </View>
   );
 }
@@ -212,5 +162,4 @@ const styles = StyleSheet.create({
   footer: { borderTopWidth: 1, paddingHorizontal: space.m + 4, paddingVertical: space.m - 4 },
   footerStack: { gap: space.s, width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center' },
   award: { flexDirection: 'row', gap: space.s + 2, alignItems: 'flex-start' },
-  review: { gap: space.m - 4, marginTop: space.s },
 });

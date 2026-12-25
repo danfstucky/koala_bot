@@ -6,14 +6,16 @@ import { Icon } from '@/components/Icon';
 import { ClimbingTree, Koala } from '@/components/Koala';
 import { searchFrame } from '@/components/SearchField';
 import { Button, ProgressBar, Txt } from '@/components/ui';
+import { useNow } from '@/components/useNow';
 import { allLessons, modules, nextLesson, resumeIndex } from '@/content';
 import { isFinished, isMidway, PASS_MARK, QUIZ_LENGTH } from '@/content/finalQuiz';
+import { dueReview } from '@/content/review';
 import { useProgress, useSettings } from '@/state/store';
 import { MAX_WIDTH, radius, space } from '@/theme';
 
 export default function Learn() {
   const { colors } = useSettings();
-  const { done, finalQuiz, place } = useProgress();
+  const { done, finalQuiz, place, reviews } = useProgress();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   // The tree gives up space on small phones so the heading fits.
@@ -21,6 +23,8 @@ export default function Learn() {
 
   const finished = allLessons.filter((l) => done[l.lesson.id]).length;
   const next = nextLesson(done);
+  const due = dueReview(done, reviews, useNow()).length;
+  const dueLabel = due === 1 ? '1 question' : `${due} questions`;
   const passed = finalQuiz.passed !== null;
   const midQuiz = finalQuiz.run !== null && isMidway(finalQuiz.run);
   const started = next ? resumeIndex(next.lesson, place[next.lesson.id]) > 0 : false;
@@ -80,6 +84,20 @@ export default function Learn() {
             <Txt>Come back to any lesson for a refresher, try something from the Prompts tab, or take the final quiz at the bottom of this page.</Txt>
           </View>
         )}
+
+        {due ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Quick review, ${dueLabel}`}
+            onPress={() => router.push('/review')}
+            style={({ pressed }) => [searchFrame, { backgroundColor: colors.surface, borderColor: colors.line }, pressed && styles.pressed]}>
+            <Icon name="check" color={colors.primary} />
+            <Txt style={styles.reviewText}>
+              <Txt bold>Quick review</Txt>, {dueLabel}
+            </Txt>
+            <Icon name="forward" color={colors.inkSoft} />
+          </Pressable>
+        ) : null}
 
         {/* Looks like a search box, but opens the search screen, where results have room above the keyboard. */}
         <Pressable
@@ -159,6 +177,7 @@ const styles = StyleSheet.create({
   inner: { width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center', paddingHorizontal: space.m + 4, gap: space.m, marginTop: -56 },
   next: { borderRadius: radius.l, padding: space.l, gap: space.xs },
   nextButton: { marginTop: space.m },
+  reviewText: { flex: 1, paddingVertical: space.s },
   sectionTitle: { marginTop: space.s, gap: space.xs },
   card: { borderRadius: radius.l, padding: space.m - 4, flexDirection: 'row', alignItems: 'center', gap: space.m },
   thumb: { width: 100, alignSelf: 'stretch', minHeight: 112, borderRadius: radius.m, alignItems: 'center', justifyContent: 'center' },

@@ -352,7 +352,7 @@ export const tasks: Module = {
           title: 'Make a first plan',
           intro: 'You can paste the table straight into a spreadsheet.',
           prompt:
-            'Help me plan this project: [what and why]. It has to be finished by [date]. People: [who and how much time]. Budget: [amount]. Already done: [list]. Ask me up to five questions first. Then make a table with step, owner, start, finish and what it depends on. Mark any dates you guessed, and list the three biggest risks.',
+            'Help me plan this project: [what and why]. It has to be finished by [date]. People: [who and how much time]. Budget: [amount]. Already done: [what’s done so far]. Ask me up to five questions first. Then make a table with step, owner, start, finish and what it depends on. Mark any dates you guessed, and list the three biggest risks.',
         },
         {
           kind: 'read',

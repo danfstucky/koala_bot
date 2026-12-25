@@ -223,3 +223,17 @@ it('does not re-render text when only progress changes', async () => {
   await act(() => store!.update({ textSize: 'large' }));
   expect(settingsRenders).toBeGreaterThan(before);
 });
+
+it('saves reviews, drops ones it does not understand, and clears them with progress', async () => {
+  const at = '2026-06-01T10:00:00.000Z';
+  await AsyncStorage.setItem(KEY, JSON.stringify({ reviews: { a: { at, right: true }, b: { at: 'x', right: true }, c: { at }, d: 4 } }));
+  await open();
+  expect(store!.reviews).toEqual({ a: { at, right: true } });
+  const before = Date.now();
+  await act(() => store!.markReview('a', false));
+  const { a } = (await onDisk()).reviews;
+  expect(a.right).toBe(false);
+  expect(Date.parse(a.at)).toBeGreaterThanOrEqual(before);
+  await act(() => store!.resetProgress());
+  expect((await onDisk()).reviews).toEqual({});
+});

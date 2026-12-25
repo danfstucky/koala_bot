@@ -163,7 +163,7 @@ export const work: Module = {
         {
           kind: 'try',
           title: 'Draft a reply',
-          intro: 'Replace the brackets. Take out names you don’t need.',
+          intro: 'Fill in the blanks, then paste the email where it says [paste]. Take out names you don’t need.',
           prompt:
             'Here’s an email I received: [paste]\n\nDraft a reply that:\n- says [your decision]\n- asks for [what you need]\n- stays under 100 words\nTone: friendly and professional. Don’t add promises, dates or prices I didn’t mention.',
         },

@@ -19,6 +19,9 @@ Read this first when picking the work back up. Tick items only when the file is 
 - Saved place and quiz answers are keyed by the step's heading, so steps can be added or moved. Rewording a heading only sends a reader part-way through that lesson back to its start.
 - The final quiz (`src/content/finalQuiz.ts`) is optional and never counts toward finished lessons. Each run draws 20 of 70 questions: 3 that ask what a term means and 17 weighted toward the everyday modules. It skips the last run's questions. 16 right (four in five) passes. Lessons and the quiz share one frame, `src/components/Player.tsx`. A pass can't be lost by retaking it.
 - Passing lights up the home tree and opens `dress-up`, where the reader picks the koala's color and hat (`src/theme/koalaLooks.ts`). The look shows on every koala except the ones in lesson pictures.
+- Prompts with [brackets] show a form (`src/content/blanks.ts`), and the copied prompt has the answers in it. Empty blanks keep their brackets. `[paste…]` never becomes a field, because long text is easier to paste into the assistant. What people type isn't saved.
+- The quick review (`src/content/review.ts`) is one slim row on the home screen, under the next lesson, and only shows when it has questions to ask. It uses the final quiz's questions, three a day at most, from lessons finished at least a day ago. A missed question comes back after a day, even if that makes the review shorter than three. A right one comes back after two weeks. There are no streaks or reminders.
+- Read aloud uses the phone's own voice (`expo-speech`), one step at a time. It never starts by itself, and stops when the step changes or the reader leaves. Starting again on the same step picks up from the paragraph or list item it was stopped in.
 - If saved progress can't be read, the app never writes over it. Unreadable data is copied to `koala-bot.v1.unreadable` first.
 - Progress is not backed up to iCloud or Google Drive, to match "Saved on this device only" in Settings. A new phone starts fresh.
 
@@ -28,11 +31,12 @@ Read this first when picking the work back up. Tick items only when the file is 
 - [x] Modules: 1 basics, 2 asking, 3 safety, 4 everyday, 5 further (more AI features), 6 work, 7 tasks (common job tasks), 8 spreadsheets, 9 skills (ends with the AI routine), 10 agents (tools, connecting apps, then agents), 11 coding (starts with small apps), 12 connect (MCP and hooks)
 - [x] Prompt library, glossary
 - [x] Koala illustrations, app icon, splash
-- [x] Screens: welcome, learn, find, module, lesson, prompts, words (shown as Glossary), settings, quiz, dress-up
+- [x] Screens: welcome, learn, find, module, lesson, prompts, words (shown as Glossary), settings, quiz, review, dress-up
 - [x] Typecheck, lint, tests (`src/__tests__`, including the lesson checks), screenshots
 
 ## Not done yet
 - Run on a real iPhone and Android phone (only checked in a browser so far, plus both native bundles build).
+- On those phones, check that the keyboard doesn't cover the prompt fields, and listen to read aloud. iPhones play no speech in silent mode.
 - Screen reader pass with VoiceOver and TalkBack.
 - App store setup: bundle identifiers, EAS account, privacy policy, store screenshots.
 - Re-check product steps every few months, then update `FACTS_CHECKED` in `src/content/types.ts`. Copilot's names and account types (`workplace-ai`) change often too.

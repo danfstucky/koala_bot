@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { KeyboardSpace } from '@/components/KeyboardSpace';
 import { Txt } from '@/components/ui';
 import { useSettings } from '@/state/store';
 import { MAX_WIDTH, space } from '@/theme';
@@ -11,18 +12,21 @@ export function Page({ title, intro, children }: { title: string; intro?: string
   const { colors } = useSettings();
   const insets = useSafeAreaInsets();
   return (
-    <ScrollView
-      style={{ backgroundColor: colors.bg }}
-      contentContainerStyle={[styles.content, { paddingTop: insets.top + space.l }]}
-      keyboardShouldPersistTaps="handled">
-      <View style={styles.inner}>
-        <View style={styles.head}>
-          <Txt size="hero">{title}</Txt>
-          {intro ? <Txt color="inkSoft">{intro}</Txt> : null}
+    <KeyboardSpace>
+      <ScrollView
+        automaticallyAdjustKeyboardInsets
+        style={{ backgroundColor: colors.bg }}
+        contentContainerStyle={[styles.content, { paddingTop: insets.top + space.l }]}
+        keyboardShouldPersistTaps="handled">
+        <View style={styles.inner}>
+          <View style={styles.head}>
+            <Txt size="hero">{title}</Txt>
+            {intro ? <Txt color="inkSoft">{intro}</Txt> : null}
+          </View>
+          {children}
         </View>
-        {children}
-      </View>
-    </ScrollView>
+      </ScrollView>
+    </KeyboardSpace>
   );
 }
 

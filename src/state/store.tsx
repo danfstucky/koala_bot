@@ -4,6 +4,7 @@ import { useColorScheme } from 'react-native';
 
 import { FUR_IDS, GRADUATE, HAT_IDS, PLAIN, type Look } from '@/theme/koalaLooks';
 import { drawQuiz, findQuestion, isFinished, isPass, scoreOf, type QuizRun } from '@/content/finalQuiz';
+import type { Review } from '@/content/review';
 import { TOOL_IDS, type ToolId } from '@/content/types';
 import { palettes, type Colors } from '@/theme';
 
@@ -44,6 +45,8 @@ type Saved = {
   /** Lesson id to its quiz questions and the option picked. Cleared when the lesson is finished. */
   answers: Record<string, Record<string, string>>;
   finalQuiz: FinalQuiz;
+  /** Final quiz question id to the last time it came up in a quick review. */
+  reviews: Record<string, Review>;
   /** The koala's color and hat. Stays plain until the final quiz is passed. */
   look: Look;
 };
@@ -57,6 +60,7 @@ const initial: Saved = {
   place: {},
   answers: {},
   finalQuiz: { passed: null, best: null, run: null },
+  reviews: {},
   look: PLAIN,
 };
 
@@ -64,6 +68,13 @@ const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'obj
 const oneOf = <T,>(options: T[], v: unknown, fallback: T) => (options.includes(v as T) ? (v as T) : fallback);
 const strings = (v: unknown) =>
   Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter((e): e is [string, string] => typeof e[1] === 'string'));
+
+const parseReviews = (v: unknown) =>
+  Object.fromEntries(
+    Object.entries(isObject(v) ? v : {}).flatMap(([id, r]): [string, Review][] =>
+      isObject(r) && typeof r.at === 'string' && !Number.isNaN(Date.parse(r.at)) && typeof r.right === 'boolean' ? [[id, { at: r.at, right: r.right }]] : [],
+    ),
+  );
 
 function parseFinalQuiz(v: unknown): FinalQuiz {
   if (!isObject(v)) return initial.finalQuiz;
@@ -96,6 +107,7 @@ function parse(raw: string): Saved {
     place: strings(v.place),
     answers: Object.fromEntries(Object.entries(isObject(v.answers) ? v.answers : {}).map(([id, a]) => [id, strings(a)])),
     finalQuiz,
+    reviews: parseReviews(v.reviews),
     look: { fur: oneOf(FUR_IDS, look.fur, PLAIN.fur), hat: oneOf(HAT_IDS, look.hat, PLAIN.hat) },
   };
 }
@@ -127,7 +139,7 @@ type Settings = Pick<Saved, 'welcomed' | 'tool' | 'textSize' | 'appearance' | 'l
   update: (change: Partial<Pick<Saved, 'welcomed' | 'tool' | 'textSize' | 'appearance' | 'look'>>) => void;
 };
 
-type Progress = Pick<Saved, 'done' | 'place' | 'answers' | 'finalQuiz'> & {
+type Progress = Pick<Saved, 'done' | 'place' | 'answers' | 'finalQuiz' | 'reviews'> & {
   /** Pass null when the reader is back at the start. */
   savePlace: (lessonId: string, heading: string | null) => void;
   saveAnswer: (lessonId: string, question: string, option: string) => void;
@@ -136,6 +148,8 @@ type Progress = Pick<Saved, 'done' | 'place' | 'answers' | 'finalQuiz'> & {
   startFinalQuiz: () => void;
   /** Saves an answer. The last one settles the score, so closing the app early can't lose a pass. */
   markFinalQuiz: (questionId: string, right: boolean) => void;
+  /** Saves how a question went in a quick review. */
+  markReview: (questionId: string, right: boolean) => void;
   resetProgress: () => void;
 };
 
@@ -169,7 +183,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const patch = useCallback((fn: (s: Saved) => Saved) => setSaved((s) => (s ? fn(s) : s)), []);
 
-  const { welcomed, tool, textSize, appearance, done, place, answers, finalQuiz, look } = saved ?? initial;
+  const { welcomed, tool, textSize, appearance, done, place, answers, finalQuiz, reviews, look } = saved ?? initial;
 
   const settings = useMemo<Settings>(() => {
     const isDark = appearance === 'system' ? system === 'dark' : appearance === 'dark';
@@ -193,6 +207,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       place,
       answers,
       finalQuiz,
+      reviews,
       savePlace: (id, heading) =>
         patch((s) => ({ ...s, place: heading === null ? without(s.place, id) : { ...s.place, [id]: heading } })),
       saveAnswer: (id, question, option) =>
@@ -223,10 +238,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             look: firstPass ? GRADUATE : s.look,
           };
         }),
+      markReview: (id, right) => patch((s) => ({ ...s, reviews: { ...s.reviews, [id]: { at: new Date().toISOString(), right } } })),
       resetProgress: () =>
-        patch((s) => ({ ...s, done: {}, place: {}, answers: {}, finalQuiz: initial.finalQuiz, look: PLAIN })),
+        patch((s) => ({ ...s, done: {}, place: {}, answers: {}, finalQuiz: initial.finalQuiz, reviews: {}, look: PLAIN })),
     }),
-    [done, place, answers, finalQuiz, patch],
+    [done, place, answers, finalQuiz, reviews, patch],
   );
 
   // The splash screen stays up until saved progress is read.

@@ -1,10 +1,11 @@
 import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Linking, Platform, Pressable, StyleSheet, Text, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
+import { Linking, Platform, Pressable, StyleSheet, Text, TextInput, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
 
 import { announce } from '@/components/announce';
 import { Icon, type IconName } from '@/components/Icon';
+import { blanksIn, choices, fillBlank, fillPrompt, promptParts, type Blank } from '@/content/blanks';
 import { TOOL_IDS, TOOLS, type ToolId } from '@/content/types';
 import { useSettings } from '@/state/store';
 import { radius, space, weights, type Colors } from '@/theme';
@@ -193,9 +194,38 @@ export function ToolPicker({ value, onChange }: { value: ToolId; onChange: (t: T
   );
 }
 
-/** A prompt the reader can copy, then paste into their assistant. */
+function BlankField({ blank, value, onChange }: { blank: Blank; value: string; onChange: (text: string) => void }) {
+  const { colors, isDark, scale } = useSettings();
+  const hint = blank.hint && `Example: ${choices(blank.hint)}`;
+  return (
+    <View style={styles.field}>
+      <Txt size="small" bold>
+        {blank.label}
+      </Txt>
+      {/* Above the box, where a long example can wrap. */}
+      {hint ? (
+        <Txt size="small" color="inkSoft">
+          {hint}
+        </Txt>
+      ) : null}
+      <TextInput
+        value={value}
+        onChangeText={onChange}
+        accessibilityLabel={hint ? `${blank.label}. ${hint}` : blank.label}
+        keyboardAppearance={isDark ? 'dark' : 'light'}
+        returnKeyType="done"
+        style={[styles.input, { color: colors.ink, backgroundColor: colors.surface, borderColor: colors.inkSoft, fontSize: 18 * scale }]}
+      />
+    </View>
+  );
+}
+
+/** A prompt the reader can fill in and copy, then paste into their assistant. What they type isn't saved. */
 export function PromptBox({ prompt }: { prompt: string }) {
   const { colors, tool } = useSettings();
+  const [values, setValues] = useState<Record<string, string>>({});
+  const parts = promptParts(prompt);
+  const blanks = blanksIn(parts);
   const [result, setResult] = useState<{ ok: boolean } | null>(null);
 
   useEffect(() => {
@@ -208,7 +238,7 @@ export function PromptBox({ prompt }: { prompt: string }) {
 
   const copy = async () => {
     tap();
-    const ok = await Clipboard.setStringAsync(prompt).catch(() => false);
+    const ok = await Clipboard.setStringAsync(fillPrompt(parts, values)).catch(() => false);
     // A new object each time, so copying again restarts the timer.
     setResult({ ok });
     announce(message(ok));
@@ -216,8 +246,30 @@ export function PromptBox({ prompt }: { prompt: string }) {
 
   return (
     <View style={{ gap: space.m }}>
+      {blanks.map((blank) => (
+        <BlankField
+          key={blank.key}
+          blank={blank}
+          value={values[blank.key] ?? ''}
+          onChange={(text) => {
+            setValues((v) => ({ ...v, [blank.key]: text }));
+            // The last copy no longer matches.
+            setResult(null);
+          }}
+        />
+      ))}
       <View style={[styles.prompt, { backgroundColor: colors.surface, borderColor: colors.line }]}>
-        <Txt selectable>{prompt}</Txt>
+        <Txt selectable>
+          {parts.map((part, i) =>
+            typeof part === 'string' ? (
+              part
+            ) : (
+              <Text key={i} style={{ color: colors.primary, fontWeight: weights.bold }}>
+                {fillBlank(part, values)}
+              </Text>
+            ),
+          )}
+        </Txt>
       </View>
       <Button label={result ? message(result.ok) : 'Copy this prompt'} icon={result?.ok ? 'check' : 'copy'} onPress={copy} />
       <Button
@@ -256,6 +308,9 @@ const styles = StyleSheet.create({
   segments: { flexDirection: 'row', flexWrap: 'wrap', borderRadius: radius.m, padding: 4, gap: 4 },
   segment: { flexGrow: 1, minHeight: 48, borderRadius: radius.m - 4, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 10 },
   center: { textAlign: 'center' },
+  field: { gap: space.xs },
+  // Browsers give text boxes a minimum width, which is too wide for small phones.
+  input: { minWidth: 0, minHeight: 54, borderWidth: 2, borderRadius: radius.m, paddingHorizontal: space.m },
   prompt: { borderRadius: radius.m, borderWidth: 2, borderStyle: 'dashed', padding: space.m + 2 },
   track: { height: 10, borderRadius: 5, overflow: 'hidden' },
   fill: { height: 10, borderRadius: 5 },

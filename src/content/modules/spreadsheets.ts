@@ -50,7 +50,7 @@ export const spreadsheets: Module = {
           kind: 'try',
           title: 'Get a formula',
           intro: 'Fill in your own columns.',
-          prompt: 'I use [Excel / Google Sheets]. Column A has [what], column B has [what], rows 2 to [number]. I want a formula that [result you want]. Explain it simply and tell me which cell to put it in.',
+          prompt: 'I use [Excel / Google Sheets]. Column A has [what’s in column A], column B has [what’s in column B], rows 2 to [number]. I want a formula that [result you want]. Explain it simply and tell me which cell to put it in.',
         },
         {
           kind: 'quiz',
