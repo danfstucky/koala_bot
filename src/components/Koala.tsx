@@ -240,6 +240,17 @@ const POSES: Record<Pose, ReactNode> = {
       <Path d="M182 14L184 20L190 22L184 24L182 30L180 24L174 22L180 20Z" fill={PAPER} />
     </G>
   ),
+  map: (
+    <G>
+      <Path d="M56 136L78 130L100 136L122 130L144 136V186L122 180L100 186L78 180L56 186Z" fill={PAPER} />
+      <Path d="M78 130L100 136V186L78 180ZM122 130L144 136V186L122 180Z" fill="#D9E4DF" />
+      <Path d="M66 174Q74 156 90 164T114 152" stroke={RED} strokeWidth={4} strokeLinecap="round" strokeDasharray="1 8" fill="none" />
+      <Path d="M126 164C116 152 118 143 126 143C134 143 136 152 126 164Z" fill={RED} />
+      <Circle cx={126} cy={150} r={2.8} fill={PAPER} />
+      <Arm d="M60 142Q46 154 58 164" />
+      <Arm d="M140 142Q154 154 142 164" />
+    </G>
+  ),
   cheer: (
     <G>
       <Arm d="M64 142Q34 134 28 106" />
@@ -275,7 +286,7 @@ export function Koala({ pose, size = 180 }: { pose: Pose; size?: number }) {
   );
 }
 
-/** Just the head, for choosing a look. */
+/** Just the head, for small spaces and for trying on a look. */
 export function KoalaFace({ look, size }: { look: Look; size: number }) {
   return (
     <Svg width={size} height={(size * 128) / 180} viewBox="10 0 180 128" accessible={false}>

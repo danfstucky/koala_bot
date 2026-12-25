@@ -7,7 +7,7 @@ import { StyleSheet } from 'react-native';
 import { announce } from '@/components/announce';
 import { ArtScene } from '@/components/Art';
 import { radioKeys } from '@/components/ui';
-import { allLessons, headingOf, nextLesson } from '@/content';
+import { allLessons, headingOf, modules, nextLesson } from '@/content';
 import { finalQuestions, findQuestion, PASS_MARK, PER_MODULE, TERMS_PER_RUN } from '@/content/finalQuiz';
 import { prompts } from '@/content/prompts';
 import type { Step } from '@/content/types';
@@ -251,6 +251,18 @@ describe('finding a lesson', () => {
     await waitFor(() => expect(screen).toHavePathname('/module/spreadsheets'));
     await press(/^Lesson 2\. Clean up and find answers\./);
     await waitFor(() => expect(screen).toHavePathname('/lesson/excel-analysis'));
+  });
+
+  it('home shrinks a module once every lesson is done, and it still opens', async () => {
+    const [, first, second] = modules;
+    const done = Object.fromEntries([...first.lessons, ...second.lessons.slice(1)].map((l) => [l.id, 'x']));
+    await open('/', { done });
+    const row = await screen.findByRole('button', { name: `${first.title}. Done.` });
+    // One lesson short, so it keeps its full card.
+    expect(screen.getByRole('button', { name: `${second.title}. ${second.summary} ${second.lessons.length - 1} of ${second.lessons.length} lessons done.` })).toBeOnTheScreen();
+    expect(screen.getAllByRole('button', { name: /\. Done\.$/ })).toHaveLength(1);
+    await fireEvent.press(row);
+    await waitFor(() => expect(screen).toHavePathname(`/module/${first.id}`));
   });
 
   it('home opens the list of every lesson, which can be searched', async () => {

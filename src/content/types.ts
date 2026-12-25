@@ -1,9 +1,9 @@
 export type ToolId = 'claude' | 'chatgpt' | 'gemini';
 
-export type ModuleId = 'basics' | 'asking' | 'safety' | 'everyday' | 'work' | 'tasks' | 'spreadsheets' | 'skills' | 'agents' | 'coding' | 'connect' | 'further';
+export type ModuleId = 'basics' | 'asking' | 'safety' | 'everyday' | 'work' | 'tasks' | 'spreadsheets' | 'skills' | 'agents' | 'coding' | 'connect' | 'further' | 'features';
 
 /** Koala poses drawn in components/Koala.tsx */
-export type Pose = 'wave' | 'chat' | 'shield' | 'mug' | 'laptop' | 'briefcase' | 'sheet' | 'recipe' | 'clipboard' | 'code' | 'plug' | 'telescope' | 'cheer';
+export type Pose = 'wave' | 'chat' | 'shield' | 'mug' | 'laptop' | 'briefcase' | 'sheet' | 'recipe' | 'clipboard' | 'code' | 'plug' | 'telescope' | 'map' | 'cheer';
 
 /** Pictures drawn in components/Art.tsx. A picture shrinks when the words need the room, but it always shows. */
 export type ArtName =
@@ -100,7 +100,10 @@ export type ArtName =
   | 'allFour'
   | 'plantPhoto'
   | 'filePoints'
-  | 'koalaCard';
+  | 'koalaCard'
+  | 'chatCoworkCode'
+  | 'plusMenu'
+  | 'notebookSources';
 
 /**
  * Paragraphs, intros, notes, list text, steps and explanations (`why`) may use **double stars** for bold.

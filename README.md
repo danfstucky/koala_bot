@@ -1,6 +1,6 @@
 # Koalafied AI
 
-A mobile app that teaches everyday people how to use AI, in plain English. It has 74 short lessons in 12 modules, from "what is AI?" to everyday job tasks, coding tools like Claude Code and Codex, building your own Skills, running several agents and connecting apps with MCP, with examples from Claude (Anthropic), ChatGPT (OpenAI) and Gemini (Google).
+A mobile app that teaches everyday people how to use AI, in plain English. It has 77 short lessons in 13 modules, from "what is AI?" to everyday job tasks, coding tools like Claude Code and Codex, building your own Skills, running several agents and connecting apps with MCP, with examples from Claude (Anthropic), ChatGPT (OpenAI) and Gemini (Google).
 
 Built with React Native, Expo and TypeScript for iOS and Android.
 

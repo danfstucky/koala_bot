@@ -175,7 +175,7 @@ export const agents: Module = {
           kind: 'how',
           title: 'What each company offers',
           tools: {
-            claude: ['**Claude Cowork** takes on multi-step jobs using files and apps you choose.', 'It needs a paid plan.', 'It can also run jobs on a schedule.'],
+            claude: ['**Claude Cowork** takes on multi-step jobs using files and apps you choose. It needs a paid plan.', 'On many accounts it’s part of normal chat now, so just describe the job.', 'If you see separate **Chat** and **Cowork** choices by the message box, choose **Cowork**.'],
             chatgpt: ['ChatGPT can take on multi-step jobs in a normal chat. On some accounts this is a separate **Work** tab.', 'It replaced “agent mode”.', 'What it can do depends on your plan.'],
             gemini: ['Click **Task** below the text box and describe the job.', 'You need a personal Google account, and to be 18 or over.', 'It isn’t available in the UK or most of Europe yet.'],
           },
@@ -338,8 +338,8 @@ export const agents: Module = {
           title: 'Set up a scheduled task',
           intro: 'Run the job once by hand first, so you know it works.',
           tools: {
-            claude: ['Start a **Cowork** task. It needs a paid plan.', 'Type **/schedule**, or open **Scheduled** in the sidebar.', 'Describe the job, then choose how often it runs.'],
-            chatgpt: ['Ask in a chat: “Every weekday at 7, send me…”', 'Open **Scheduled** to see, pause or change your tasks.', 'What you can schedule depends on your plan.'],
+            claude: ['In a chat, describe the job and say how often it should run. It needs a paid plan.', 'If Claude asks you to confirm, choose **Schedule**.', 'Open **Scheduled** in the sidebar to see or change your tasks. You can also add one there with **New task**.'],
+            chatgpt: ['Ask in a chat: “Every weekday at 7, send me…”', 'Open **Scheduled** to see, pause or change your tasks.', 'On the free plan, you pick a part of the day, like morning, instead of an exact time.'],
             gemini: ['Click **Task** below the text box.', 'Describe the job and say when it should run.', 'Open **Scheduled** to manage it. Without a paid plan, tasks run once a day at most.'],
           },
           note: 'Gemini tasks need a personal Google account and aren’t available in some countries, including the UK and most of Europe.',
@@ -480,7 +480,7 @@ export const agents: Module = {
           kind: 'how',
           title: 'Where you can use several agents',
           tools: {
-            claude: ['Use **Claude Cowork**, which needs a paid plan.', 'It splits up bigger jobs by itself. You can also ask: “Use a separate subagent for each part.”', '**Claude Code**, made for programming, has subagents too.'],
+            claude: ['Use **Claude Cowork**, which needs a paid plan. On many accounts it’s part of normal chat now.', 'It splits up bigger jobs by itself. You can also ask: “Use a separate subagent for each part.”', '**Claude Code**, made for programming, has subagents too.'],
             chatgpt: ['Ask for it: “Use subagents to look into each option.” It usually won’t split a job unless you ask.', 'You’ll see what each one is doing in the chat.', 'It isn’t on every account.'],
             gemini: ['Google’s **Antigravity** app can run several agents. It’s made for people who build software.', 'In the Gemini app, you can run each part as its own **Task**, then ask for a comparison.'],
           },

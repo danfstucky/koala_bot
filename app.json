@@ -2,12 +2,13 @@
   "expo": {
     "name": "Koalafied AI",
     "slug": "koalafied-ai",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "koalafiedai",
     "userInterfaceStyle": "automatic",
     "android": {
+      "package": "com.koalafiedai.app",
       "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#BFE0D4",
@@ -37,7 +38,14 @@
       "reactCompiler": true
     },
     "ios": {
+      "bundleIdentifier": "com.koalafiedai.app",
       "supportsTablet": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "8b7069af-723c-45a9-a147-c2f898362a1f"
+      }
+    },
+    "owner": "kaitrono"
   }
 }

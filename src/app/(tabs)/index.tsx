@@ -3,18 +3,18 @@ import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 're
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/Icon';
-import { ClimbingTree, Koala } from '@/components/Koala';
+import { ClimbingTree, Koala, KoalaFace } from '@/components/Koala';
 import { searchFrame } from '@/components/SearchField';
 import { Button, ProgressBar, Txt } from '@/components/ui';
 import { useNow } from '@/components/useNow';
-import { allLessons, modules, nextLesson, resumeIndex } from '@/content';
+import { allLessons, isModuleDone, modules, nextLesson, resumeIndex } from '@/content';
 import { isFinished, isMidway, PASS_MARK, QUIZ_LENGTH } from '@/content/finalQuiz';
 import { dueReview } from '@/content/review';
 import { useProgress, useSettings } from '@/state/store';
 import { MAX_WIDTH, radius, space } from '@/theme';
 
 export default function Learn() {
-  const { colors } = useSettings();
+  const { colors, look } = useSettings();
   const { done, finalQuiz, place, reviews } = useProgress();
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -55,7 +55,7 @@ export default function Learn() {
             <ClimbingTree
               width={treeWidth}
               progress={finished / allLessons.length}
-              blossoms={modules.map((t) => t.lessons.every((l) => done[l.id]))}
+              blossoms={modules.map((m) => isModuleDone(m, done))}
               celebrate={passed}
               trunk={colors.trunk}
               trunkShade={colors.trunkShade}
@@ -114,6 +114,31 @@ export default function Learn() {
           <Txt color="inkSoft">If you’re new to AI, go in order. Otherwise, start anywhere.</Txt>
         </View>
         {modules.map((module) => {
+          // A finished module shrinks, so the ones left to do are easier to reach.
+          if (isModuleDone(module, done)) {
+            return (
+              <Pressable
+                key={module.id}
+                accessibilityRole="button"
+                accessibilityLabel={`${module.title}. Done.`}
+                onPress={() => router.push(`/module/${module.id}`)}
+                style={({ pressed }) => [styles.doneRow, { backgroundColor: colors.surface }, pressed && styles.pressed]}>
+                <View style={[styles.doneThumb, { backgroundColor: module.color }]}>
+                  <KoalaFace look={look} size={52} />
+                </View>
+                {/* Stacked, so large text has the whole width. */}
+                <View style={styles.flex}>
+                  <Txt bold>{module.title}</Txt>
+                  <View style={styles.doneMark}>
+                    <Icon name="check" color={colors.good} size={20} />
+                    <Txt size="small" bold color="good">
+                      Done
+                    </Txt>
+                  </View>
+                </View>
+              </Pressable>
+            );
+          }
           const count = module.lessons.filter((l) => done[l.id]).length;
           const total = module.lessons.length;
           return (
@@ -182,6 +207,9 @@ const styles = StyleSheet.create({
   card: { borderRadius: radius.l, padding: space.m - 4, flexDirection: 'row', alignItems: 'center', gap: space.m },
   thumb: { width: 100, alignSelf: 'stretch', minHeight: 112, borderRadius: radius.m, alignItems: 'center', justifyContent: 'center' },
   cardText: { flex: 1, gap: 4, paddingVertical: space.xs, paddingRight: space.s },
+  doneRow: { borderRadius: radius.m, padding: space.s, paddingRight: space.m, flexDirection: 'row', alignItems: 'center', gap: space.m - 4 },
+  doneThumb: { width: 60, alignSelf: 'stretch', minHeight: 48, borderRadius: radius.s, alignItems: 'center', justifyContent: 'center' },
+  doneMark: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
   cardProgress: { flexDirection: 'row', alignItems: 'center', gap: space.s, marginTop: space.xs },
   pressed: { opacity: 0.8 },
 });

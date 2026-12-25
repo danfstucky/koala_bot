@@ -1855,6 +1855,78 @@ const ART: Record<ArtName, ReactNode> = {
       </Page>
     </G>
   ),
+  // Three ways to use Claude: talk, hand over a job, or build something.
+  chatCoworkCode: (
+    <G>
+      <Bubble x={18} y={34} w={82} h={62}>
+        <Lines x={14} y={20} widths={[52, 44, 28]} gap={11} />
+      </Bubble>
+      <Page x={122} y={22} w={76} h={92}>
+        {[0, 1, 2].map((i) => (
+          <G key={i}>
+            <Check x={18} y={20 + i * 26} r={9} />
+            <Lines x={34} y={20 + i * 26} widths={[[30, 24, 28][i]]} />
+          </G>
+        ))}
+      </Page>
+      <Page x={220} y={30} w={82} h={76} fill={INK}>
+        <Path d="M0 15V8Q0 0 8 0H74Q82 0 82 8V15Z" fill="#5D707A" />
+        <Path d="M30 32L18 45L30 58M52 32L64 45L52 58" stroke={GOLD} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      </Page>
+      <Word x={59} y={146} middle>
+        Chat
+      </Word>
+      <Word x={160} y={146} middle>
+        Cowork
+      </Word>
+      <Word x={261} y={146} middle>
+        Code
+      </Word>
+    </G>
+  ),
+  // The plus button in the message box, with its menu open.
+  plusMenu: (
+    <G>
+      <Page x={34} y={10} w={156} h={92}>
+        {['Add a file', 'Create a picture', 'Deep research'].map((name, i) => (
+          <G key={name}>
+            <Circle cx={20} cy={20 + i * 26} r={6} fill={[SKY, RED, GOLD][i]} />
+            <Word x={36} y={25 + i * 26} size={14}>
+              {name}
+            </Word>
+          </G>
+        ))}
+      </Page>
+      <Rect x={28} y={116} width={264} height={38} rx={19} fill={PAPER} />
+      <Circle cx={49} cy={135} r={13} fill={LEAF} />
+      <Path d="M43 135H55M49 129V141" stroke={PAPER} strokeWidth={3.6} strokeLinecap="round" />
+      <Lines x={76} y={135} widths={[120]} />
+      <Circle cx={272} cy={135} r={13} fill={INK} />
+      <Path d="M272 141V129M267 134L272 129L277 134" stroke={PAPER} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </G>
+  ),
+  // Your own documents go in, and the answer says which one it came from.
+  notebookSources: (
+    <G>
+      {[0, 1, 2].map((i) => (
+        <Page key={i} x={22 + i * 16} y={20 + i * 22} w={66} h={82} turn={-5 + i * 5}>
+          <Lines x={11} y={18} widths={[30, 44, 30]} />
+          {/* At the top, where the next page doesn't cover it. */}
+          <Circle cx={54} cy={12} r={7} fill={[SKY, GOLD, MINT][i]} />
+        </Page>
+      ))}
+      <Arrow x={134} y={84} w={26} />
+      <Rect x={184} y={16} width={108} height={136} rx={8} fill={BLUE} />
+      <Rect x={196} y={16} width={96} height={136} rx={6} fill={PAPER} />
+      <Path d="M178 38H198M178 62H198M178 86H198M178 110H198M178 134H198" stroke={INK} strokeWidth={4} strokeLinecap="round" />
+      {[0, 1, 2].map((i) => (
+        <G key={i}>
+          <Lines x={210} y={40 + i * 38} widths={[62, 40]} />
+          <Circle cx={268} cy={52 + i * 38} r={7} fill={[GOLD, SKY, MINT][i]} />
+        </G>
+      ))}
+    </G>
+  ),
 };
 
 /** The width of a scene for each unit of height. */

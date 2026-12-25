@@ -68,6 +68,11 @@ describe('app-wide lists', () => {
     expect(repeated(glossary.map((g) => g.term))).toEqual([]);
   });
 
+  it('keeps the glossary in alphabetical order', () => {
+    const terms = glossary.map((g) => g.term);
+    expect(terms).toEqual([...terms].sort((a, b) => a.localeCompare(b, 'en')));
+  });
+
   it('links words to lessons that exist', () => {
     expect(glossary.filter((g) => g.lesson && !ids.includes(g.lesson))).toEqual([]);
   });
@@ -123,8 +128,8 @@ describe.each(lessons)('lesson $id', (lesson) => {
 });
 
 describe('final quiz', () => {
-  it('has a pool of 70, and draws 20', () => {
-    expect(finalQuestions).toHaveLength(70);
+  it('has a pool of 80, and draws 20', () => {
+    expect(finalQuestions).toHaveLength(80);
     expect(QUIZ_LENGTH).toBe(20);
     expect(drawQuiz()).toHaveLength(QUIZ_LENGTH);
     expect(PASS_MARK).toBeLessThanOrEqual(QUIZ_LENGTH);
@@ -133,6 +138,11 @@ describe('final quiz', () => {
   it('has no repeated ids or questions', () => {
     expect(repeated(finalQuestions.map((q) => q.id))).toEqual([]);
     expect(repeated(finalQuestions.map((q) => q.question))).toEqual([]);
+  });
+
+  // The quiz would never draw one, but the quick review would still ask it.
+  it('has no questions from a module the quiz leaves out', () => {
+    expect(finalQuestions.filter((q) => PER_MODULE[q.module] === 0).map((q) => q.id)).toEqual([]);
   });
 
   it.each(finalQuestions)('$id links to a lesson in its module, and has clean text', (q) => {
@@ -214,6 +224,9 @@ describe('searchLessons', () => {
     ['what is ai', 'what-is-ai'],
     ['claude code', 'what-are-coding-tools'],
     ['codex', 'what-are-coding-tools'],
+    ['cowork', 'inside-claude'],
+    ['dots', 'inside-chatgpt'],
+    ['notebooklm', 'inside-gemini'],
     ['tools', 'what-are-tools'],
     ['complaint', 'customer-replies'],
     ['resume', 'job-hunting'],

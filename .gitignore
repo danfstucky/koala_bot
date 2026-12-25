@@ -13,10 +13,17 @@ expo-env.d.ts
 .kotlin/
 *.orig.*
 *.jks
+*.keystore
 *.p8
 *.p12
 *.key
 *.mobileprovision
+
+# Build and store credentials
+credentials.json
+*service-account*.json
+# The name Google gives a downloaded Play Store key
+pc-api-*.json
 
 # Metro
 .metro-health-check*
