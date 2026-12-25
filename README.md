@@ -30,7 +30,7 @@ npm run check:content   # just the lesson checks: broken links, bad quiz answers
 | --- | --- |
 | `src/content` | All lessons, prompts and glossary words. Edit these to change what the app teaches. |
 | `src/app` | Screens (Expo Router). |
-| `src/components` | Shared UI, and the koala illustrations (`Koala.tsx`). |
+| `src/components` | Shared UI, the koalas (`Koala.tsx`) and the lesson pictures (`Art.tsx`). |
 | `src/state` | Settings and progress, saved on the device. |
 | `src/theme` | Colors, fonts and spacing. |
 | `docs/PROGRESS.md` | What's done and what's next. |

@@ -100,7 +100,7 @@ export function Button({
       style={({ pressed }) => [
         styles.button,
         primary
-          ? { backgroundColor: disabled ? colors.sunken : colors.primary }
+          ? { backgroundColor: disabled ? colors.line : colors.primary }
           : { borderWidth: 2, borderColor: colors.line, backgroundColor: colors.surface },
         pressed && styles.pressed,
         style,
@@ -126,6 +126,22 @@ export function IconButton({ name, label, onPress }: { name: IconName; label: st
   );
 }
 
+/**
+ * Browsers expect one Tab stop per radio group, with arrow keys to move and Space to choose.
+ * The radios must be the only children of the group.
+ */
+export const radioKeys = (i: number, count: number, tabStop: boolean, choose: (to: number) => void) => ({
+  tabIndex: tabStop ? (0 as const) : (-1 as const),
+  onKeyDown: (e: any) => {
+    const by = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, ' ': 0 }[e.key as string];
+    if (by === undefined) return;
+    e.preventDefault();
+    const to = (i + by + count) % count;
+    e.currentTarget.parentElement.children[to].focus();
+    choose(to);
+  },
+});
+
 /** A row of choices where one is selected. Wraps when the text is too big for one row. */
 export function Segments<T extends string>({
   options,
@@ -140,19 +156,6 @@ export function Segments<T extends string>({
 }) {
   const { colors } = useSettings();
 
-  // Browsers expect one Tab stop per group, with arrow keys to move and Space to choose.
-  const webKeys = (i: number, on: boolean) => ({
-    tabIndex: on ? (0 as const) : (-1 as const),
-    onKeyDown: (e: any) => {
-      const by = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, ' ': 0 }[e.key as string];
-      if (by === undefined) return;
-      e.preventDefault();
-      const to = (i + by + options.length) % options.length;
-      e.currentTarget.parentElement.children[to].focus();
-      onChange(options[to].value);
-    },
-  });
-
   return (
     <View accessibilityRole="radiogroup" accessibilityLabel={label} style={[styles.segments, { backgroundColor: colors.sunken }]}>
       {options.map((o, i) => {
@@ -163,7 +166,7 @@ export function Segments<T extends string>({
             accessibilityRole="radio"
             accessibilityState={{ checked: on }}
             aria-checked={on}
-            {...(Platform.OS === 'web' ? webKeys(i, on) : null)}
+            {...(Platform.OS === 'web' ? radioKeys(i, options.length, on, (to) => onChange(options[to].value)) : null)}
             onPress={() => {
               tap();
               onChange(o.value);
@@ -230,7 +233,7 @@ export function PromptBox({ prompt }: { prompt: string }) {
 export function ProgressBar({ value }: { value: number }) {
   const { colors } = useSettings();
   return (
-    <View style={[styles.track, { backgroundColor: colors.sunken }]}>
+    <View style={[styles.track, { backgroundColor: colors.line }]}>
       <View style={[styles.fill, { width: `${Math.round(Math.min(1, value) * 100)}%`, backgroundColor: colors.primary }]} />
     </View>
   );

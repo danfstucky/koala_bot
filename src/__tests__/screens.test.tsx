@@ -1,9 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import * as Clipboard from 'expo-clipboard';
 import { renderRouter } from 'expo-router/testing-library';
 
 import { announce } from '@/components/announce';
+import { ArtScene } from '@/components/Art';
+import { radioKeys } from '@/components/ui';
 import { allLessons, headingOf, nextLesson } from '@/content';
 import { prompts } from '@/content/prompts';
 import type { Step } from '@/content/types';
@@ -19,6 +21,7 @@ async function open(url: string, saved: object = {}) {
   await renderRouter('./src/app', { initialUrl: url });
 }
 const press = (name: string | RegExp) => fireEvent.press(screen.getByRole('button', { name }));
+const choose = (name: string) => fireEvent.press(screen.getByRole('radio', { name }));
 const onDisk = async () => JSON.parse((await AsyncStorage.getItem(KEY))!);
 
 beforeEach(async () => {
@@ -41,13 +44,59 @@ describe('lesson', () => {
   it('holds the reader at a quiz until they answer, and speaks the result', async () => {
     await open(url, { place: { [lesson.id]: quiz.question } });
     expect(await screen.findByRole('button', { name: 'Pick an answer' })).toBeDisabled();
-    await press(quiz.options[wrong]);
+    // Choosing doesn't commit: the reader can change their mind until they check.
+    await choose(quiz.options[quiz.answer]);
+    await choose(quiz.options[wrong]);
+    expect(screen.queryByText('Not quite.')).toBeNull();
+    expect(screen.getByRole('radio', { name: quiz.options[wrong] })).toBeChecked();
+    expect(screen.getByRole('radio', { name: quiz.options[quiz.answer] })).not.toBeChecked();
+    await press('Check answer');
     expect(screen.getByText('Not quite.')).toBeOnTheScreen();
     expect(announce).toHaveBeenLastCalledWith(expect.stringContaining(`Not quite. The answer is: ${quiz.options[quiz.answer]}.`));
     // The first answer stands.
-    await press(`${quiz.options[quiz.answer]}. Correct answer.`);
+    await choose(`${quiz.options[quiz.answer]}. Correct answer.`);
     expect(screen.getByText('Not quite.')).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: 'Pick an answer' })).toBeNull();
+  });
+
+  it('speaks a correct answer, and a double tap does not skip the explanation', async () => {
+    await open(url, { place: { [lesson.id]: quiz.question } });
+    await screen.findByRole('button', { name: 'Pick an answer' });
+    await choose(quiz.options[quiz.answer]);
+    await press('Check answer');
+    expect(announce).toHaveBeenLastCalledWith(expect.stringMatching(/^That’s right\. /));
+    // renderRouter uses fake timers, so the clock only moves when told to.
+    await act(() => jest.advanceTimersByTime(200));
+    await press(/^(Continue|Finish)$/);
+    expect(screen.getByText('That’s right.')).toBeOnTheScreen();
+    await act(() => jest.advanceTimersByTime(400));
+    await press(/^(Continue|Finish)$/);
+    expect(screen.queryByText('That’s right.')).toBeNull();
+  });
+
+  it('forgets an unchecked choice when the reader leaves the step', async () => {
+    await open(url, { place: { [lesson.id]: quiz.question } });
+    await screen.findByRole('button', { name: 'Pick an answer' });
+    await choose(quiz.options[wrong]);
+    await press('Back');
+    await press('Continue');
+    expect(screen.getByRole('button', { name: 'Pick an answer' })).toBeDisabled();
+  });
+
+  it('shows the picture only when it fits with the words', async () => {
+    const first = lesson.steps[0];
+    expect(first).toHaveProperty('art');
+    await open(url);
+    const words = await screen.findByRole('header', { name: headingOf(first) });
+    const layout = (height: number) => ({ nativeEvent: { layout: { x: 0, y: 0, width: 320, height } } });
+    const art = () => screen.queryByTestId('art', { includeHiddenElements: true });
+    // At 320 wide the picture is 168 tall, with a gap of 24. The screen's own padding takes 48.
+    await fireEvent(words, 'layout', layout(100));
+    expect(art()).toBeNull();
+    await fireEvent(screen.getByTestId('lesson-scroll'), 'layout', layout(100 + 168 + 24 + 48));
+    expect(art()).not.toBeNull();
+    await fireEvent(words, 'layout', layout(101));
+    expect(art()).toBeNull();
   });
 
   it('remembers a quiz answer when the lesson is reopened', async () => {
@@ -71,6 +120,30 @@ describe('lesson', () => {
     await open('/lesson/nope');
     await waitFor(() => expect(screen).toHavePathname('/'));
   });
+});
+
+describe('radio keys on the web', () => {
+  const pressKey = (key: string, from = 0) => {
+    const focus = [jest.fn(), jest.fn(), jest.fn()];
+    const choose = jest.fn();
+    const preventDefault = jest.fn();
+    radioKeys(from, 3, true, choose).onKeyDown({ key, preventDefault, currentTarget: { parentElement: { children: focus.map((f) => ({ focus: f })) } } });
+    return { focused: focus.findIndex((f) => f.mock.calls.length > 0), chosen: choose.mock.calls.flat(), stopped: preventDefault.mock.calls.length > 0 };
+  };
+  it.each([
+    [' ', 1, 1],
+    ['ArrowDown', 0, 1],
+    ['ArrowDown', 2, 0],
+    ['ArrowUp', 0, 2],
+  ])('%j from %i goes to %i', (key, from, to) => expect(pressKey(key, from)).toEqual({ focused: to, chosen: [to], stopped: true }));
+  it('leaves other keys alone', () => expect(pressKey('Tab')).toEqual({ focused: -1, chosen: [], stopped: false }));
+});
+
+const pictures = allLessons.flatMap((l) => l.lesson.steps.flatMap((s) => (s.kind === 'read' && s.art ? [s.art] : [])));
+it.each(pictures)('draws the %s picture, hidden from screen readers', async (name) => {
+  await render(<ArtScene name={name} back="#FFFFFF" />);
+  expect(screen.queryByTestId('art')).toBeNull();
+  expect(screen.getByTestId('art', { includeHiddenElements: true })).toBeOnTheScreen();
 });
 
 describe('copying a prompt', () => {

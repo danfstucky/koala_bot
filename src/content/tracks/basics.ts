@@ -16,7 +16,7 @@ export const basics: Track = {
         {
           kind: 'read',
           title: 'You already use AI',
-          pose: 'wave',
+          art: 'spamFilter',
           body: [
             'When your email hides spam, or your phone groups photos of the same person, that’s AI at work.',
             '**AI (artificial intelligence)** is software that learns patterns from examples, instead of following rules someone typed in one by one.',
@@ -25,6 +25,7 @@ export const basics: Track = {
         {
           kind: 'read',
           title: 'What changed recently',
+          art: 'creations',
           body: [
             'Older AI mostly sorted things: spam or not spam. Newer AI can **make** things: a letter, a recipe, a summary, a picture.',
             'This is called **generative AI**. You ask in everyday words and it answers in everyday words. That’s why so many people can use it now.',
@@ -63,6 +64,7 @@ export const basics: Track = {
         {
           kind: 'read',
           title: 'Finish this sentence',
+          art: 'nextWord',
           body: [
             '“Peanut butter and ___.”',
             'You probably thought “jelly”. You didn’t look it up. You have heard it so often that the next word felt obvious.',
@@ -71,7 +73,7 @@ export const basics: Track = {
         {
           kind: 'read',
           title: 'AI does this at a huge scale',
-          pose: 'think',
+          art: 'wordByWord',
           body: [
             'An AI assistant has learned from an enormous amount of text. When you ask something, it builds an answer a small piece at a time, choosing what is likely to come next.',
             'The engine that does this is called a **large language model**, or **LLM**.',
@@ -137,7 +139,7 @@ export const basics: Track = {
         {
           kind: 'read',
           title: 'A helpful picture',
-          pose: 'laptop',
+          art: 'newHelper',
           body: [
             'Think of a bright, fast, very willing helper on their first day.',
             'They have read a lot. They know nothing about **you**. They’ll do their best even with a vague request, and they may guess instead of saying “I’m not sure”.',
@@ -194,7 +196,6 @@ export const basics: Track = {
         {
           kind: 'read',
           title: 'Two things before you sign up',
-          pose: 'shield',
           body: [
             '**Check the age rules.** Claude is for people aged 18 and over. ChatGPT and Gemini allow teenagers, with extra rules that can depend on your country and account.',
             '**Get the real app.** Search results and app stores contain copycats. Check the maker’s name: Anthropic, OpenAI or Google. Or type the address yourself: claude.ai, chatgpt.com or gemini.google.com.',
@@ -232,7 +233,7 @@ export const basics: Track = {
         {
           kind: 'read',
           title: 'Write like you talk',
-          pose: 'chat',
+          art: 'casualText',
           body: [
             'You can type the way you’d text a friend. Spelling mistakes are fine.',
             'You can’t break it. If you don’t like an answer, ask again.',

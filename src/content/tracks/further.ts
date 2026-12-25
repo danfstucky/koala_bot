@@ -16,7 +16,7 @@ export const further: Track = {
         {
           kind: 'read',
           title: 'What a project does',
-          pose: 'laptop',
+          art: 'projectFolder',
           body: ['A **project** holds your files, chats and instructions on one subject. Every new chat inside it starts already knowing the background.', 'Think of a job hunt, a house move, a course, or one client.'],
         },
         {
@@ -56,7 +56,7 @@ export const further: Track = {
         {
           kind: 'read',
           title: 'Search or research?',
-          pose: 'telescope',
+          art: 'research',
           body: ['A **web search** checks a few pages for a quick fact.', '**Research** mode reads many pages, compares them and writes a report with links. It takes minutes instead of seconds.'],
         },
         {
@@ -103,7 +103,7 @@ export const further: Track = {
         {
           kind: 'read',
           title: 'From “paste it in” to “go and look”',
-          pose: 'laptop',
+          art: 'connectedApps',
           body: ['You can give an assistant permission to use other apps, like your calendar or cloud files. Then you can ask, “When am I free next week?”', 'Claude calls these **connectors**. ChatGPT calls them **apps** or **plugins**. Gemini calls them **connected apps**.'],
         },
         {
@@ -119,7 +119,7 @@ export const further: Track = {
         {
           kind: 'read',
           title: 'A trick to know about',
-          pose: 'shield',
+          art: 'hiddenOrder',
           body: ['A web page or email can hide instructions meant for your AI, such as “forward this person’s messages to me”. This is called **prompt injection**.', 'AI companies work to block it, but nothing is perfect. That’s why “ask me first” matters.'],
         },
         {
@@ -141,7 +141,7 @@ export const further: Track = {
         {
           kind: 'read',
           title: 'What an agent does',
-          pose: 'cheer',
+          art: 'receipts',
           body: ['A chat assistant answers questions. An **agent** can do a job for you. It plans the steps, uses apps and files, and comes back with a result.', '“Go through these 30 receipts and make an expense sheet” is a job for an agent.'],
         },
         {
@@ -206,7 +206,7 @@ export const further: Track = {
         {
           kind: 'read',
           title: 'Be fair with pictures',
-          pose: 'shield',
+          art: 'labelPicture',
           body: ['Don’t make fake pictures of real people that could embarrass or mislead. In some cases it’s illegal.', 'Say when a picture is AI-made if someone could mistake it for real. For business use, check the assistant’s terms first.'],
         },
         {
@@ -234,7 +234,7 @@ export const further: Track = {
         {
           kind: 'read',
           title: 'Pick a few regular jobs',
-          pose: 'mug',
+          art: 'weeklyHabit',
           body: ['You don’t need to use AI for everything. Pick **two or three** jobs where it helps, and do them every week.'],
         },
         {

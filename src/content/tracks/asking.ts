@@ -16,7 +16,7 @@ export const asking: Track = {
         {
           kind: 'read',
           title: 'What is a prompt?',
-          pose: 'chat',
+          art: 'promptBox',
           body: [
             'A **prompt** is just what you type to the AI. A question, a request, a pasted email: all prompts.',
             'Vague prompts get bland answers. You can fix that with four small additions.',
@@ -73,6 +73,7 @@ export const asking: Track = {
         {
           kind: 'read',
           title: 'An example is clearer than a description',
+          art: 'matchThis',
           body: [
             '“Make it warm but professional” means something different to everyone.',
             'Paste in something you already like and say “match this”. The AI will copy the length and tone.',
@@ -120,6 +121,7 @@ export const asking: Track = {
         {
           kind: 'read',
           title: 'The first answer is a draft',
+          art: 'draft',
           body: ['People who get the most from AI rarely stop at the first reply. They steer it, the way you’d with a hairdresser: “a bit shorter at the back”.'],
         },
         {
@@ -136,7 +138,7 @@ export const asking: Track = {
         {
           kind: 'read',
           title: 'Let it ask you questions',
-          pose: 'think',
+          art: 'asksBack',
           body: [
             'Not sure what details matter? Turn it around.',
             'End your request with: **“Before you start, ask me any questions you need.”** It’ll interview you, and the result is usually much better.',
@@ -145,6 +147,7 @@ export const asking: Track = {
         {
           kind: 'read',
           title: 'When to start fresh',
+          art: 'freshPage',
           body: [
             'Start a new chat when you change subject. Old topics can leak into new answers.',
             'Also start fresh if it keeps repeating the same mistake. A clean page with a clearer request is faster than arguing.',
@@ -205,7 +208,7 @@ export const asking: Track = {
         {
           kind: 'read',
           title: 'Talking is often easier',
-          pose: 'mug',
+          art: 'voice',
           body: [
             'If typing is slow or uncomfortable, speak. Ramble if you like. The AI is good at finding the point.',
             'Try it on a walk: “I’m going to talk through a problem. When I’m done, give me a short summary and one next step.”',

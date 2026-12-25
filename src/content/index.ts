@@ -27,6 +27,9 @@ export const resumeIndex = (lesson: Lesson, heading: string | undefined) =>
 /** Removes the bold marks, for text that is spoken. */
 export const plain = (text: string) => text.replaceAll('**', '');
 
+/** The result of a quiz, shown and spoken. */
+export const verdict = (right: boolean) => (right ? 'That’s right.' : 'Not quite.');
+
 /** The first unfinished lesson after `afterId`, wrapping round to the start. */
 export function nextLesson(done: Record<string, unknown>, afterId?: string) {
   const start = afterId ? allLessons.findIndex((l) => l.lesson.id === afterId) + 1 : 0;

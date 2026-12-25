@@ -16,7 +16,7 @@ export const safety: Track = {
         {
           kind: 'read',
           title: 'Confident and wrong',
-          pose: 'think',
+          art: 'ghostBook',
           body: [
             'Sometimes an AI invents a fact, a quote or even a whole book, and says it with total confidence. This is called a **hallucination**.',
             'It doesn’t know it’s wrong. It puts together an answer that sounds likely, and sometimes the likely answer isn’t the true one.',
@@ -67,7 +67,7 @@ export const safety: Track = {
         {
           kind: 'read',
           title: 'The postcard rule',
-          pose: 'shield',
+          art: 'postcard',
           body: [
             'Before you paste something, imagine writing it on a postcard. If you wouldn’t want a stranger to read it, leave it out.',
             'What you type goes to a company’s computers. It may be stored, and in some cases people may review it.',
@@ -109,6 +109,7 @@ export const safety: Track = {
         {
           kind: 'read',
           title: 'Setting one: training',
+          art: 'trainingOff',
           body: [
             'Companies may use personal chats to improve future AI. This is often called **training**.',
             'You can turn it off. The assistant works just as well for you. Work and school accounts usually have different, stricter rules, so ask your administrator.',
@@ -127,7 +128,7 @@ export const safety: Track = {
         {
           kind: 'read',
           title: 'Setting two: off-the-record chats',
-          pose: 'shield',
+          art: 'temporaryChat',
           body: [
             'For a one-off private topic, use a chat that stays out of your history. Claude calls it **Incognito**. ChatGPT and Gemini call it **Temporary chat**.',
             'These aren’t used for training. They’re still kept for a short while for safety reasons, so the postcard rule still applies.',
@@ -161,6 +162,7 @@ export const safety: Track = {
         {
           kind: 'read',
           title: 'Scams are harder to spot now',
+          art: 'clonedVoice',
           body: [
             'We used to spot scams by their bad spelling. AI writes perfectly.',
             'It can also copy a voice from a short clip, or put someone’s face in a video. These fakes are called **deepfakes**.',
@@ -180,7 +182,7 @@ export const safety: Track = {
         {
           kind: 'read',
           title: 'Hang up and call back',
-          pose: 'shield',
+          art: 'callBack',
           body: [
             'If a loved one calls in trouble asking for money, hang up. Call them on the number you already have.',
             'Agree on a **family code word** today. A copied voice won’t know it.',
@@ -214,6 +216,7 @@ export const safety: Track = {
         {
           kind: 'read',
           title: 'A great way to prepare',
+          art: 'prepare',
           body: [
             'AI is excellent at helping you **understand** and **get ready**. It shouldn’t be the one who **decides**.',
             'It can’t examine you, doesn’t know your full story, and isn’t responsible if it’s wrong.',
@@ -231,7 +234,6 @@ export const safety: Track = {
         {
           kind: 'read',
           title: 'When to get help right away',
-          pose: 'shield',
           body: [
             'For chest pain, trouble breathing, or thoughts of harming yourself, contact your local emergency number or a crisis line right away.',
             'Don’t start, stop or change medicine because of something an AI said.',

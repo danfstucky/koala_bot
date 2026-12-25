@@ -16,7 +16,7 @@ export const work: Track = {
         {
           kind: 'read',
           title: 'Check your workplace’s rules',
-          pose: 'shield',
+          art: 'workRules',
           body: ['Many workplaces have rules about AI. Some provide an approved version, often with stronger privacy protections than a personal account.', 'Using a personal account for company files can break the rules even if you mean well.'],
         },
         {
@@ -31,6 +31,7 @@ export const work: Track = {
         {
           kind: 'read',
           title: 'You’re responsible for what you send',
+          art: 'signature',
           body: ['If AI drafts a report and you send it, it’s your report. Read every line as if a new coworker wrote it.', 'A good rule: **never send something you couldn’t explain.**'],
         },
         {
@@ -97,7 +98,7 @@ export const work: Track = {
         {
           kind: 'read',
           title: 'Before you press send',
-          pose: 'think',
+          art: 'beforeSend',
           body: ['Check four things: **names, numbers, dates and promises.** Mistakes there cause the most trouble.', 'Then read it aloud once. If you’d never say it, change it.'],
         },
         {
@@ -119,7 +120,7 @@ export const work: Track = {
         {
           kind: 'read',
           title: 'You no longer need to memorize formulas',
-          pose: 'laptop',
+          art: 'formula',
           body: ['A **formula** is an instruction in a cell, like =SUM(B2:B10), which adds up those cells.', 'Now you can describe the result you want and AI writes the instruction. This works for Excel and Google Sheets.'],
         },
         {
@@ -174,7 +175,7 @@ export const work: Track = {
         {
           kind: 'read',
           title: 'Hand over the whole sheet',
-          pose: 'laptop',
+          art: 'sheetCopy',
           body: ['All three assistants can read a spreadsheet you upload. You can also work with AI **inside** the spreadsheet using an add-in, a small extra you install.', '**Always make a copy of your file first.**'],
         },
         {
@@ -240,7 +241,7 @@ export const work: Track = {
         {
           kind: 'read',
           title: 'During',
-          pose: 'chat',
+          art: 'askToRecord',
           body: ['Some video meeting apps can write a transcript, which is a word-for-word record.', '**Ask everyone before you record.** In many places the law requires it, and it’s good manners everywhere.'],
         },
         {
@@ -253,6 +254,7 @@ export const work: Track = {
         {
           kind: 'read',
           title: 'Why “don’t guess” matters',
+          art: 'notStated',
           body: ['Without it, AI may helpfully give a task to someone who never agreed to it.', '“Not stated” shows you exactly what to follow up on.'],
         },
         {
@@ -292,7 +294,6 @@ export const work: Track = {
         {
           kind: 'read',
           title: 'Sounding human',
-          pose: 'think',
           body: ['AI drafts can be smooth and empty. Cut any sentence that would be true of every company on earth.', 'Then add what only you know: a real example, a real number, what happened last time.'],
         },
         {
@@ -320,6 +321,7 @@ export const work: Track = {
         {
           kind: 'read',
           title: 'Decide your main message first',
+          art: 'mainMessage',
           body: ['Finish this sentence before you open anything: “After this talk, I want people to ___.”', 'Give the AI that sentence. Every slide should help it come true.'],
         },
         {

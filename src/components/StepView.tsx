@@ -1,10 +1,12 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 
-import { announce } from '@/components/announce';
+import { ArtScene, artHeight } from '@/components/Art';
 import { Icon } from '@/components/Icon';
 import { Koala } from '@/components/Koala';
-import { PromptBox, Rich, tap, ToolPicker, Txt } from '@/components/ui';
-import { plain } from '@/content';
+import { PromptBox, radioKeys, Rich, tap, ToolPicker, Txt } from '@/components/ui';
+import { verdict } from '@/content';
 import { FACTS_CHECKED, type Pose, type Step } from '@/content/types';
 import { useSettings } from '@/state/store';
 import { radius, space } from '@/theme';
@@ -20,37 +22,69 @@ export function PoseScene({ pose, back, size = 190 }: { pose: Pose; back: string
 type Props = {
   step: Step;
   back: string;
-  /** The chosen quiz option, if any. */
+  /** The room for a step on this screen, once it has been measured. */
+  room: number | undefined;
+  /** The quiz option the reader has selected, if any. */
   picked: number | undefined;
+  /** Whether that option has been checked, so the result shows. */
+  answered: boolean;
   onPick: (option: number) => void;
 };
 
-export function StepView({ step, back, picked, onPick }: Props) {
+const ART_GAP = space.l;
+
+/** A picture above the words, left out if it would push the words off the screen. */
+function ReadStep({ step, back, room }: { step: Extract<Step, { kind: 'read' }>; back: string; room: number | undefined }) {
+  const [words, setWords] = useState<{ width: number; height: number }>();
+  const fits = room !== undefined && words !== undefined && words.height + ART_GAP + artHeight(words.width) <= room;
+  return (
+    <View>
+      {step.art && fits ? (
+        <View style={styles.art}>
+          <ArtScene name={step.art} back={back} />
+        </View>
+      ) : null}
+      <View style={styles.stack} onLayout={(e) => setWords(e.nativeEvent.layout)}>
+        <Txt size="title">{step.title}</Txt>
+        {step.body.map((p) => (
+          <Rich key={p}>{p}</Rich>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+/** Marks an item in a list that is only for reading. Quiz answers use a circle instead. */
+function LeafMark() {
+  const { colors } = useSettings();
+  return (
+    <Svg width={18} height={18} viewBox="0 0 18 18" style={styles.leaf} accessible={false}>
+      <Path d="M2 16C1 6 7 1 17 1C17 11 12 17 2 16Z" fill={colors.leaf} />
+      <Path d="M2 16L11 7" stroke={colors.bg} strokeWidth={1.6} strokeLinecap="round" />
+    </Svg>
+  );
+}
+
+export function StepView({ step, back, room, picked, answered, onPick }: Props) {
   const { colors, tool, update } = useSettings();
-  const card = { backgroundColor: colors.surface };
 
   switch (step.kind) {
     case 'read':
-      return (
-        <View style={styles.stack}>
-          {step.pose ? <PoseScene pose={step.pose} back={back} /> : null}
-          <Txt size="title">{step.title}</Txt>
-          {step.body.map((p) => (
-            <Rich key={p}>{p}</Rich>
-          ))}
-        </View>
-      );
+      return <ReadStep step={step} back={back} room={room} />;
 
     case 'list':
       return (
         <View style={styles.stack}>
           <Txt size="title">{step.title}</Txt>
           {step.intro ? <Rich>{step.intro}</Rich> : null}
-          <View style={[styles.card, card]}>
-            {step.items.map((item, i) => (
-              <View key={item.head} style={[styles.item, i > 0 && { borderTopWidth: 1, borderTopColor: colors.line }]}>
-                <Txt bold>{item.head}</Txt>
-                <Rich color="inkSoft">{item.text}</Rich>
+          <View style={styles.list}>
+            {step.items.map((item) => (
+              <View key={item.head} style={styles.item}>
+                <LeafMark />
+                <View style={styles.flex}>
+                  <Txt bold>{item.head}</Txt>
+                  <Rich color="inkSoft">{item.text}</Rich>
+                </View>
               </View>
             ))}
           </View>
@@ -107,7 +141,7 @@ export function StepView({ step, back, picked, onPick }: Props) {
           <Txt size="title">{step.title}</Txt>
           {step.intro ? <Rich>{step.intro}</Rich> : null}
           <ToolPicker value={tool} onChange={(t) => update({ tool: t })} />
-          <View style={[styles.card, card, styles.steps]}>
+          <View style={styles.list}>
             {step.tools[tool].map((line, i) => (
               <View key={line} style={styles.stepRow}>
                 <View style={[styles.number, { backgroundColor: colors.sunken }]}>
@@ -136,49 +170,65 @@ export function StepView({ step, back, picked, onPick }: Props) {
       );
 
     case 'quiz': {
-      const answered = picked !== undefined;
       const right = picked === step.answer;
       return (
         <View style={styles.stack}>
-          <Txt size="small" bold color="inkSoft">
-            Quick check
-          </Txt>
+          <View style={[styles.tag, { backgroundColor: colors.primary }]}>
+            <Txt size="small" bold color="onPrimary">
+              Your turn
+            </Txt>
+          </View>
           <Txt size="title">{step.question}</Txt>
-          <View style={styles.options}>
+          <Txt color="inkSoft">{answered ? 'Here’s the answer.' : 'Choose one answer.'}</Txt>
+          <View style={styles.options} accessibilityRole="radiogroup" accessibilityLabel="Answers">
             {step.options.map((option, i) => {
+              const chosen = i === picked;
               const isAnswer = answered && i === step.answer;
-              const isMiss = answered && i === picked && !right;
+              const isMiss = answered && chosen && !right;
+              const choose = (to: number) => {
+                if (answered) return;
+                tap();
+                onPick(to);
+              };
               return (
                 <Pressable
                   key={option}
-                  accessibilityRole="button"
+                  accessibilityRole="radio"
                   accessibilityLabel={isAnswer ? `${option}. Correct answer.` : isMiss ? `${option}. Your answer.` : option}
-                  // Not `disabled`: browsers drop keyboard focus from a button that becomes disabled.
-                  accessibilityState={{ disabled: answered }}
-                  onPress={() => {
-                    if (answered) return;
-                    tap();
-                    onPick(i);
-                    const verdict = i === step.answer ? 'That’s right.' : `Not quite. The answer is: ${step.options[step.answer]}.`;
-                    announce(`${verdict} ${plain(step.why)}`);
-                  }}
+                  // Not `disabled`: browsers drop keyboard focus from a control that becomes disabled.
+                  accessibilityState={{ checked: chosen, disabled: answered }}
+                  aria-checked={chosen}
+                  onPress={() => choose(i)}
+                  // On the web, Pressable replaces `aria-disabled` with its own `disabled`, so this uses the older name.
+                  {...(Platform.OS === 'web' ? { ...radioKeys(i, step.options.length, i === (picked ?? 0), choose), accessibilityDisabled: answered } : null)}
                   style={({ pressed }) => [
                     styles.option,
-                    { backgroundColor: colors.surface, borderColor: colors.line },
+                    { backgroundColor: colors.surface, borderColor: colors.primary },
+                    chosen && !answered && { backgroundColor: colors.sunken },
+                    answered && [styles.settled, { borderColor: colors.line }],
                     isAnswer && { backgroundColor: colors.goodSoft, borderColor: colors.good },
                     isMiss && { backgroundColor: colors.blossomSoft, borderColor: colors.blossom },
-                    pressed && !answered && { borderColor: colors.primary },
+                    pressed && !answered && styles.pressed,
                   ]}>
+                  <View style={styles.mark}>
+                    {isAnswer ? (
+                      <Icon name="check" color={colors.good} />
+                    ) : isMiss ? (
+                      <Icon name="close" color={colors.blossom} />
+                    ) : answered ? null : (
+                      <View style={[styles.circle, { borderColor: colors.primary }]}>
+                        {chosen ? <View style={[styles.dot, { backgroundColor: colors.primary }]} /> : null}
+                      </View>
+                    )}
+                  </View>
                   <Txt style={styles.flex}>{option}</Txt>
-                  {isAnswer ? <Icon name="check" color={colors.good} /> : null}
-                  {isMiss ? <Icon name="close" color={colors.blossom} /> : null}
                 </Pressable>
               );
             })}
           </View>
           {answered ? (
             <View style={styles.feedback}>
-              <Txt size="heading">{right ? 'That’s right.' : 'Not quite.'}</Txt>
+              <Txt size="heading">{verdict(right)}</Txt>
               <Rich>{step.why}</Rich>
             </View>
           ) : null}
@@ -193,8 +243,10 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   right: { textAlign: 'right' },
   scene: { borderRadius: radius.l, alignItems: 'center', paddingTop: space.l, paddingBottom: space.s, marginBottom: space.s, overflow: 'hidden' },
-  card: { borderRadius: radius.m, paddingHorizontal: space.m + 2 },
-  item: { paddingVertical: space.m, gap: 2 },
+  art: { marginBottom: ART_GAP },
+  leaf: { marginTop: 5 },
+  list: { gap: space.m + 4, paddingTop: space.xs },
+  item: { flexDirection: 'row', gap: space.m - 4, alignItems: 'flex-start' },
   chat: { gap: space.m },
   you: { alignSelf: 'flex-end', maxWidth: '88%', gap: 4 },
   ai: { alignSelf: 'flex-start', maxWidth: '88%', gap: 4 },
@@ -202,10 +254,17 @@ const styles = StyleSheet.create({
   youBubble: { borderBottomRightRadius: 6 },
   aiBubble: { borderBottomLeftRadius: 6 },
   sample: { borderRadius: radius.m, padding: space.m + 2, gap: 6 },
-  steps: { paddingVertical: space.m + 2, gap: space.m },
   stepRow: { flexDirection: 'row', gap: space.m - 2, alignItems: 'flex-start' },
   number: { minWidth: 32, minHeight: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
-  options: { gap: space.m - 4 },
-  option: { minHeight: 64, borderRadius: radius.m, borderWidth: 2, padding: space.m, flexDirection: 'row', alignItems: 'center', gap: space.s },
+  tag: { alignSelf: 'flex-start', borderRadius: radius.pill, paddingHorizontal: space.m, paddingVertical: space.xs },
+  options: { gap: space.m - 2 },
+  // The thick bottom edge makes an answer look like something to press.
+  option: { minHeight: 68, borderRadius: radius.m, borderWidth: 2, borderBottomWidth: 6, padding: space.m, flexDirection: 'row', alignItems: 'center', gap: space.m - 4 },
+  // The margin and the smaller minimum height keep the total the same, so nothing below moves.
+  pressed: { borderBottomWidth: 2, marginTop: 4, minHeight: 64 },
+  settled: { borderBottomWidth: 2, marginTop: 4, minHeight: 64 },
+  mark: { width: 26, height: 26, alignItems: 'center', justifyContent: 'center' },
+  circle: { width: 26, height: 26, borderRadius: 13, borderWidth: 2.5, alignItems: 'center', justifyContent: 'center' },
+  dot: { width: 13, height: 13, borderRadius: 6.5 },
   feedback: { gap: space.s },
 });

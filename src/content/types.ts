@@ -3,7 +3,59 @@ export type ToolId = 'claude' | 'chatgpt' | 'gemini';
 export type TrackId = 'basics' | 'asking' | 'safety' | 'everyday' | 'work' | 'skills' | 'further';
 
 /** Koala poses drawn in components/Koala.tsx */
-export type Pose = 'wave' | 'chat' | 'shield' | 'mug' | 'laptop' | 'recipe' | 'telescope' | 'cheer' | 'think';
+export type Pose = 'wave' | 'chat' | 'shield' | 'mug' | 'laptop' | 'recipe' | 'telescope' | 'cheer';
+
+/** Pictures drawn in components/Art.tsx. A step shows its picture only when the words still fit on one screen with it. */
+export type ArtName =
+  | 'spamFilter'
+  | 'creations'
+  | 'nextWord'
+  | 'wordByWord'
+  | 'newHelper'
+  | 'casualText'
+  | 'promptBox'
+  | 'matchThis'
+  | 'draft'
+  | 'asksBack'
+  | 'freshPage'
+  | 'voice'
+  | 'ghostBook'
+  | 'postcard'
+  | 'trainingOff'
+  | 'temporaryChat'
+  | 'clonedVoice'
+  | 'callBack'
+  | 'prepare'
+  | 'fridge'
+  | 'weekMenu'
+  | 'mapCheck'
+  | 'plainEnglish'
+  | 'quoteLine'
+  | 'blankMessage'
+  | 'tutor'
+  | 'nextStep'
+  | 'workRules'
+  | 'signature'
+  | 'beforeSend'
+  | 'formula'
+  | 'sheetCopy'
+  | 'askToRecord'
+  | 'notStated'
+  | 'mainMessage'
+  | 'everyFriday'
+  | 'recipeCard'
+  | 'pickCard'
+  | 'cafeReview'
+  | 'textFile'
+  | 'editCard'
+  | 'checkCard'
+  | 'projectFolder'
+  | 'research'
+  | 'connectedApps'
+  | 'hiddenOrder'
+  | 'receipts'
+  | 'labelPicture'
+  | 'weeklyHabit';
 
 /**
  * Paragraphs, intros, notes, list text, steps and explanations (`why`) may use **double stars** for bold.
@@ -11,7 +63,7 @@ export type Pose = 'wave' | 'chat' | 'shield' | 'mug' | 'laptop' | 'recipe' | 't
  * Headings (`title` or `question`) must be unique within a lesson: they mark the reader's place.
  */
 export type Step =
-  | { kind: 'read'; title: string; body: string[]; pose?: Pose }
+  | { kind: 'read'; title: string; body: string[]; art?: ArtName }
   | { kind: 'list'; title: string; intro?: string; items: { head: string; text: string }[] }
   | { kind: 'chat'; title: string; intro?: string; turns: { who: 'you' | 'ai'; text: string }[]; note?: string }
   | { kind: 'compare'; title: string; weak: string; better: string; why: string }

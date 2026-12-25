@@ -9,7 +9,9 @@ Read this first when picking the work back up. Tick items only when the file is 
 - Lessons are data (`src/content`), so text can change without touching UI.
 - Text uses the phone's own font. No decorative fonts: they made the app look AI-made.
 - Copy should sound like a person wrote it: no em dashes, no "X, not Y" or "No X, no Y" slogans, no clipped one-liners, and use contractions.
-- Illustrations are SVG code (`src/components/Koala.tsx`), so they scale and need no image files.
+- Illustrations are SVG code (`src/components/Koala.tsx` and `Art.tsx`), so they scale and need no image files.
+- Koalas are for the home, track, welcome and end-of-lesson screens. Teaching steps use a picture of the idea itself (`art` on a `read` step), only where one helps. It is left out when the words need the room.
+- Lists for reading are flat with leaf marks. Only quiz answers look pressable: a tinted screen, a "Your turn" tag, raised boxes with circles, then "Check answer".
 
 - Saved place and quiz answers are keyed by the step's heading, so steps can be added or moved. Rewording a heading only sends a reader part-way through that lesson back to its start.
 - If saved progress can't be read, the app never writes over it. Unreadable data is copied to `koala-bot.v1.unreadable` first.

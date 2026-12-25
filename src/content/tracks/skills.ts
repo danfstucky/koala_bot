@@ -16,13 +16,13 @@ export const skills: Track = {
         {
           kind: 'read',
           title: 'Tired of repeating yourself?',
-          pose: 'think',
+          art: 'everyFriday',
           body: ['Say you write a weekly update. Every Friday you explain it again: keep it short, lead with wins, no jargon, end with next steps.', 'A **Skill** saves those instructions so the AI already knows them.'],
         },
         {
           kind: 'read',
           title: 'Think of a recipe card',
-          pose: 'recipe',
+          art: 'recipeCard',
           body: ['A good cook can make many things. Hand them Grandma’s recipe card and they make **her** lasagna, the same way every time.', 'The AI is the cook. The Skill is the card.'],
         },
         {
@@ -38,6 +38,7 @@ export const skills: Track = {
         {
           kind: 'read',
           title: 'It knows when to use it',
+          art: 'pickCard',
           body: ['The AI reads the “when to use it” line and can **pick the right Skill by itself**. Ask for your Friday update and it reaches for that card.', 'Claude, ChatGPT and Gemini all have Skills, although who can use them differs. More on that soon.'],
         },
         {
@@ -109,7 +110,7 @@ export const skills: Track = {
         {
           kind: 'read',
           title: 'Start small',
-          pose: 'recipe',
+          art: 'cafeReview',
           body: ['The best first Skill does **one** job you know well. You’ll be able to tell right away if it did it properly.', 'We will build one that replies to customer reviews for a small café.'],
         },
         {
@@ -195,7 +196,7 @@ export const skills: Track = {
         {
           kind: 'read',
           title: 'What is a SKILL.md file?',
-          pose: 'laptop',
+          art: 'textFile',
           body: ['You may see this name. It’s simply the recipe card saved as a plain text file. It has the name and description at the top, and the steps below.', 'You never have to touch it. It’s useful to know that Claude, ChatGPT and Gemini all use this kind of file, so a simple Skill can often move between them.'],
         },
         {
@@ -226,7 +227,7 @@ export const skills: Track = {
         {
           kind: 'read',
           title: 'Change the Skill itself',
-          pose: 'recipe',
+          art: 'editCard',
           body: ['If the reply is too formal, you could fix that one reply. Then you’ll fix it again tomorrow.', 'Instead say: **“Update the Skill so replies are more casual. Here’s an example I like.”** Now it’s fixed for good.'],
         },
         {
@@ -283,7 +284,7 @@ export const skills: Track = {
         {
           kind: 'read',
           title: 'Be careful with other people’s Skills',
-          pose: 'shield',
+          art: 'checkCard',
           body: [
             'You can add Skills made by others. Some include small programs, and a bad one could try to misuse your files or information.',
             'Use Skills from the AI company itself, your workplace, or someone you trust. If you’re unsure, don’t turn it on.',

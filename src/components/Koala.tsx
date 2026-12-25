@@ -1,18 +1,13 @@
 import type { ReactNode } from 'react';
 import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
 
+import { GOLD, GREEN, INK, LEAF, PAPER, RED } from '@/components/artColors';
 import type { Pose } from '@/content/types';
 
 const FUR = '#8FA0AA';
 const SHADE = '#73858F';
 const PALE = '#EDF2F3';
-const DARK = '#27343A';
 const PINK = '#E8A0A9';
-const LEAF = '#4F9279';
-const LEAF_DARK = '#2F6B57';
-const BLOSSOM = '#DC4A64';
-const PAPER = '#FFFDF8';
-const GOLD = '#F1B533';
 
 /** Head centered on 100,82. */
 export function KoalaHead() {
@@ -26,13 +21,13 @@ export function KoalaHead() {
       <Path d="M100 102C116 102 124 108 122 115C116 121 108 124 100 124C92 124 84 121 78 115C76 108 84 102 100 102Z" fill={PALE} />
       <Ellipse cx={70} cy={98} rx={8} ry={5.5} fill={PINK} opacity={0.75} />
       <Ellipse cx={130} cy={98} rx={8} ry={5.5} fill={PINK} opacity={0.75} />
-      <Circle cx={76} cy={81} r={5.5} fill={DARK} />
-      <Circle cx={124} cy={81} r={5.5} fill={DARK} />
+      <Circle cx={76} cy={81} r={5.5} fill={INK} />
+      <Circle cx={124} cy={81} r={5.5} fill={INK} />
       <Circle cx={78} cy={79} r={1.8} fill="#FFFFFF" />
       <Circle cx={126} cy={79} r={1.8} fill="#FFFFFF" />
-      <Path d="M100 72C109 72 113 80 113 91C113 101 108 106 100 106C92 106 87 101 87 91C87 80 91 72 100 72Z" fill={DARK} />
+      <Path d="M100 72C109 72 113 80 113 91C113 101 108 106 100 106C92 106 87 101 87 91C87 80 91 72 100 72Z" fill={INK} />
       <Ellipse cx={96} cy={81} rx={3.5} ry={5} fill="#5B6C74" />
-      <Path d="M91 112Q100 119 109 112" stroke={DARK} strokeWidth={3} strokeLinecap="round" fill="none" />
+      <Path d="M91 112Q100 119 109 112" stroke={INK} strokeWidth={3} strokeLinecap="round" fill="none" />
     </G>
   );
 }
@@ -44,7 +39,7 @@ function Arm({ d }: { d: string }) {
 function Leaf({ x, y, turn, size = 1, dark = false }: { x: number; y: number; turn: number; size?: number; dark?: boolean }) {
   return (
     <G transform={`translate(${x} ${y}) rotate(${turn}) scale(${size})`}>
-      <Path d="M0 0C10 -9 28 -9 42 2C28 9 10 9 0 0Z" fill={dark ? LEAF_DARK : LEAF} />
+      <Path d="M0 0C10 -9 28 -9 42 2C28 9 10 9 0 0Z" fill={dark ? GREEN : LEAF} />
       <Path d="M3 0Q20 -1 36 2" stroke={PALE} strokeOpacity={0.5} strokeWidth={1.5} fill="none" />
     </G>
   );
@@ -63,9 +58,9 @@ const POSES: Record<Pose, ReactNode> = {
       <Arm d="M64 142Q54 160 74 166" />
       <Arm d="M136 142Q158 144 164 128" />
       <Path d="M152 4H190Q198 4 198 12V32Q198 40 190 40H172L160 50V40H152Q144 40 144 32V12Q144 4 152 4Z" fill={PAPER} />
-      <Circle cx={158} cy={22} r={3.6} fill={BLOSSOM} />
-      <Circle cx={171} cy={22} r={3.6} fill={BLOSSOM} />
-      <Circle cx={184} cy={22} r={3.6} fill={BLOSSOM} />
+      <Circle cx={158} cy={22} r={3.6} fill={RED} />
+      <Circle cx={171} cy={22} r={3.6} fill={RED} />
+      <Circle cx={184} cy={22} r={3.6} fill={RED} />
     </G>
   ),
   shield: (
@@ -79,8 +74,8 @@ const POSES: Record<Pose, ReactNode> = {
   ),
   mug: (
     <G>
-      <Path d="M124 146H132Q142 146 142 155Q142 165 130 165H122" stroke={BLOSSOM} strokeWidth={6} fill="none" />
-      <Path d="M78 138H124V164Q124 176 112 176H90Q78 176 78 164Z" fill={BLOSSOM} />
+      <Path d="M124 146H132Q142 146 142 155Q142 165 130 165H122" stroke={RED} strokeWidth={6} fill="none" />
+      <Path d="M78 138H124V164Q124 176 112 176H90Q78 176 78 164Z" fill={RED} />
       <Ellipse cx={101} cy={138} rx={23} ry={5} fill="#6B3E26" />
       <Arm d="M62 142Q52 160 76 162" />
       <Arm d="M138 142Q150 170 124 170" />
@@ -124,19 +119,10 @@ const POSES: Record<Pose, ReactNode> = {
       <Leaf x={20} y={20} turn={35} size={0.6} />
       <Leaf x={164} y={12} turn={120} size={0.55} dark />
       <Leaf x={88} y={10} turn={-12} size={0.6} dark />
-      <Circle cx={62} cy={16} r={5} fill={BLOSSOM} />
+      <Circle cx={62} cy={16} r={5} fill={RED} />
       <Circle cx={134} cy={22} r={5} fill={GOLD} />
       <Circle cx={8} cy={84} r={4.5} fill={GOLD} />
-      <Circle cx={192} cy={86} r={4.5} fill={BLOSSOM} />
-    </G>
-  ),
-  think: (
-    <G>
-      <Arm d="M64 142Q70 166 104 158" />
-      <Arm d="M136 144Q140 164 120 128" />
-      <Circle cx={152} cy={28} r={4} fill={PAPER} />
-      <Circle cx={163} cy={17} r={6} fill={PAPER} />
-      <Circle cx={182} cy={8} r={9} fill={PAPER} />
+      <Circle cx={192} cy={86} r={4.5} fill={RED} />
     </G>
   ),
 };
@@ -197,7 +183,7 @@ export function ClimbingTree({
             {open ? (
               <G>
                 {[0, 45, 90, 135].map((a) => (
-                  <Path key={a} d="M-10 0H10" transform={`translate(${tip} ${by - 17}) rotate(${a})`} stroke={BLOSSOM} strokeWidth={3.5} strokeLinecap="round" />
+                  <Path key={a} d="M-10 0H10" transform={`translate(${tip} ${by - 17}) rotate(${a})`} stroke={RED} strokeWidth={3.5} strokeLinecap="round" />
                 ))}
                 <Circle cx={tip} cy={by - 17} r={4.5} fill={GOLD} />
               </G>

@@ -1,5 +1,5 @@
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeInRight } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -8,10 +8,15 @@ import { announce } from '@/components/announce';
 import { Icon } from '@/components/Icon';
 import { PoseScene, StepView } from '@/components/StepView';
 import { Button, IconButton, ProgressBar, tap, Txt } from '@/components/ui';
-import { findLesson, headingOf, nextLesson, resumeIndex } from '@/content';
+import { findLesson, headingOf, nextLesson, plain, resumeIndex, verdict } from '@/content';
 import type { Lesson, Track } from '@/content/types';
 import { useProgress, useSettings } from '@/state/store';
 import { MAX_WIDTH, space } from '@/theme';
+
+/** Space above and below a step, which its picture can't use. */
+const PAD = { top: space.m, bottom: space.xl };
+/** How long Continue ignores presses after an answer is checked, so a double tap can't skip the result. */
+const DOUBLE_TAP_MS = 500;
 
 export default function LessonScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -33,8 +38,13 @@ function LessonPlayer({ lesson, track }: { lesson: Lesson; track: Track }) {
   const heading = step ? headingOf(step) : 'Lesson complete';
   const quiz = step?.kind === 'quiz' ? step : null;
   const pick = quiz ? quiz.options.indexOf(answers[lesson.id]?.[quiz.question]) : -1;
-  const picked = pick === -1 ? undefined : pick;
-  const waiting = quiz !== null && picked === undefined;
+  const answered = pick !== -1;
+  // A selected answer isn't saved until the reader checks it, so a wrong tap can be changed.
+  const [selected, setSelected] = useState<number>();
+  const picked = answered ? pick : selected;
+  const checking = quiz !== null && !answered;
+  const checkedAt = useRef(0);
+  const [room, setRoom] = useState<number>();
   const following = nextLesson({ ...done, [lesson.id]: true }, lesson.id);
 
   useEffect(() => {
@@ -45,13 +55,27 @@ function LessonPlayer({ lesson, track }: { lesson: Lesson; track: Track }) {
     tap();
     if (to >= total) finish(lesson.id);
     else savePlace(lesson.id, to > 0 ? headingOf(lesson.steps[to]) : null);
+    setSelected(undefined);
     setIndex(to);
+  };
+
+  const check = () => {
+    if (!quiz || selected === undefined) return;
+    tap();
+    checkedAt.current = Date.now();
+    saveAnswer(lesson.id, quiz.question, quiz.options[selected]);
+    const right = selected === quiz.answer;
+    announce(`${verdict(right)} ${right ? '' : `The answer is: ${quiz.options[quiz.answer]}. `}${plain(quiz.why)}`);
+  };
+
+  const next = () => {
+    if (Date.now() - checkedAt.current >= DOUBLE_TAP_MS) go(index + 1);
   };
 
   const leave = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
   return (
-    <SafeAreaView style={[styles.screen, { backgroundColor: colors.bg }]}>
+    <SafeAreaView style={[styles.screen, { backgroundColor: quiz ? colors.sky : colors.bg }]}>
       <View style={styles.header}>
         <IconButton name="close" label="Close lesson" onPress={leave} />
         <View
@@ -71,10 +95,15 @@ function LessonPlayer({ lesson, track }: { lesson: Lesson; track: Track }) {
       </View>
 
       {/* The key resets the scroll position on every step. */}
-      <ScrollView key={index} style={styles.flex} contentContainerStyle={styles.content}>
+      <ScrollView
+        key={index}
+        testID="lesson-scroll"
+        style={styles.flex}
+        contentContainerStyle={styles.content}
+        onLayout={(e) => setRoom(e.nativeEvent.layout.height - PAD.top - PAD.bottom)}>
         <Animated.View entering={FadeInRight.duration(220)}>
           {step ? (
-            <StepView step={step} back={back} picked={picked} onPick={(o) => quiz && saveAnswer(lesson.id, quiz.question, quiz.options[o])} />
+            <StepView step={step} back={back} room={room} picked={picked} answered={answered} onPick={setSelected} />
           ) : (
             <View style={styles.stack}>
               <PoseScene pose="cheer" back={back} size={220} />
@@ -97,9 +126,9 @@ function LessonPlayer({ lesson, track }: { lesson: Lesson; track: Track }) {
             {index > 0 ? <Button kind="quiet" label="Back" onPress={() => go(index - 1)} /> : null}
             <Button
               style={styles.flex}
-              label={waiting ? 'Pick an answer' : index === total - 1 ? 'Finish' : 'Continue'}
-              disabled={waiting}
-              onPress={() => go(index + 1)}
+              label={checking ? (selected === undefined ? 'Pick an answer' : 'Check answer') : index === total - 1 ? 'Finish' : 'Continue'}
+              disabled={checking && selected === undefined}
+              onPress={checking ? check : next}
             />
           </View>
         ) : (
@@ -120,7 +149,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   stack: { gap: space.m },
   header: { width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: space.m, paddingHorizontal: space.m, paddingVertical: space.s },
-  content: { width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center', paddingHorizontal: space.m + 4, paddingTop: space.m, paddingBottom: space.xl },
+  content: { width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center', paddingHorizontal: space.m + 4, paddingTop: PAD.top, paddingBottom: PAD.bottom },
   footer: { borderTopWidth: 1, paddingHorizontal: space.m + 4, paddingVertical: space.m - 4 },
   row: { flexDirection: 'row', gap: space.m - 4, width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center' },
   footerStack: { gap: space.s, width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center' },

@@ -16,7 +16,7 @@ export const everyday: Track = {
         {
           kind: 'read',
           title: 'Start with your real kitchen',
-          pose: 'mug',
+          art: 'fridge',
           body: ['You can find meal plans anywhere. AI can make one for your budget, your fussy eater and the chicken already in your freezer.'],
         },
         {
@@ -39,6 +39,7 @@ export const everyday: Track = {
         {
           kind: 'read',
           title: 'Then adjust it',
+          art: 'weekMenu',
           body: [
             '“Swap Tuesday for something without cheese.” “Make it cheaper.” “Double Thursday so there are leftovers.”',
             'For allergies, always read the real label yourself. AI can miss an ingredient.',
@@ -79,7 +80,7 @@ export const everyday: Track = {
         {
           kind: 'read',
           title: 'What to check yourself',
-          pose: 'telescope',
+          art: 'mapCheck',
           body: [
             'Opening hours, prices, train times and visa rules change. Ask the AI to search the web, then confirm on the official site before you book.',
             'It can also invent a charming restaurant. Look it up on a map before you walk there.',
@@ -111,7 +112,7 @@ export const everyday: Track = {
         {
           kind: 'read',
           title: 'Your plain-English translator',
-          pose: 'think',
+          art: 'plainEnglish',
           body: ['Insurance letters, leases and benefit forms are hard on purpose, or it feels that way. AI can turn them into words you’d use yourself.', 'First, cover your name, address and any account numbers.'],
         },
         {
@@ -135,6 +136,7 @@ export const everyday: Track = {
         {
           kind: 'read',
           title: 'Why “quote the exact sentence”?',
+          art: 'quoteLine',
           body: ['It lets you find that line in the letter and see for yourself. If the quote isn’t there, the AI got it wrong.', 'Do this whenever you ask about a document.'],
         },
         {
@@ -156,7 +158,7 @@ export const everyday: Track = {
         {
           kind: 'read',
           title: 'Stuck on what to say?',
-          pose: 'chat',
+          art: 'blankMessage',
           body: ['AI can help you get started when you need to turn down an invitation, apologize or ask for your money back.', 'The feelings should still be yours. Tell it what you honestly mean, then edit the result.'],
         },
         {
@@ -202,7 +204,7 @@ export const everyday: Track = {
         {
           kind: 'read',
           title: 'Ask as often as you need to',
-          pose: 'recipe',
+          art: 'tutor',
           body: ['You can ask the same thing five times and it won’t mind.', 'Guitar chords, fractions, Spanish, how pensions work: ask for it at your level, in your words.'],
         },
         {
@@ -218,6 +220,7 @@ export const everyday: Track = {
         {
           kind: 'read',
           title: 'For students',
+          art: 'nextStep',
           body: ['You won’t learn much if AI writes your homework. Ask it for **hints** instead of answers: “Don’t solve it. Give me the next step only.”', 'Check your school’s rules, and say when you used AI if they ask you to.'],
         },
         {
