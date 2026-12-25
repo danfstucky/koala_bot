@@ -17,7 +17,7 @@ export default function Words() {
   const found = glossary.filter((g) => `${g.term} ${g.meaning}`.toLowerCase().includes(q));
 
   return (
-    <Page title="Words" intro="AI words you’ll hear, explained in a sentence.">
+    <Page title="Glossary" intro="AI words you’ll hear, explained in a sentence.">
       <SearchField label="Find a word" value={query} onChange={setQuery} />
       {found.length ? (
         <View style={[styles.card, { backgroundColor: colors.surface }]}>

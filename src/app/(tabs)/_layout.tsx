@@ -8,7 +8,7 @@ import { weights } from '@/theme';
 const TABS: { name: string; title: string; icon: IconName }[] = [
   { name: 'index', title: 'Learn', icon: 'learn' },
   { name: 'prompts', title: 'Prompts', icon: 'prompts' },
-  { name: 'words', title: 'Words', icon: 'words' },
+  { name: 'words', title: 'Glossary', icon: 'words' },
   { name: 'settings', title: 'Settings', icon: 'settings' },
 ];
 

@@ -37,6 +37,11 @@ export const skills: Module = {
         },
         {
           kind: 'read',
+          title: 'You don’t have to write it',
+          body: ['Tell the AI about the job in plain words, and **it can write the card for you**.', 'Your part is knowing what good looks like, and checking its work.'],
+        },
+        {
+          kind: 'read',
           title: 'It knows when to use it',
           art: 'pickCard',
           body: ['The AI reads the “when to use it” line and can **pick the right Skill by itself**. Ask for your Friday update and it reaches for that card.', 'Claude, ChatGPT and Gemini all have Skills, although who can use them differs. More on that soon.'],
@@ -116,6 +121,7 @@ export const skills: Module = {
         {
           kind: 'list',
           title: 'Five questions',
+          intro: 'Just think these through. The AI will do the writing.',
           items: [
             { head: 'What is the job?', text: 'Reply to online reviews.' },
             { head: 'When should it be used?', text: 'When I paste a review and ask for a reply.' },
@@ -126,7 +132,7 @@ export const skills: Module = {
         },
         {
           kind: 'read',
-          title: 'What it looks like written down',
+          title: 'What the AI will write for you',
           body: [
             '**Name:** review-replies',
             '**Use when:** I paste a customer review and want a public reply.',
@@ -144,7 +150,7 @@ export const skills: Module = {
         {
           kind: 'try',
           title: 'Let AI interview you',
-          intro: 'You don’t have to write it alone.',
+          intro: 'Answer its questions and it writes the Skill for you.',
           prompt:
             'I want to make a Skill for a job I repeat: [describe it]. Interview me one question at a time to learn when to use it, the steps, what good looks like, and what to never do. Then write it up with a name, a clear “use when” description, steps and rules.',
         },
@@ -156,7 +162,7 @@ export const skills: Module = {
           why: 'It’s one job, and you’ll know when it’s done right. The others are too broad to write steps for.',
         },
       ],
-      recap: ['Keep each Skill to one job.', 'Write a specific “use when” line.', 'Say what it must never do.'],
+      recap: ['Keep each Skill to one job.', 'Be specific about when to use it and what it must never do.', 'Let the AI interview you and write it up.'],
     },
     {
       id: 'build-a-skill',
